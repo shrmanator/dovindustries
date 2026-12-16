@@ -28,8 +28,8 @@
   font-weight: 500;
   font-size: 15px;
 }
-.project-detail-panel summary::before, .study-row summary::after { content: "+"; font-size: 1.3em; font-weight: 400; }
-.project-detail-panel[open] summary::before, .study-row[open] summary::after { content: "−"; }
+.project-detail-panel summary::before { content: "+"; font-size: 1.3em; font-weight: 400; }
+.project-detail-panel[open] summary::before { content: "−"; }
 summary::-webkit-details-marker { display: none; }
 .project-detail-panel summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .studio-project#simplysefer { color: #583743; }
@@ -52,27 +52,28 @@ summary::-webkit-details-marker { display: none; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spread-gap);
-  padding-top: clamp(32px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 60px);
   margin-top: 32px;
-  border-top: 1px solid var(--line);
-  color: #233e51;
+  background: #e3e9f6;
+  color: #172f64;
+  border-radius: 3px;
 }
+.standards-project pre {
+  justify-self: center;
+  font: 800 clamp(10px, 1.25vw, 18px)/1 monospace;
+  letter-spacing: .02em;
+  background: linear-gradient(125deg, #993683, #3439ad 45%, #096d82);
+  background-clip: text;
+  color: transparent;
+}
+.standards-project code { display: block; overflow-wrap: anywhere; user-select: all; margin-top: 10px; }
 .standards-project p { max-width: 48ch; color: var(--muted); }
 .standards-project h3 { margin-bottom: 14px; text-wrap: balance; }
-.standards-setup code {
-  display: block;
-  padding: 18px;
-  margin-block: 12px 6px;
-  background: #e4ecf1;
-  border-radius: 6px;
-  font-size: clamp(13px, 1.22vw, 17px);
-  overflow-wrap: anywhere;
-  user-select: all;
-}
 .standards-links { display: flex; flex-wrap: wrap; gap: 0 26px; }
 @media (max-width: 700px) {
-  .standards-project { grid-template-columns: minmax(0, 1fr); margin-top: 0; font-size: 15px; }
-  .standards-setup code { padding-inline: 12px; }
+  .standards-project { grid-template-columns: minmax(0, 1fr); margin-top: 0; font-size: 15px; padding: 28px 20px; }
+  .standards-project pre { font-size: clamp(9px, 2.7vw, 15px); }
   .studio-site .work-section { padding-top: 52px; }
   .studio-site .work-section > .section-intro { margin-bottom: 24px; }
   .studio-projects { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }

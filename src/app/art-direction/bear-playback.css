@@ -1,32 +1,15 @@
-.vibe-actions {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2vw, 32px);
-  position: relative;
-  z-index: 1;
-  grid-column: 1;
-  grid-row: 2;
-  align-self: start;
-  margin-top: 28px;
-  font-size: 15px;
-  font-weight: 500;
-}
 .bear-playback-control {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  min-width: 148px;
+  min-height: 46px;
+  min-width: 144px;
   gap: 8px;
-  border-radius: 25px;
-  background: #1b3147;
+  border-radius: 5px;
+  background: #20221f;
   color: white;
-  transition: background 180ms;
+  font-size: 15px;
+  font-weight: 500;
 }
-.bear-playback:hover .bear-playback-control { background: #304e73; }
+.bear-playback:hover .bear-playback-control { background: #193f99; }
 .bear-playback-control svg { width: 18px; height: 18px; }
-.vibe-actions a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; }
-@media (max-width: 760px) {
-  .vibe-actions { grid-row: 3; justify-content: center; margin-top: 6px; font-size: 14px; }
-  .bear-playback-control { min-width: 134px; }
-}

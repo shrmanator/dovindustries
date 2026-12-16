@@ -5,6 +5,7 @@ import { BEAR_SEQUENCE_DURATION } from "../utils/bear-sequence";
 import { BearStrokeCanvas } from "./bear-stroke-canvas";
 import { BearPromptCaption } from "./bear-prompt-caption";
 import { BearPlaybackControl } from "./bear-playback-control";
+import { DrawingComparison } from "./drawing-comparison";
 
 export function BearSequence({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState(100);
@@ -59,10 +60,15 @@ export function BearSequence({ children }: { children: ReactNode }) {
 
   return <>
     <div className="bear-presentation">
-      <div className="bear-canvas" role="img"
+      {!started ? <DrawingComparison /> : <div className="bear-canvas" role="img"
         aria-label="A bear develops from a charcoal sketch into a blue painting, then lifts its front paw.">
         <BearStrokeCanvas progress={progress} playing={playing} />
-      </div>
+      </div>}
+      {started && !playing && <button type="button" className="compare-again" onClick={() => {
+        position.current = 100;
+        setProgress(100);
+        setStarted(false);
+      }}>Compare</button>}
       {started && progress < 100 && <div className="bear-prompt-dock">
         <BearPromptCaption progress={progress} />
       </div>}

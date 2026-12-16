@@ -1,11 +1,5 @@
-export const mindlabResearchDescription =
-  "We’re researching a runtime for embodied SI characters in Unity, connecting intelligence, body, senses, memories and available actions.";
-
-export const mindlabCharacterDescription =
-  "A nervous maintenance worker who dislikes strangers but wants to help people.";
-
 export const vrResearchDescription =
-  "Early Unity experiments record headset acceleration to explore moving through VR by walking in place, without extra trackers.";
+  "Can a headset tell when you’re walking in place from the motion of your head alone?";
 
 export const transportResearchDescription =
-  "An early exploration of frame geometry and the space needed for a battery and motor.";
+  "How tightly can a scooter fold around its battery and motor?";
