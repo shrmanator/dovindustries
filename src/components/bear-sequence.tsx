@@ -1,28 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { BEAR_SEQUENCE_DURATION } from "../utils/bear-sequence";
 import { BearStrokeCanvas } from "./bear-stroke-canvas";
 import { BearPromptCaption } from "./bear-prompt-caption";
 import { BearPlaybackControl } from "./bear-playback-control";
 
-export function BearSequence() {
-  const [progress, setProgress] = useState(0);
+export function BearSequence({ children }: { children: ReactNode }) {
+  const [progress, setProgress] = useState(100);
   const [playing, setPlaying] = useState(false);
-  const position = useRef(0);
-  const canvas = useRef<HTMLDivElement>(null);
+  const [started, setStarted] = useState(false);
+  const position = useRef(100);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      if (reducedMotion.matches) {
-        position.current = 100;
-        setProgress(100);
-      } else setPlaying(true);
-      observer.disconnect();
-    }, { threshold: 0.35 });
-    if (canvas.current) observer.observe(canvas.current);
     const stopMotion = () => {
       if (reducedMotion.matches) {
         position.current = 100;
@@ -36,7 +27,6 @@ export function BearSequence() {
     reducedMotion.addEventListener("change", stopMotion);
     document.addEventListener("visibilitychange", stopWhenHidden);
     return () => {
-      observer.disconnect();
       reducedMotion.removeEventListener("change", stopMotion);
       document.removeEventListener("visibilitychange", stopWhenHidden);
     };
@@ -59,6 +49,7 @@ export function BearSequence() {
   }, [playing]);
 
   const togglePlayback = () => {
+    setStarted(true);
     if (progress >= 100) {
       position.current = 0;
       setProgress(0);
@@ -66,18 +57,19 @@ export function BearSequence() {
     setPlaying(!playing);
   };
 
-  return <figure className="bear-sequence">
-    <div className="bear-frame-slot">
-      <div className="bear-presentation" ref={canvas}>
-        <div className="bear-canvas" role="img"
-          aria-label="A bear develops from a charcoal sketch into a blue painting, then lifts its front paw.">
-          <BearStrokeCanvas progress={progress} playing={playing} />
-        </div>
-        <BearPlaybackControl playing={playing} complete={progress >= 100} onToggle={togglePlayback} />
-        <div className="bear-prompt-dock">
-          <BearPromptCaption progress={progress} />
-        </div>
+  return <>
+    <div className="bear-presentation">
+      <div className="bear-canvas" role="img"
+        aria-label="A bear develops from a charcoal sketch into a blue painting, then lifts its front paw.">
+        <BearStrokeCanvas progress={progress} playing={playing} />
       </div>
+      {started && progress < 100 && <div className="bear-prompt-dock">
+        <BearPromptCaption progress={progress} />
+      </div>}
     </div>
-  </figure>;
+    <div className="vibe-actions">
+      <BearPlaybackControl playing={playing} complete={started && progress >= 100} onToggle={togglePlayback} />
+      {children}
+    </div>
+  </>;
 }

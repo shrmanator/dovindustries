@@ -2,9 +2,9 @@ import { mindlabCharacterDescription, mindlabResearchDescription } from "../cont
 import { MindlabReplay } from "./mindlab-replay";
 
 export function MindlabResearch() {
-  return <article id="mindlab" className="studio-mindlab" aria-labelledby="mindlab-title">
+  return <div className="studio-mindlab">
     <div className="studio-mindlab-copy">
-      <h3 id="mindlab-title">MindLab</h3>
+      <h3>Characters in Unity</h3>
       <p>{mindlabResearchDescription}</p>
     </div>
     <div className="studio-mindlab-setup">
@@ -17,5 +17,5 @@ export function MindlabResearch() {
       </div>
     </div>
     <MindlabReplay />
-  </article>;
+  </div>;
 }
