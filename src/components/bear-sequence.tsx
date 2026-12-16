@@ -12,6 +12,7 @@ export function BearSequence({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const position = useRef(100);
+  const presentation = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -50,6 +51,9 @@ export function BearSequence({ children }: { children: ReactNode }) {
   }, [playing]);
 
   const togglePlayback = () => {
+    if (!playing) {
+      presentation.current?.scrollIntoView({ block: "nearest" });
+    }
     setStarted(true);
     if (progress >= 100) {
       position.current = 0;
@@ -59,7 +63,7 @@ export function BearSequence({ children }: { children: ReactNode }) {
   };
 
   return <>
-    <div className="bear-presentation">
+    <div className="bear-presentation" ref={presentation}>
       {!started ? <DrawingComparison /> : <div className="bear-canvas" role="img"
         aria-label="A bear develops from a charcoal sketch into a blue painting, then lifts its front paw.">
         <BearStrokeCanvas progress={progress} playing={playing} />

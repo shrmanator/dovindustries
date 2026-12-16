@@ -60,7 +60,7 @@
 .feature-caption p { color: var(--muted); margin-top: 6px; }
 .vibe-actions a { font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 800px) {
-  .studio-intro { font-size: clamp(26px, 7.1vw, 36px); margin: 34px 0 30px; line-height: 1.17; text-wrap: pretty; }
+  .studio-intro { font-size: clamp(26px, 7.1vw, 36px); margin: 34px 0 30px; line-height: 1.17; }
   .studio-intro strong { margin-bottom: 6px; text-wrap: balance; }
   .vibe-actions { flex-wrap: wrap; gap: 14px 24px; font-size: 15px; }
   .feature-caption { width: 100%; }
