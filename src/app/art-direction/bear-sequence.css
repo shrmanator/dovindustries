@@ -13,13 +13,7 @@
 .bear-prompt-caption.is-complete { width: 48px; padding: 0; gap: 0; justify-content: center; background: #15803d; border-color: #15803d; box-shadow: none; }
 .is-complete .bear-prompt-text { display: none; }
 .is-complete .bear-send svg { width: 24px; height: 24px; }
-.bear-controls { margin-top: 12px; }
-.bear-sequence-caption { max-width: 62ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
-.bear-research-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
-.bear-research-link:hover { color: #344cf4; }
 @media (max-width: 700px) {
-  .bear-controls { margin-top: 16px; }
-  .bear-sequence-caption { font-size: 15px; padding-top: 0; }
   .bear-prompt-dock { bottom: 4px; inset-inline: 8px; min-height: 30px; }
   .bear-prompt-caption { width: min(174px, 100%); min-height: 30px; gap: 8px; padding: 3px 5px 3px 10px; }
   .bear-prompt-text { font-size: 12px; }

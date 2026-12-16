@@ -15,13 +15,13 @@ import "../app/art-direction/studio-mindlab.css";
 export function StudioPortfolio({ homeHref = "/" }: { homeHref?: string }) {
   const researchHref = homeHref === "/" ? "/vibe-draw" : `${homeHref}/vibe-draw`;
   return <div className="studio-site">
-    <SiteHeader homeHref={homeHref} researchHref="#vibe-draw" markSrc="/images/bear-mark-clean.webp" />
+    <SiteHeader homeHref={homeHref} markSrc="/images/bear-mark-clean.webp" />
     <main id="main" tabIndex={-1}>
       <VibeDrawHero researchHref={researchHref} />
       <WorkSection presentation="studio" />
-      <StudioResearch />
+      <StudioResearch researchHref={researchHref} />
     </main>
     <SiteFooter homeHref={homeHref} invitation="Discuss the work."
-      description="For research collaboration, or questions about Simply Sefer and DigiDov." />
+      description="For research collaborations and questions about our projects." />
   </div>;
 }

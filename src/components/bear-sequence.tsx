@@ -6,9 +6,7 @@ import { BearStrokeCanvas } from "./bear-stroke-canvas";
 import { BearPromptCaption } from "./bear-prompt-caption";
 import { BearPlaybackControl } from "./bear-playback-control";
 
-type BearSequenceProps = { caption?: string; researchHref?: string };
-
-export function BearSequence({ caption, researchHref }: BearSequenceProps) {
+export function BearSequence() {
   const [progress, setProgress] = useState(0);
   const [playing, setPlaying] = useState(false);
   const position = useRef(0);
@@ -81,9 +79,5 @@ export function BearSequence({ caption, researchHref }: BearSequenceProps) {
         </div>
       </div>
     </div>
-    {caption && <figcaption className="bear-controls">
-        <p className="bear-sequence-caption">{caption}</p>
-        {researchHref && <a className="bear-research-link" href={researchHref}>About the research</a>}
-    </figcaption>}
   </figure>;
 }
