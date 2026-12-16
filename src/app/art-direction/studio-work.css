@@ -1,4 +1,4 @@
-.studio-site .work-section { padding-block: clamp(56px, 7vw, 96px) 0; }
+.studio-site .work-section { margin-top: clamp(56px, 7vw, 96px); padding-block: 0; scroll-margin-top: 0; }
 .studio-site .work-section > .section-intro { margin-bottom: 32px; }
 .studio-projects {
   display: grid;
@@ -74,7 +74,7 @@ summary::-webkit-details-marker { display: none; }
 @media (max-width: 700px) {
   .standards-project { grid-template-columns: minmax(0, 1fr); margin-top: 0; font-size: 15px; padding: 28px 20px; }
   .standards-project pre { font-size: clamp(9px, 2.7vw, 15px); }
-  .studio-site .work-section { padding-top: 52px; }
+  .studio-site .work-section { margin-top: 52px; }
   .studio-site .work-section > .section-intro { margin-bottom: 24px; }
   .studio-projects { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
   .project-cover h3 { margin-top: 16px; }
