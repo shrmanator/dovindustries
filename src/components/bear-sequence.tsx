@@ -1,30 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { BEAR_SEQUENCE_DURATION } from "../utils/bear-sequence";
 import { BearStrokeCanvas } from "./bear-stroke-canvas";
 import { BearPromptCaption } from "./bear-prompt-caption";
 import { BearPlaybackControl } from "./bear-playback-control";
+import { DrawingComparison } from "./drawing-comparison";
 
-type BearSequenceProps = { caption?: string; researchHref?: string };
-
-export function BearSequence({ caption, researchHref }: BearSequenceProps) {
-  const [progress, setProgress] = useState(0);
+export function BearSequence({ children }: { children: ReactNode }) {
+  const [progress, setProgress] = useState(100);
   const [playing, setPlaying] = useState(false);
-  const position = useRef(0);
-  const canvas = useRef<HTMLDivElement>(null);
+  const [started, setStarted] = useState(false);
+  const position = useRef(100);
+  const presentation = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      if (reducedMotion.matches) {
-        position.current = 100;
-        setProgress(100);
-      } else setPlaying(true);
-      observer.disconnect();
-    }, { threshold: 0.35 });
-    if (canvas.current) observer.observe(canvas.current);
     const stopMotion = () => {
       if (reducedMotion.matches) {
         position.current = 100;
@@ -38,7 +29,6 @@ export function BearSequence({ caption, researchHref }: BearSequenceProps) {
     reducedMotion.addEventListener("change", stopMotion);
     document.addEventListener("visibilitychange", stopWhenHidden);
     return () => {
-      observer.disconnect();
       reducedMotion.removeEventListener("change", stopMotion);
       document.removeEventListener("visibilitychange", stopWhenHidden);
     };
@@ -61,6 +51,10 @@ export function BearSequence({ caption, researchHref }: BearSequenceProps) {
   }, [playing]);
 
   const togglePlayback = () => {
+    if (!playing) {
+      presentation.current?.scrollIntoView({ block: "nearest" });
+    }
+    setStarted(true);
     if (progress >= 100) {
       position.current = 0;
       setProgress(0);
@@ -68,20 +62,24 @@ export function BearSequence({ caption, researchHref }: BearSequenceProps) {
     setPlaying(!playing);
   };
 
-  return <figure className="bear-sequence">
-    <div className="bear-presentation" ref={canvas}>
-      <div className="bear-canvas" role="img"
+  return <>
+    <div className="bear-presentation" ref={presentation}>
+      {!started ? <DrawingComparison /> : <div className="bear-canvas" role="img"
         aria-label="A bear develops from a charcoal sketch into a blue painting, then lifts its front paw.">
         <BearStrokeCanvas progress={progress} playing={playing} />
-      </div>
-      <BearPlaybackControl playing={playing} complete={progress >= 100} onToggle={togglePlayback} />
-      <div className="bear-prompt-dock">
+      </div>}
+      {started && !playing && <button type="button" className="compare-again" onClick={() => {
+        position.current = 100;
+        setProgress(100);
+        setStarted(false);
+      }}>Compare</button>}
+      {started && progress < 100 && <div className="bear-prompt-dock">
         <BearPromptCaption progress={progress} />
-      </div>
+      </div>}
     </div>
-    {caption && <figcaption className="bear-controls">
-        <p className="bear-sequence-caption">{caption}</p>
-        {researchHref && <a className="bear-research-link" href={researchHref}>About the research</a>}
-    </figcaption>}
-  </figure>;
+    <div className="vibe-actions">
+      <BearPlaybackControl playing={playing} complete={started && progress >= 100} onToggle={togglePlayback} />
+      {children}
+    </div>
+  </>;
 }

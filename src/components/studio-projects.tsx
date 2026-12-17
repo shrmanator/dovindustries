@@ -5,15 +5,25 @@ import { StudioProject } from "./studio-project";
 export function StudioProjects() {
   return <div className="studio-projects">
     <StudioProject id="simplysefer" name="Simply Sefer"
-      purpose="A marketplace for seforim and Judaica."
-      detail="Identify a sefer from a photo, find a copy, or list one from your shelf."
-      href="https://simplysefer.com" destination="Explore the marketplace"
-      art={<Image src="/images/art-sefer-exchange-v3.webp"
-        alt="Painterly study of a worn burgundy sefer being passed between two readers"
-        width={1280} height={960} sizes="(max-width: 700px) 90vw, (max-width: 1378px) 43vw, 592px" />} />
+      description="A marketplace for seforim and Judaica."
+      href="https://simplysefer.com" cover="/images/art-sefer-exchange-v3.webp" example="See a listing">
+      <figure className="project-example">
+        <p>Identify a sefer from a photo, find a copy, or list one from your shelf.</p>
+        <figcaption className="edition-example">
+          <Image src="/images/torah-temimah-edition.webp" width={60} height={80} unoptimized
+            alt="Four volumes of Torah Temimah in the seller’s photo" />
+          <div>
+            <strong>Chumash Torah Temimah</strong>
+            <p>J. Biegeleisen edition. The seller listed four volumes, with Vayikra missing.</p>
+          </div>
+        </figcaption>
+      </figure>
+    </StudioProject>
     <StudioProject id="digidov" name="DigiDov"
-      purpose="Crypto donations for nonprofits."
-      detail="Accept ETH and USDC through a donation link, with receipts sent automatically."
-      href="https://www.digidov.com/" destination="Explore DigiDov" art={<DonationArt />} />
+      description="Crypto donations for nonprofits."
+      href="https://www.digidov.com/" cover="/images/art-digidov-receipt-v4.webp" example="Try a sample receipt">
+      <p>Accept ETH and USDC through one donation link. DigiDov sends each donor a receipt.</p>
+      <DonationArt />
+    </StudioProject>
   </div>;
 }

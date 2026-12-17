@@ -1,21 +1,59 @@
-.studio-site .work-section { padding-top: clamp(40px, 5vw, 64px); padding-bottom: 0; }
-.studio-site .work-section > .section-intro { margin-bottom: 28px; }
-.studio-projects { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); }
-.studio-project { display: grid; grid-template-rows: auto auto 1fr; gap: 20px; min-width: 0; scroll-margin-top: calc(var(--header-height) + 24px); }
-.studio-project-intro { grid-row: 2; }
-.studio-project-intro h3 { font-size: clamp(30px, 3vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -.05em; }
-.studio-project-intro > p { margin-top: 12px; font-size: 18px; line-height: 1.5; }
-.studio-project-art { display: block; grid-row: 1; aspect-ratio: 4 / 3; min-width: 0; overflow: hidden; }
-.studio-project-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.studio-project-detail { display: flex; flex-direction: column; align-items: start; max-width: 44ch; }
-.studio-project-detail > p { flex: 1; color: var(--muted); font-size: 16px; line-height: 1.65; margin-bottom: 20px; }
-.studio-project-simplysefer h3, .studio-project-simplysefer .text-link { color: #583743; }
-.studio-project-digidov h3, .studio-project-digidov .text-link { color: #342732; }
+.studio-site .work-section { margin-top: clamp(56px, 7vw, 96px); padding-block: 0; scroll-margin-top: 0; }
+.studio-site .work-section > .section-intro { margin-bottom: 32px; }
+.studio-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px var(--spread-gap);
+  align-items: start;
+}
+.project-cover { display: block; }
+.project-cover img { width: 100%; aspect-ratio: 4/3; object-fit: cover; height: auto; border-radius: 4px; }
+.studio-project h3 {
+  font-weight: 500;
+  font-size: clamp(26px, 2.8vw, 38px);
+  letter-spacing: -.045em;
+  line-height: 1.18;
+}
+.project-cover h3 { display: flex; align-items: center; gap: 14px; margin-block: 20px 6px; }
+.project-cover svg { width: 21px; height: 21px; transition: transform 180ms ease; }
+.project-cover:hover svg { transform: translate(3px, -3px); }
+.studio-project p, .project-detail-panel p { color: var(--muted); max-width: 48ch; }
+.project-detail-panel summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 15px;
+}
+.project-detail-panel summary::before { content: "+"; font-size: 1.3em; font-weight: 400; }
+.project-detail-panel[open] summary::before { content: "−"; }
+summary::-webkit-details-marker { display: none; }
+.project-detail-panel summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.studio-project#simplysefer { color: #583743; }
+.studio-project#digidov { color: var(--studio-plum); }
+.project-example { width: 100%; margin-top: 10px; }
+.project-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+.project-example figcaption { margin-top: 18px; }
+.project-example figcaption strong { font-size: 17px; font-weight: 550; letter-spacing: -.02em; }
+.edition-example { display: flex; align-items: center; gap: 16px; }
+.edition-example img { width: 64px; height: auto; border-radius: 4px; flex-shrink: 0; }
+.edition-example p { margin-top: 4px; max-width: 42ch; font-size: 15px; color: var(--muted); }
 @media (max-width: 700px) {
-  .studio-projects { grid-template-columns: 1fr; gap: 48px; }
-  .studio-project { grid-template-rows: auto auto auto; }
-  .studio-project-intro { grid-row: 1; }
-  .studio-project-intro h3 { font-size: 34px; }
-  .studio-project-art { grid-row: 2; }
-  .studio-project-detail > p { font-size: 15px; }
+  .studio-site .work-section { margin-top: 52px; }
+  .studio-site .work-section > .section-intro { margin-bottom: 24px; }
+  .studio-projects { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+  .project-cover h3 { margin-top: 16px; }
+  .studio-project > p { font-size: 15px; }
+  .project-example { margin-top: 6px; }
+  .edition-example img { width: 56px; }
+  .edition-example p { font-size: 14px; }
 }
