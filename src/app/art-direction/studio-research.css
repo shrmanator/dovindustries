@@ -6,7 +6,6 @@
   margin-block: 32px clamp(44px, 6vw, 82px);
 }
 .research-plates img { width: 100%; height: auto; aspect-ratio: 1.5; object-fit: cover; border-radius: 3px; }
-.drawing-plate img { object-fit: contain; background: #faf9f5; filter: sepia(.45) contrast(.93); }
 .drawing-plate:hover h3 { text-decoration: underline; text-underline-offset: 5px; }
 .studio-research h3 { font-weight: 550; line-height: 1.15; letter-spacing: -.035em; }
 .research-plates h3 { display: flex; align-items: center; gap: 12px; font-size: clamp(22px, 2vw, 30px); margin: 18px 0 8px; }

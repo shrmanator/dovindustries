@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { DonationArt } from "./donation-art";
 import { StudioProject } from "./studio-project";
-import { StandardsProject } from "./standards-project";
 
 export function StudioProjects() {
   return <div className="studio-projects">
@@ -26,6 +25,5 @@ export function StudioProjects() {
       <p>Accept ETH and USDC through one donation link. DigiDov sends each donor a receipt.</p>
       <DonationArt />
     </StudioProject>
-    <StandardsProject />
   </div>;
 }

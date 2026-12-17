@@ -1,11 +1,9 @@
-import { VibeDrawHero } from "./vibe-draw-hero";
+import { StandardsProject } from "./standards-project";
 import { StudioResearch } from "./studio-research";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { WorkSection } from "./work-section";
-import "../app/art-direction/bear-sequence.css";
-import "../app/art-direction/bear-playback.css";
-import "../app/art-direction/vibe-hero.css";
+import "../app/art-direction/standards.css";
 import "../app/art-direction/studio.css";
 import "../app/art-direction/studio-work.css";
 import "../app/art-direction/studio-donation.css";
@@ -17,7 +15,7 @@ export function StudioPortfolio({ homeHref = "/" }: { homeHref?: string }) {
   return <div className="studio-site">
     <SiteHeader homeHref={homeHref} markSrc="/images/bear-mark-clean.webp" />
     <main id="main" tabIndex={-1}>
-      <VibeDrawHero researchHref={researchHref} />
+      <StandardsProject />
       <WorkSection presentation="studio" />
       <StudioResearch researchHref={researchHref} />
     </main>

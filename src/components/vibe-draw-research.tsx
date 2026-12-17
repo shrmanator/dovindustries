@@ -1,4 +1,7 @@
-import Image from "next/image";
+import { BearSequence } from "./bear-sequence";
+import "../app/art-direction/bear-sequence.css";
+import "../app/art-direction/bear-playback.css";
+import "../app/art-direction/vibe-hero.css";
 import Link from "next/link";
 import { HandStudy } from "./hand-study";
 import { SiteHeader } from "./site-header";
@@ -11,7 +14,7 @@ export function VibeDrawResearch({ homeHref = "/" }: { homeHref?: string }) {
     <SiteHeader homeHref={homeHref} workHref={`${homeHref}#work`} markSrc="/images/bear-mark-clean.webp"
       researchHref={`${homeHref}#research`} />
     <main id="main" tabIndex={-1} className="research-brief container">
-      <Link href={`${homeHref}#vibe-draw`} className="research-back">Back to the drawing</Link>
+      <Link href={`${homeHref}#vibe-draw`} className="research-back">Back to research</Link>
       <header className="research-brief-intro">
         <h1>Vibe Draw</h1>
         <p className="research-thesis">Can a second look make a better drawing?</p>
@@ -21,11 +24,11 @@ export function VibeDrawResearch({ homeHref = "/" }: { homeHref?: string }) {
           <p>An artist can step back from a painting, notice a problem with a paw and spend the next few minutes on that one detail. Can an AI use its time the same way?</p>
           <p>We’re studying whether a model that builds, inspects and revises the same picture can produce better finished artwork than conventional image generation with a similar computing budget.</p>
         </div>
-        <figure className="research-brief-art">
-          <Image src="/images/art-bear-paw-edit.webp" alt="Blue bear with a raised front paw"
-            width={1200} height={600} sizes="(max-width: 800px) 90vw, 45vw" />
-          <figcaption>Concept illustration. Raising the paw also changes the angle of the leg.</figcaption>
-        </figure>
+        <div className="vibe-hero">
+          <BearSequence>
+            <p className="feature-caption">Concept illustration. Raising the paw also changes the angle of the leg.</p>
+          </BearSequence>
+        </div>
       </div>
       <HandStudy />
     </main>

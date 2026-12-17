@@ -29,7 +29,7 @@
 }
 .research-brief-text { display: grid; gap: 20px; max-width: 50ch; }
 .research-brief-text p, .hand-study > p { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.65; color: var(--muted); }
-.research-brief img { width: 100%; height: auto; border-radius: 6px; }
+.hand-pair img { width: 100%; height: auto; border-radius: 6px; }
 .research-brief figcaption { margin-top: 14px; max-width: 48ch; font-size: 15px; line-height: 1.55; color: var(--muted); }
 .hand-study { margin-top: clamp(44px, 6vw, 80px); padding-top: 36px; border-top: 1px solid var(--line); }
 .hand-study h2 { font-weight: 500; }
@@ -39,7 +39,7 @@
 .hand-pair img { border: 1px solid #e3e1da; }
 @media (max-width: 700px) {
   .research-brief-body, .hand-pair { grid-template-columns: minmax(0, 1fr); }
-  .research-brief-art { grid-row: 1; }
+  .vibe-hero { grid-row: 1; }
   .research-brief-intro { margin-block: 20px 26px; }
   .research-thesis { margin-top: 14px; }
   .hand-pair { gap: 28px; }
