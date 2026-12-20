@@ -7,7 +7,6 @@ type DonationChoicesProps = {
 
 export function DonationChoices({ amount, onSelect }: DonationChoicesProps) {
   return <div className="donation-choices" role="group" aria-label="Example donation amount">
-    <strong>Try a sample donation</strong>
     <div>
       {AMOUNTS.map(value => (
         <button type="button" key={value} aria-pressed={value === amount}

@@ -10,10 +10,12 @@ export function StudioResearch({ researchHref }: { researchHref: string }) {
     <MindlabResearch />
     <div className="research-plates">
       <Link id="vibe-draw" href={researchHref} className="drawing-plate">
-        <Image src="/images/art-bear-paw-edit.webp" width={1200} height={600} sizes="(max-width: 900px) 90vw, 52vw"
-          alt="A painted blue bear lifting its paw" />
+        <div className="hand-proofs">
+          <Image src="/images/vibe-hand-start.webp" width={1200} height={1000} unoptimized alt="First hand drawing" />
+          <Image src="/images/vibe-hand-revision.webp" width={1200} height={1000} unoptimized alt="Hand after one revision" />
+        </div>
         <h3>Vibe Draw</h3>
-        <p>Can a second look make a better drawing?</p>
+        <p>How much can a model improve a hand in one revision?</p>
         <span className="study-link">Read the hand study <LinkIcon /></span>
       </Link>
       <ResearchExplorations />
