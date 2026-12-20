@@ -1,26 +1,22 @@
+import Link from "next/link";
 import Image from "next/image";
+import { MindlabResearch } from "./mindlab-research";
+import { ResearchExplorations } from "./research-explorations";
+import { LinkIcon } from "./external-link";
 
-export function StudioResearch() {
-  return <section id="research" className="studio-research section" aria-labelledby="research-title">
-    <div className="container">
-      <h2 id="research-title" className="section-title">More research</h2>
-      <div className="studio-research-collection">
-        <article id="vr" className="studio-vr" aria-labelledby="vr-title">
-          <div className="studio-research-copy">
-            <h3 id="vr-title">VR locomotion</h3>
-            <p>Can a headset turn steps in place into movement through a virtual world, without external trackers or a treadmill?</p>
-          </div>
-          <figure className="studio-movement-art">
-            <Image src="/images/art-vr-stepping.webp"
-              alt="Charcoal and blue paint study of a person wearing a headset and stepping in place"
-              width={1200} height={800} sizes="(max-width: 700px) 90vw, (max-width: 1378px) 48vw, 642px" />
-          </figure>
-        </article>
-        <article id="transport" className="studio-transport" aria-labelledby="transport-title">
-          <h3 id="transport-title">Compact electric transport</h3>
-          <p>How small can an electric vehicle fold while making room for its battery and motor?</p>
-        </article>
-      </div>
+export function StudioResearch({ researchHref }: { researchHref: string }) {
+  return <section id="research" className="studio-research section container" aria-labelledby="research-title">
+    <h2 id="research-title" className="section-title">Research</h2>
+    <MindlabResearch />
+    <div className="research-plates">
+      <Link id="vibe-draw" href={researchHref} className="drawing-plate">
+        <Image src="/images/art-bear-paw-edit.webp" width={1200} height={600} sizes="(max-width: 900px) 90vw, 52vw"
+          alt="A painted blue bear lifting its paw" />
+        <h3>Vibe Draw</h3>
+        <p>Can a second look make a better drawing?</p>
+        <span className="study-link">Read the hand study <LinkIcon /></span>
+      </Link>
+      <ResearchExplorations />
     </div>
   </section>;
 }

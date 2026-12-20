@@ -1,28 +1,28 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
-import { ExternalLink } from "./external-link";
+import { LinkIcon } from "./external-link";
 
 type StudioProjectProps = {
   id: string;
   name: string;
-  purpose: string;
-  detail: string;
+  description: string;
   href: string;
-  destination: string;
-  art: ReactNode;
+  cover: string;
+  example: string;
+  children: ReactNode;
 };
 
-export function StudioProject({ id, name, purpose, detail, href, destination, art }: StudioProjectProps) {
-  return <article id={id} className={`studio-project studio-project-${id}`}
-    aria-labelledby={`${id}-title`}>
-    <div className="studio-project-intro">
-      <h3 id={`${id}-title`}>{name}</h3>
-      <p>{purpose}</p>
-    </div>
-    <a className="studio-project-art" href={href} target="_blank" rel="noopener noreferrer"
-      aria-label={`${destination} (opens in a new tab)`}>{art}</a>
-    <div className="studio-project-detail">
-      <p>{detail}</p>
-      <ExternalLink href={href}>{destination}</ExternalLink>
-    </div>
+export function StudioProject({ id, name, description, href, cover, example, children }: StudioProjectProps) {
+  return <article id={id} className="studio-project" aria-labelledby={`${id}-title`}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className="project-cover">
+      <Image src={cover} width={1280} height={960} alt=""
+        sizes="(max-width: 700px) 90vw, (max-width: 1378px) 44vw, 600px" />
+      <h3 id={`${id}-title`}>{name}<LinkIcon /><span className="visually-hidden"> (opens in a new tab)</span></h3>
+    </a>
+    <p>{description}</p>
+    <details className="project-detail-panel">
+      <summary>{example}</summary>
+      {children}
+    </details>
   </article>;
 }

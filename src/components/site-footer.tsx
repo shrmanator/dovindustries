@@ -7,7 +7,7 @@ export function SiteFooter({ homeHref = "/", invitation = "Work with us.",
   return <footer id="contact" className="site-footer">
       <div className="container">
         <div className="footer-intro">
-          <div className="footer-invitation"><h2>{invitation}</h2><p>{description}</p></div>
+          <div className="footer-invitation"><h2>{invitation}</h2>{description && <p>{description}</p>}</div>
           <a className="text-link contact-link" href="mailto:contact@dovindustries.com">contact@dovindustries.com</a>
         </div>
         <div className="footer-bottom"><Link href={homeHref} className="footer-brand">dovindustries</Link><span>© {new Date().getFullYear()}</span><ExternalLink href="https://github.com/shrmanator">GitHub</ExternalLink></div>

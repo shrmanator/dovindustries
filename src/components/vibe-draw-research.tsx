@@ -1,44 +1,38 @@
-import Image from "next/image";
+import { BearSequence } from "./bear-sequence";
+import "../app/art-direction/bear-sequence.css";
+import "../app/art-direction/bear-playback.css";
+import "../app/art-direction/vibe-hero.css";
 import Link from "next/link";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { HandStudy } from "./hand-study";
+import { SiteHeader } from "./site-header";
+import { SiteFooter } from "./site-footer";
 import "../app/art-direction/studio.css";
 import "../app/art-direction/vibe-draw/research-brief.css";
 
 export function VibeDrawResearch({ homeHref = "/" }: { homeHref?: string }) {
   return <div className="studio-site">
     <SiteHeader homeHref={homeHref} workHref={`${homeHref}#work`} markSrc="/images/bear-mark-clean.webp"
-      researchHref={`${homeHref}#vibe-draw`} />
+      researchHref={`${homeHref}#research`} />
     <main id="main" tabIndex={-1} className="research-brief container">
-      <Link href={`${homeHref}#vibe-draw`} className="research-back">Back to the drawing</Link>
+      <Link href={`${homeHref}#vibe-draw`} className="research-back">Back to research</Link>
       <header className="research-brief-intro">
-        <p>Current research</p>
         <h1>Vibe Draw</h1>
-        <p className="research-thesis">Keeping the drawing editable.</p>
+        <p className="research-thesis">Can a second look make a better drawing?</p>
       </header>
       <div className="research-brief-body">
         <div className="research-brief-text">
-          <section aria-labelledby="parts-title">
-            <h2 id="parts-title">A drawing made of parts</h2>
-            <p>We’re researching super intelligence (SI) that builds a drawing from strokes and keeps track of what they belong to: a paw, a leg, a character. The goal is a drawing you can keep working on.</p>
-          </section>
-          <section aria-labelledby="edit-title">
-            <h2 id="edit-title">Editing what is already there</h2>
-            <p>An artist could select a part and describe a change, or move it directly. Both would work on the same drawing, preserving the strokes and details outside the edit.</p>
-          </section>
-          <section aria-labelledby="connections-title">
-            <h2 id="connections-title">Keeping connected parts coherent</h2>
-            <p>Lifting a paw also affects the leg it belongs to. We’re investigating how an edit can account for those connections while keeping the artist in control of what changes.</p>
-          </section>
+          <p>An artist can step back from a painting, notice a problem with a paw and spend the next few minutes on that one detail. Can an AI use its time the same way?</p>
+          <p>We’re studying whether a model that builds, inspects and revises the same picture can produce better finished artwork than conventional image generation with a similar computing budget.</p>
         </div>
-        <figure className="research-brief-art">
-          <Image src="/images/art-bear-paw-edit.webp" alt="Bear drawing with its front paw lifted"
-            width={1200} height={600} sizes="(max-width: 800px) 90vw, 48vw" />
-          <figcaption>The paw edit in the presentation is the kind of interaction we’re working toward.</figcaption>
-        </figure>
+        <div className="vibe-hero">
+          <BearSequence>
+            <p className="feature-caption">Concept illustration. Raising the paw also changes the angle of the leg.</p>
+          </BearSequence>
+        </div>
       </div>
+      <HandStudy />
     </main>
     <SiteFooter homeHref={homeHref} invitation="Discuss Vibe Draw."
-      description="For questions about the research or collaboration on editable drawing systems." />
+      description="For questions about the drawing experiments or research collaboration." />
   </div>;
 }
