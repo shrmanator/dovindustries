@@ -19,7 +19,7 @@
   font: 400 clamp(34px, 4vw, 58px)/1.08 var(--font-display), Georgia, serif;
   letter-spacing: -.03em;
 }
-.studio-site .site-footer { background: #172f64; color: var(--paper); padding-block: clamp(44px, 6vw, 80px) 24px; }
+.studio-site .site-footer { background: #121831; color: var(--paper); padding-block: clamp(44px, 6vw, 80px) 24px; }
 .studio-site .footer-intro { align-items: end; padding-bottom: 56px; }
 .studio-site .footer-invitation p { max-width: 36ch; color: #e0e6f1; }
 .studio-site .footer-bottom { border-color: #ffffff45; color: #e0e6f1; }

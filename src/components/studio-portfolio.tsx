@@ -19,7 +19,6 @@ export function StudioPortfolio({ homeHref = "/" }: { homeHref?: string }) {
       <WorkSection presentation="studio" />
       <StudioResearch researchHref={researchHref} />
     </main>
-    <SiteFooter homeHref={homeHref} invitation="Discuss the work."
-      description="For research collaborations and questions about our projects." />
+    <SiteFooter homeHref={homeHref} invitation="Get in touch" description="" />
   </div>;
 }
