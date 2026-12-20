@@ -2,12 +2,12 @@
   container-type: inline-size;
   display: grid;
   place-items: center;
-  background: #ded6e8;
+  padding-block: 2% 6%;
   overflow: hidden;
 }
 .sample-receipt {
   position: relative;
-  width: 68%;
+  width: 78%;
   padding: 4.5cqw 5cqw 5.5cqw;
   background: #fffdff;
   color: #382744;
@@ -42,7 +42,7 @@
 }
 .receipt-body output span { font-size: 5cqw; letter-spacing: -.03em; }
 .receipt-foot strong { font-weight: 500; }
-.donation-choices > div { display: flex; gap: 8px; margin-top: 9px; }
+.donation-choices > div { display: flex; gap: 8px; justify-content: center; }
 .donation-choices button {
   min-height: 44px;
   min-width: min(82px, 30%);

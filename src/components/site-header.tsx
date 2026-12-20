@@ -17,6 +17,7 @@ export function SiteHeader({ homeHref = "/", researchHref = "#research", workHre
           <Image src={markSrc} alt="" width={38} height={38} priority />
           <span>dovindustries</span>
         </Link>
+        <p className="studio-intro">Software <span>&amp;</span> research</p>
         <nav className="desktop-nav" aria-label="Primary">
           {navigation.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
         </nav>

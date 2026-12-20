@@ -1,11 +1,12 @@
 .studio-site .studio-research {
+  border-top: 1px solid var(--line);
   margin-block: clamp(54px, 6vw, 88px) clamp(60px, 7vw, 100px);
-  padding-block: 0;
+  padding-block: 32px 0;
   scroll-margin-top: 0;
 }
 .studio-research h3 { font-weight: 550; line-height: 1.12; letter-spacing: -.04em; }
 .studio-research p { color: var(--muted); line-height: 1.5; }
-.studio-mindlab { margin-block: 32px clamp(40px, 5vw, 72px); background: #ece9dc; border-radius: 5px; }
+.studio-mindlab { margin-block: 32px clamp(40px, 5vw, 72px); background: #ece9dc; }
 .mindlab-intro {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
@@ -22,7 +23,28 @@
   gap: 0 clamp(32px, 4vw, 64px);
   align-items: start;
 }
-.research-plates img { width: 100%; height: auto; border-radius: 3px; }
+.hand-proofs {
+  display: flex;
+  background: #f0e8d6;
+  padding-block: 3%;
+  overflow: hidden;
+}
+.hand-proofs img { width: 50%; height: auto; aspect-ratio: 1; object-fit: cover; mix-blend-mode: multiply; }
+.step-diagram, .fold-diagram { position: relative; grid-row: span 2; align-self: center; aspect-ratio: 1.55; overflow: hidden; }
+.step-diagram { display: flex; align-items: center; justify-content: space-between; padding: 5%; background: #d9e6ff; }
+.step-diagram i { width: 1.4%; background: #1649bb; }
+.fold-diagram { background: #f8decc; }
+.fold-diagram i {
+  position: absolute;
+  width: 53%;
+  height: 5%;
+  left: 21%;
+  bottom: 16%;
+  transform-origin: left center;
+  border: 1px solid #bd3a13;
+  border-radius: 1em;
+}
+.fold-diagram i:first-child, .fold-diagram i:last-child { background: #bd3a13; }
 .drawing-plate { grid-row: span 2; }
 .drawing-plate h3 { margin: 20px 0 6px; font-size: var(--studio-title); }
 .study-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; font-weight: 550; }
@@ -38,7 +60,6 @@
   padding-block: 22px;
 }
 .research-plates article:last-child { border-bottom: 1px solid var(--line); }
-.research-plates article img { grid-row: span 2; align-self: center; }
 .research-plates article h3 { font-size: clamp(21px, 2vw, 29px); margin-bottom: 9px; align-self: end; }
 @media (max-width: 900px) {
   .research-plates { grid-template-columns: 1fr; }
@@ -46,8 +67,4 @@
   .research-plates article { grid-template-columns: 35% 1fr; }
   .research-plates article p { font-size: 15px; }
   .mindlab-intro { grid-template-columns: 1fr; gap: 10px; }
-}
-@media (max-width: 480px) {
-  .research-plates article img { aspect-ratio: 1.2; object-fit: cover; }
-  .research-plates #transport img { object-fit: contain; background: #fcf8ef; }
 }

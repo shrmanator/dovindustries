@@ -1,42 +1,23 @@
-.studio-intro {
-  margin: clamp(34px, 4vw, 60px) 0;
-  font: 400 clamp(32px, 3.35vw, 50px)/1.12 var(--font-display), Georgia, serif;
-  letter-spacing: -.042em;
-  text-wrap: balance;
-}
-.studio-intro strong {
-  font: 600 1.06em/1.14 var(--font-dm-sans), Arial, sans-serif;
-  letter-spacing: -.058em;
-}
 .standards-project {
   display: grid;
-  grid-template-columns: 48% 52%;
+  grid-template-columns: 46% 54%;
   align-items: center;
-  background: #121831;
-  color: #fcfbf6;
-  border-radius: 5px;
-  overflow: hidden;
+  padding-block: clamp(56px, 7vw, 112px);
 }
-.standards-copy {
-  grid-column: 1;
-  grid-row: 1;
-  padding: clamp(36px, 4.5vw, 74px) 0 clamp(28px, 3.8vw, 56px) clamp(30px, 4.5vw, 72px);
-}
-.standards-copy h2 {
-  font-size: clamp(52px, 7.2vw, 106px);
-  line-height: .98;
-  font-weight: 550;
-  letter-spacing: -.065em;
+.standards-copy { grid-area: 1 / 1; min-width: 0; position: relative; }
+.standards-copy h1 {
+  font: 550 clamp(68px, 8.8vw, 138px)/1 var(--font-dm-sans), sans-serif;
+  letter-spacing: -.083em;
+  margin-left: -.045em;
 }
 .standards-copy > p {
-  margin: 20px 0 26px;
-  line-height: 1.4;
-  max-width: 34ch;
+  font: 400 clamp(22px, 2vw, 30px)/1.24 var(--font-display), Georgia, serif;
+  letter-spacing: -.033em;
+  max-width: 28ch;
+  margin-block: 20px 30px;
   text-wrap: pretty;
-  font-size: clamp(18px, 1.55vw, 23px);
-  letter-spacing: -.025em;
 }
-.standards-links { display: flex; gap: 26px; margin-top: 12px; }
+.standards-links { display: flex; gap: 24px; margin-top: 8px; color: #1745c1; }
 .setup-command {
   display: flex;
   width: fit-content;
@@ -44,10 +25,10 @@
   align-items: center;
   position: relative;
   padding-left: 12px;
-  background: #080f24;
+  background: #20221f;
   border: 1px solid #414866;
-  border-radius: 5px;
-  color: #b9e8f3;
+  border-radius: 2px;
+  color: #fafafa;
 }
 .setup-command code { user-select: all; overflow-wrap: anywhere; font-size: clamp(13px, 1.12vw, 16px); }
 .setup-command button { display: grid; place-items: center; flex: 0 0 44px; height: 44px; }
@@ -62,49 +43,30 @@
   font-size: 14px;
   border-radius: 4px;
 }
-.standards-copy { min-width: 0; }
-.standards-project :focus-visible { outline-color: #aeedff; }
+
 .terminal-art {
-  position: relative;
-  grid-column: 2;
-  grid-row: 1;
+  grid-area: 1 / 2;
   display: grid;
-  align-items: center;
-  justify-items: center;
-  align-self: stretch;
+  place-items: center;
   container-type: inline-size;
-  background: radial-gradient(ellipse, #252a55 0%, transparent 70%);
-}
-.terminal-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#adb5ef40 .9px,transparent 1px);
-  background-size: 16px 16px;
-  mask-image: linear-gradient(90deg,transparent,black 26%);
+  isolation: isolate;
+  color: #144add;
+  position: relative;
+  aspect-ratio: 1.43;
 }
 .terminal-art pre {
-  position: relative;
+  font: 800 4.05cqw/.97 Consolas, "Liberation Mono", monospace;
   width: 34ch;
-  font: 700 3.7cqw/.99 ui-monospace, Consolas, "Liberation Mono", monospace;
+  transform: translate(6%, -2%);
   letter-spacing: 0;
-  background: linear-gradient(120deg, #ff98d9 10%, #b3a1ff 40%, #82b7ff 67%, #5ee8df 88%);
-  background-clip: text;
-  color: transparent;
+  text-shadow: -1.25cqw .65cqw #144add35, -2.5cqw 1.3cqw #144add1f, -3.75cqw 1.95cqw #144add0c;
   user-select: none;
 }
 @media (max-width: 760px) {
-  .studio-intro { font-size: clamp(24px, 6.6vw, 34px); line-height: 1.16; margin-block: 28px; }
-  .standards-project { grid-template-columns: 100%; }
-  .terminal-art { grid-column: 1; aspect-ratio: 1.68; width: 100%; max-height: 300px; }
-  .terminal-art::before { mask-image: linear-gradient(black 60%, transparent); }
-  .terminal-art pre { font-size: min(3.35cqw, 18px); }
-  .standards-copy { grid-row: 2; padding: 4px 7% 20px; }
-  .standards-copy h2 { font-size: clamp(42px, 13vw, 66px); }
-  .standards-copy > p { margin: 14px 0 18px; font-size: 17px; }
+  .standards-project { grid-template-columns: 100%; padding-block: 16px 32px; }
+  .terminal-art { grid-area: 1 / 1; width: min(100%,420px); justify-self: center; }
+  .standards-copy { grid-area: 2 / 1; margin-top: 14px; }
+  .standards-copy h1 { font-size: clamp(50px, 16vw, 86px); }
+  .standards-copy > p { font-size: 21px; margin-block: 14px 20px; }
   .setup-command code { font-size: clamp(12px, 3vw, 15px); }
-  .standards-links { margin-top: 10px; }
-}
-@media (forced-colors: active) {
-  .terminal-art pre { color: CanvasText; }
 }
