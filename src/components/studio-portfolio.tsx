@@ -15,6 +15,9 @@ export function StudioPortfolio({ homeHref = "/" }: { homeHref?: string }) {
   return <div className="studio-site">
     <SiteHeader homeHref={homeHref} markSrc="/images/bear-mark-clean.webp" />
     <main id="main" tabIndex={-1}>
+      <div className="container">
+        <h1 className="studio-statement">Dovindustries is an independent studio. We build software, and research AI drawing, game characters, VR and electric transport.</h1>
+      </div>
       <StandardsProject />
       <WorkSection presentation="studio" />
       <StudioResearch researchHref={researchHref} />

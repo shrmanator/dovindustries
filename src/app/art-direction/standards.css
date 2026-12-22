@@ -1,48 +1,31 @@
+.studio-statement {
+  max-width: 64ch;
+  padding-top: clamp(28px, 3.4vw, 52px);
+  font: 400 clamp(23px, 2.3vw, 34px)/1.24 var(--font-display), Georgia, serif;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
 .standards-project {
   display: grid;
   grid-template-columns: 46% 54%;
   align-items: center;
-  padding-block: clamp(56px, 7vw, 112px);
+  padding-block: clamp(28px, 3.5vw, 56px) clamp(56px, 6vw, 96px);
 }
 .standards-copy { grid-area: 1 / 1; min-width: 0; position: relative; }
-.standards-copy h1 {
+.standards-copy h2 {
   font: 550 clamp(68px, 8.8vw, 138px)/1 var(--font-dm-sans), sans-serif;
   letter-spacing: -.083em;
   margin-left: -.045em;
 }
-.standards-copy > p {
+.standards-summary {
   font: 400 clamp(22px, 2vw, 30px)/1.24 var(--font-display), Georgia, serif;
   letter-spacing: -.033em;
   max-width: 28ch;
-  margin-block: 20px 30px;
+  margin-block: 20px 12px;
   text-wrap: pretty;
 }
-.standards-links { display: flex; gap: 24px; margin-top: 8px; color: #1745c1; }
-.setup-command {
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  align-items: center;
-  position: relative;
-  padding-left: 12px;
-  background: #20221f;
-  border: 1px solid #414866;
-  border-radius: 2px;
-  color: #fafafa;
-}
-.setup-command code { user-select: all; overflow-wrap: anywhere; font-size: clamp(13px, 1.12vw, 16px); }
-.setup-command button { display: grid; place-items: center; flex: 0 0 44px; height: 44px; }
-.setup-command button:hover { color: white; }
-.setup-command [role=status]:not(:empty) {
-  position: absolute;
-  bottom: 100%;
-  right: 0;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 5px 10px;
-  font-size: 14px;
-  border-radius: 4px;
-}
+.standards-copy .standards-detail { max-width: 40ch; margin-bottom: 28px; color: var(--muted); font-size: 17px; }
+.standards-copy .text-link { min-height: 48px; padding-inline: 18px; background: #20221f; border-radius: 2px; color: #fafafa; }
 
 .terminal-art {
   grid-area: 1 / 2;
@@ -66,7 +49,6 @@
   .standards-project { grid-template-columns: 100%; padding-block: 16px 32px; }
   .terminal-art { grid-area: 1 / 1; width: min(100%,420px); justify-self: center; }
   .standards-copy { grid-area: 2 / 1; margin-top: 14px; }
-  .standards-copy h1 { font-size: clamp(50px, 16vw, 86px); }
-  .standards-copy > p { font-size: 21px; margin-block: 14px 20px; }
-  .setup-command code { font-size: clamp(12px, 3vw, 15px); }
+  .standards-copy h2 { font-size: clamp(50px, 16vw, 86px); }
+  .standards-summary { font-size: 21px; margin-block: 14px 10px; }
 }
