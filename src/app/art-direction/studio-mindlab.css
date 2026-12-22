@@ -1,11 +1,11 @@
 .studio-mindlab { scroll-margin-top: 24px; }
 .studio-research .studio-mindlab h3 { color: #414c34; font-size: var(--studio-title); }
 .mindlab-replay { overflow: hidden; border-radius: 0; background: #ece9dc; color: #47513d; }
-.mindlab-replay-toolbar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 8px 20px; font-size: 14px; }
+.mindlab-replay-toolbar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 8px var(--mindlab-inset); font-size: 14px; }
 .mindlab-replay-playback { display: flex; align-items: center; gap: 16px; }
 .mindlab-replay-playback button { min-height: 44px; min-width: 76px; cursor: pointer; background: #414c34; color: white; border-radius: 4px; }
 .mindlab-replay button:focus-visible { outline: 2px solid #46523a; outline-offset: 3px; }
-.mindlab-replay-body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center; }
+.mindlab-replay-body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; align-items: center; margin: 12px var(--mindlab-inset) 20px; }
 .mindlab-replay-scene { display: block; width: 100%; height: auto; }
 .mindlab-ground { fill: #ece9dc; }
 .mindlab-floor { fill: #e0dece; }
@@ -21,8 +21,8 @@
 .mindlab-recorded-person text { fill: #8d573b; text-anchor: start; font-size: 27px; }
 .mindlab-recorded-seeker circle { fill: #46523a; }
 .mindlab-recorded-seeker path { fill: #ece9dc; }
-.mindlab-recorded-seeker text { fill: #46523a; text-anchor: end; font-size: 27px; }
-.mindlab-replay-story { padding: 16px 24px 16px 0; min-height: 160px; }
+.mindlab-recorded-seeker text { fill: #46523a; text-anchor: end; font-size: 27px; paint-order: stroke; stroke: #e0dece; stroke-width: 10px; }
+.mindlab-replay-story { padding-block: 16px; min-height: 160px; }
 .studio-research .mindlab-story-label { margin-bottom: 8px; font-size: 14px; color: #667257; }
 .mindlab-replay-story h4 { font-size: 24px; line-height: 1.2; letter-spacing: -.035em; font-weight: 500; margin-bottom: 10px; }
 .studio-research .mindlab-replay-story > p:not(.mindlab-story-label) { font-size: 14px; line-height: 1.5; color: #57614e; }
@@ -33,23 +33,22 @@
 .mindlab-response-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .mindlab-response-heading button { min-width: 44px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .mindlab-recorded-response blockquote { margin-block: 8px; font-size: 14px; color: #34402a; }
-.mindlab-replay-stages { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-inline: 24px; border-top: 1px solid #d0d1c0; }
+.mindlab-replay-stages { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-inline: var(--mindlab-inset); border-top: 1px solid #d0d1c0; }
 .mindlab-replay-stages button { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 13px; color: #57614e; cursor: pointer; }
 .mindlab-replay-stages button[aria-pressed='true'] { color: #34402a; font-weight: 600; }
 .mindlab-replay-progress { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #d0d1c0; }
 .mindlab-replay-progress span { display: block; height: 100%; background: #46523a; transform-origin: left; }
-.mindlab-replay figcaption { padding: 12px 20px 16px; font-size: 14px; color: #57614e; }
+.mindlab-replay figcaption { padding: 12px var(--mindlab-inset) 16px; font-size: 14px; color: #57614e; }
 @media (max-width: 700px) {
   .studio-research .studio-mindlab h3 { font-size: 32px; }
-  .mindlab-replay-toolbar { padding: 8px 16px; gap: 12px; font-size: 14px; }
+  .mindlab-replay-toolbar { gap: 12px; }
   .mindlab-replay-playback { gap: 8px; }
-  .mindlab-replay-body { grid-template-columns: 1fr; gap: 0; }
-  .mindlab-replay-story { grid-row: 1; padding: 12px 18px 8px; min-height: 124px; }
+  .mindlab-replay-body { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
+  .mindlab-replay-story { grid-row: 1; padding: 12px 0; min-height: 124px; }
   .studio-research .mindlab-story-label { margin-bottom: 8px; font-size: 13px; }
   .mindlab-replay-story h4 { font-size: 19px; margin-bottom: 8px; line-height: 1.2; }
   .studio-research .mindlab-replay-story > p:not(.mindlab-story-label) { font-size: 13px; line-height: 1.45; }
-  .mindlab-replay-stages { margin-inline: 16px; }
   .mindlab-replay-stages button { font-size: 13px; }
   .mindlab-room-labels, .mindlab-recorded-person text, .mindlab-recorded-seeker text { font-size: 36px; }
-  .mindlab-replay figcaption { padding-inline: 16px; line-height: 1.5; }
+  .mindlab-replay figcaption { line-height: 1.5; }
 }

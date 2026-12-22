@@ -1,33 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MINDLAB_REPLAY_DURATION, stageStart, type ReplayStage } from "../utils/mindlab-replay";
 
-export function useMindlabReplay(scene: RefObject<SVGSVGElement | null>) {
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeToMotion(notify: () => void) {
+  const query = matchMedia(reducedMotionQuery);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+export function useMindlabReplay() {
   const [elapsed, setElapsed] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useSyncExternalStore(subscribeToMotion, () => matchMedia(reducedMotionQuery).matches, () => false);
   const position = useRef(0);
-  const manuallyControlled = useRef(false);
 
   useEffect(() => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const finish = () => { position.current = MINDLAB_REPLAY_DURATION; setElapsed(position.current); setPlaying(false); };
-    const observer = new IntersectionObserver(([entry]) => {
-      setReducedMotion(reduced.matches);
-      if (manuallyControlled.current) { observer.disconnect(); return; }
-      if (!entry.isIntersecting || entry.intersectionRatio < .75) return;
-      if (reduced.matches) finish();
-      else setPlaying(true);
-      observer.disconnect();
-    }, { threshold: .75 });
-    if (scene.current) observer.observe(scene.current);
-    const preference = () => { setReducedMotion(reduced.matches); if (reduced.matches) finish(); };
     const visibility = () => { if (document.hidden) setPlaying(false); };
-    reduced.addEventListener("change", preference);
     document.addEventListener("visibilitychange", visibility);
-    return () => { observer.disconnect(); reduced.removeEventListener("change", preference); document.removeEventListener("visibilitychange", visibility); };
-  }, [scene]);
+    return () => document.removeEventListener("visibilitychange", visibility);
+  }, []);
 
   useEffect(() => {
     if (!playing) return;
@@ -45,14 +38,12 @@ export function useMindlabReplay(scene: RefObject<SVGSVGElement | null>) {
   }, [playing]);
 
   const toggle = () => {
-    manuallyControlled.current = true;
     if (position.current >= MINDLAB_REPLAY_DURATION) { position.current = 0; setElapsed(0); }
     setPlaying(!playing);
   };
   const select = (stage: ReplayStage) => {
-    manuallyControlled.current = true;
     position.current = stageStart[stage]; setElapsed(position.current); setPlaying(false);
   };
-  const pause = () => { manuallyControlled.current = true; setPlaying(false); };
+  const pause = () => setPlaying(false);
   return { elapsed, playing, reducedMotion, toggle, select, pause, complete: elapsed >= MINDLAB_REPLAY_DURATION };
 }

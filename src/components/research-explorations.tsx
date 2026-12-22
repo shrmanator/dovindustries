@@ -15,7 +15,7 @@ export function ResearchExplorations() {
     <article id="vr">
       <StepDiagram />
       <h3>VR locomotion</h3>
-      <p>{vrResearchDescription}</p>
+      <p>{vrResearchDescription}<span className="research-status">Early work, no write-up yet</span></p>
     </article>
     <article id="transport">
       <div className="fold-diagram" aria-hidden="true">
@@ -23,7 +23,7 @@ export function ResearchExplorations() {
           <i key={index} style={{ transform: `rotate(${-index * 7.5}deg)` }} />)}
       </div>
       <h3>Compact electric transport</h3>
-      <p>{transportResearchDescription}</p>
+      <p>{transportResearchDescription}<span className="research-status">Early work, no write-up yet</span></p>
     </article>
   </>;
 }
