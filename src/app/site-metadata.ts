@@ -19,11 +19,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE, description: SITE_DESCRIPTION, url: SITE_URL,
     siteName: "Dovindustries", locale: "en_US", type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Dovindustries: software and research" }],
+    images: [{ url: "/images/share-preview.png", width: 1200, height: 630, alt: "Dovindustries: software and research" }],
   },
   twitter: {
     card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION,
-    images: ["/opengraph-image"],
+    images: ["/images/share-preview.png"],
   },
   robots: { index: true, follow: true },
 };
