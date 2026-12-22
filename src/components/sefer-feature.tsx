@@ -8,7 +8,7 @@ export function SeferFeature() {
       alt="A shelf of old leather-bound seforim with gold lettering, among them Tehillim, Mishlei and Mishnah Berurah. One volume of Shulchan Aruch is pulled forward." />
     <div id="simplysefer" className="feature-copy">
       <h2 id="simplysefer-title">Simply Sefer</h2>
-      <p>A seforim marketplace that writes your listing from a photo.</p>
+      <p>A marketplace just for seforim.</p>
       <ExternalLink href="https://simplysefer.com">Visit Simply Sefer</ExternalLink>
     </div>
   </section>;
