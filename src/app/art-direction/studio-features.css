@@ -21,9 +21,9 @@
 @keyframes cover-lifts { to { background: transparent; } }
 
 /* The room is wide. It fills its box from the left, where the story is, and labels keep their place in it. */
-.mindlab-film { container-type: size; position: relative; width: 100%; height: var(--side); }
-.mindlab-film .scene-picture { width: 100%; height: 100%; overflow: clip; }
-.mindlab-room {
+.wide-film { container-type: size; position: relative; width: 100%; height: var(--side); }
+.wide-film .scene-picture { width: 100%; height: 100%; overflow: clip; }
+.wide-room {
   --wide: max(100cqw, 100cqh * 16 / 9);
   position: absolute;
   top: calc((100cqh - var(--wide) * 9 / 16) * .3);
@@ -31,7 +31,17 @@
   width: var(--wide);
   height: calc(var(--wide) * 9 / 16);
 }
-.scene-picture .mindlab-room img { height: 100%; object-fit: cover; }
+.scene-picture .wide-room img { height: 100%; object-fit: cover; }
+.abc-year {
+  position: absolute;
+  top: 19%;
+  left: 59%;
+  margin: 0;
+  color: #faf8f2;
+  font: 400 clamp(20px, 3.4vw, 58px)/1.05 var(--font-display), Georgia, serif;
+  letter-spacing: -.035em;
+  pointer-events: none;
+}
 .mindlab-noise {
   position: absolute;
   top: 88%;
@@ -80,11 +90,13 @@
 @media (min-aspect-ratio: 1/1) {
   /* The crowd thins out along the curve of the ring. */
   .drawing-feature { --inner: radial-gradient(circle farthest-side at 33% 54%, #000 86%, transparent 101%); }
-  .mindlab-feature { --edge: linear-gradient(transparent, #000 9%, #000 84%, transparent); }
-  .scene.mindlab-feature .scene-stage { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .mindlab-feature .mindlab-film { grid-area: 1 / 1; width: 100%; height: var(--room); }
-  .mindlab-feature .feature-copy { position: relative; grid-area: 1 / 1; align-self: end; margin-left: 60vw; padding-block: 0 calc(var(--room) * .08); }
-  .mindlab-feature .feature-copy > p { margin-bottom: 0; }
+  .wide-scene { --edge: linear-gradient(transparent, #000 9%, #000 84%, transparent); }
+  .scene.wide-scene .scene-stage { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .wide-scene .wide-film { grid-area: 1 / 1; width: 100%; height: var(--room); }
+  .wide-scene .feature-copy { position: relative; grid-area: 1 / 1; align-self: end; margin-left: 60vw; padding-block: 0 calc(var(--room) * .08); }
+  .wide-scene .feature-copy > p { margin-bottom: 0; }
+  .abc-feature .feature-copy { margin-left: 64vw; }
+  .abc-feature h2 { font-size: clamp(30px, 3.7vw, 76px); } /* two lines, below the counter */
   .sefer-feature { --inner: linear-gradient(to right, transparent, #000 16%); }
   .sefer-feature .feature-copy > p { max-width: 20ch; }
   .scene.sefer-feature .scene-stage { grid-template-columns: minmax(max-content, 1fr) var(--side); }
@@ -94,10 +106,12 @@
 
 /* A phone on its side is too short to hold a scene still, so the whole room shows and scrolls by. */
 @media (min-aspect-ratio: 1/1) and (max-height: 439.98px) {
-  .mindlab-feature .mindlab-film { height: auto; aspect-ratio: 16 / 9; }
+  .wide-scene .wide-film { height: auto; aspect-ratio: 16 / 9; }
 }
 
 @media (max-aspect-ratio: 1/1) {
   .mindlab-mind { width: 21%; }
+  /* Only the left of the room shows here, so the year moves to the wall beside the window. */
+  .abc-year { top: 11%; left: 5%; width: 5em; font-size: clamp(18px, 5.6vw, 44px); }
   .feature-copy { padding: 28px var(--gutter) 24px; }
 }
