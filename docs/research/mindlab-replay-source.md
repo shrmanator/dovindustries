@@ -27,12 +27,12 @@ Thirty-six original position, facing and visibility samples are curated into
 `src/content/mindlab-discovery-run.ts`. Position and facing interpolate between
 samples; visibility changes only at the actual recorded sample.
 
-The homepage film (`public/images/mindlab-noise.bin`) no longer uses this
+The homepage film (`public/images/mindlab-wind.bin`) no longer uses this
 excerpt. It is an invented 3D illustration of where MindLab is headed, not a
-recorded run and not a capture of the game. A soldier hears the same noise three
-times. Each reaction starts from the state the last one left: a startle that
-settles, a wary look, then the thought that someone is making the noise. The
-figures, room, movement, thoughts and words are all made for the film.
+recorded run and not a capture of the game. A soldier hears a mug fall, startles,
+settles, says it must have been the wind and leaves, then waits in the dark for
+whoever is hiding to look out. The figures, room, movement, thoughts and words
+are all made for the film.
 
 The ending means visual contact restored and approach executed. It is not a
 recorded capture, hiding-place clearance, game victory, successful learning,
