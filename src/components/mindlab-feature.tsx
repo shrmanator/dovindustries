@@ -5,7 +5,7 @@ export function MindlabFeature() {
     <MindlabFilm />
     <div className="feature-copy">
       <h2 id="mindlab-title">MindLab</h2>
-      <p>Game characters that act on what they can see.</p>
+      <p>Game characters you have to outsmart.</p>
     </div>
   </section>;
 }
