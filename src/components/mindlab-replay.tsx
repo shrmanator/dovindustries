@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { recordedTime, replayStage, MINDLAB_REPLAY_DURATION, type ReplayStage } from "../utils/mindlab-replay";
 import { useMindlabReplay } from "./use-mindlab-replay";
 import { MindlabReplayScene } from "./mindlab-replay-scene";
@@ -12,8 +11,7 @@ const stages: { id: ReplayStage; label: string }[] = [
 ];
 
 export function MindlabReplay() {
-  const scene = useRef<SVGSVGElement>(null);
-  const replay = useMindlabReplay(scene);
+  const replay = useMindlabReplay();
   const stage = replayStage(replay.elapsed);
   const time = recordedTime(replay.elapsed);
   const selected = stage === "observe" ? "subject" : stage === "act" ? "interpret" : stage;
@@ -26,7 +24,7 @@ export function MindlabReplay() {
       </div>
     </div>
     <div className="mindlab-replay-body">
-      <MindlabReplayScene sceneRef={scene} time={time} elapsed={replay.elapsed} reducedMotion={replay.reducedMotion} />
+      <MindlabReplayScene time={time} elapsed={replay.elapsed} reducedMotion={replay.reducedMotion} />
       <MindlabReplayStory stage={stage} time={time} />
     </div>
     <div className="mindlab-replay-stages" role="group" aria-label="Explore the recorded sequence">

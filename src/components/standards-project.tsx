@@ -1,6 +1,5 @@
 import { ExternalLink } from "./external-link";
 import { StandardsBear } from "./standards-bear";
-import { SetupCommand } from "./setup-command";
 
 export function StandardsProject() {
   return <div className="container">
@@ -9,11 +8,7 @@ export function StandardsProject() {
       <div className="standards-copy">
         <h1 id="standards-title">Standards</h1>
         <p>One set of coding rules for every AI agent.</p>
-        <SetupCommand />
-        <div className="standards-links">
-          <ExternalLink href="https://github.com/shrmanator/dovindustries-standards">GitHub</ExternalLink>
-          <ExternalLink href="https://www.npmjs.com/package/@dovindustries/standards">npm</ExternalLink>
-        </div>
+        <ExternalLink href="https://github.com/shrmanator/dovindustries-standards">View on GitHub</ExternalLink>
       </div>
     </article>
   </div>;

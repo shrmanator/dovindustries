@@ -1,17 +1,17 @@
 import { mindlabRecordedRun, mindlabSeekerTrack } from "../content/mindlab-discovery-run";
 import { sampleRecordedPose, worldToDiagram } from "../utils/mindlab-replay";
-import { mindlabViewBox } from "../utils/mindlab-camera";
+import { mindlabViewBox, showsSeekerLabel } from "../utils/mindlab-camera";
 
-type SceneProps = { time: number; elapsed: number; reducedMotion: boolean; sceneRef: RefObject<SVGSVGElement | null> };
+type SceneProps = { time: number; elapsed: number; reducedMotion: boolean };
 
-export function MindlabReplayScene({ time, elapsed, reducedMotion, sceneRef }: SceneProps) {
+export function MindlabReplayScene({ time, elapsed, reducedMotion }: SceneProps) {
   const pose = sampleRecordedPose(mindlabSeekerTrack, time);
   const seeker = worldToDiagram(pose.x, pose.z);
   const person = worldToDiagram(...mindlabRecordedRun.person);
   const subject = elapsed < 2000;
   const trail = mindlabSeekerTrack.filter(p => p[0] <= time).map(p => worldToDiagram(p[1], p[2]));
   trail.push(seeker);
-  return <svg ref={sceneRef} className="mindlab-replay-scene" viewBox={mindlabViewBox(elapsed, reducedMotion)} role="img"
+  return <svg className="mindlab-replay-scene" viewBox={mindlabViewBox(elapsed, reducedMotion)} role="img"
     aria-label={subject ? "The person to find is in Living, outside the seeker's current view." : pose.visible ? "The seeker has visual contact with the person in Living and approaches them." : "The seeker turns, looking for the person it has lost sight of."}>
     <rect width="900" height="600" className="mindlab-ground" />
     <g className="mindlab-floor">
@@ -44,8 +44,7 @@ export function MindlabReplayScene({ time, elapsed, reducedMotion, sceneRef }: S
     <g className="mindlab-recorded-seeker" transform={`translate(${seeker.x} ${seeker.y})`} opacity={subject ? .2 : 1}>
       <circle r="14" />
       <path transform={`rotate(${pose.facing})`} d="M-5 5L0-6L5 5Z" />
-      <text x="-35" y="-10" opacity={subject ? 0 : 1}>Seeker</text>
+      <text x="-35" y="-10" opacity={showsSeekerLabel(elapsed, reducedMotion) ? 1 : 0}>Seeker</text>
     </g>
   </svg>;
 }
-import type { RefObject } from "react";
