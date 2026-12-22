@@ -30,9 +30,9 @@
   aspect-ratio: 1.43;
 }
 .terminal-art pre {
-  font: 800 4.05cqw/.97 Consolas, "Liberation Mono", monospace;
-  width: 34ch;
-  transform: translate(6%, -2%);
+  font: 800 2.36cqw/.97 Consolas, "Liberation Mono", monospace;
+  width: 64ch;
+  transform: translate(3%, -1%);
   letter-spacing: 0;
   text-shadow: -1.25cqw .65cqw #144add35, -2.5cqw 1.3cqw #144add1f, -3.75cqw 1.95cqw #144add0c;
   user-select: none;

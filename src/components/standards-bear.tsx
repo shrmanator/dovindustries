@@ -2,28 +2,43 @@
 
 import { useEffect, useRef } from "react";
 
-// The terminal mark printed by @dovindustries/standards setup.
-const bear = `                  ########
-               ##############
-              ################
-      ##########################
-   ###############################
- #################################
-################################
-############################
-############################
-###########################
-############################
-############################
-#########     ######## #####
-####### ###### ####### #####
-#######  #####   ######  ####`;
+// The bear logo drawn in the character that starts every rule heading.
+const bear = `                                     ####
+                                   ##############
+                                  ###################
+                                  #####################
+                                ########################
+                              ###########################
+                            #######################  ######
+                ###################################  #########
+            ####################################################
+          #####################################################
+        #######################################################
+      #######################################################
+     #####################################################
+     ################################################
+    ###############################################
+   ###############################################
+   ###############################################
+   ##############################################
+  ###############################################
+  ###############################################
+  ##############################################
+  ##############################################
+ ###################################### ########
+ ###############         #############  ########
+ ##############  #######  ############  ########
+ #############  #########  ###########  ########
+##############  #########  ############  #########
+##############  ##########  ############  #########
+ #############   #########   ############ #########`;
 
-const rows = bear.split("\n").map(row => row.padEnd(34));
+const columns = 64;
+const rows = bear.split("\n").map(row => row.padEnd(columns));
 const symbols = "const{}=>[]lint()&&test();typecheck./*+-";
 const duration = 3200;
 
-// A diagonal wave resolves fragments of code into the package's terminal mark.
+// A diagonal wave resolves fragments of code into the bear.
 type Ripple = { x: number; y: number; start: number };
 
 function frame(elapsed: number, ripple?: Ripple) {
@@ -32,13 +47,13 @@ function frame(elapsed: number, ripple?: Ripple) {
     const seed = x * 17 + y * 43 + x * y;
     if (ripple) {
       const distance = Math.hypot(x - ripple.x, (y - ripple.y) * 1.65);
-      const age = elapsed - ripple.start - distance * 26;
-      if (distance < 13 && age >= 0 && age < 380 - distance * 17) {
+      const age = elapsed - ripple.start - distance * 14;
+      if (distance < 24 && age >= 0 && age < 380 - distance * 9) {
         return character === " " ? "·" : symbols[(seed + tick) % symbols.length];
       }
     }
     if (character === " ") return character;
-    const settle = 300 + (33 - x) * 57 + y * 40 + seed % 390;
+    const settle = 300 + (columns - x) * 30 + y * 21 + seed % 390;
     if (elapsed >= settle) return character;
     if (elapsed < settle - 1200) return seed % 4 === 0 ? "·" : character;
     return symbols[(seed + tick) % symbols.length];
@@ -73,7 +88,7 @@ export function StandardsBear() {
       if (reduced.matches) return;
       const bounds = node.getBoundingClientRect();
       ripple = {
-        x: (event.clientX - bounds.left) * 34 / bounds.width - .5,
+        x: (event.clientX - bounds.left) * columns / bounds.width - .5,
         y: (event.clientY - bounds.top) * rows.length / bounds.height - .5,
         start: performance.now() - start,
       };
