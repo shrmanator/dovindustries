@@ -3,18 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 
 // The story is invented. It shows where MindLab is headed, not a recorded run.
-const THOUGHTS = [
-  { from: 0, text: "I heard something over there." },
-  { from: 2.1, text: "Unless someone wants me to look there." },
-  { from: 4.9, text: "Behind the couch." },
-  { from: 9.9, text: "I heard something over there." },
+const MIND = [
+  { from: 0, says: false, text: "Something moved over there." },
+  { from: 1.7, says: false, text: "Wait. Too loud. That was on purpose." },
+  { from: 3.6, says: false, text: "So where are you really?" },
+  { from: 4.8, says: false, text: "There. Behind the couch." },
+  { from: 6.7, says: true, text: "You can come out now." },
+  { from: 9.9, says: false, text: "Something moved over there." },
 ];
 
 export function MindlabFilm() {
   const film = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
-  const [thought, setThought] = useState(THOUGHTS[0].text);
+  const [moment, setMoment] = useState(MIND[0]);
 
   useEffect(() => {
     const video = film.current;
@@ -38,16 +40,18 @@ export function MindlabFilm() {
 
   const followFilm = () => {
     const time = film.current?.currentTime ?? 0;
-    setThought(THOUGHTS.findLast(({ from }) => time >= from)?.text ?? THOUGHTS[0].text);
+    setMoment(MIND.findLast(({ from }) => time >= from) ?? MIND[0]);
   };
 
   return <div className="mindlab-film">
     <video ref={film} src="/videos/mindlab-room.mp4" poster="/images/mindlab-room.webp" width={1000} height={1000}
       muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={followFilm}
-      aria-label="A dark living room seen from above. A guard points his flashlight at a noise, suspects it was a trick, turns around and finds someone in red hiding behind the couch." />
+      aria-label="A dark living room seen from above. A guard points his flashlight at a noise, decides it was a trick, turns around, finds someone in red hiding behind the couch and tells them to come out." />
     <p className="mindlab-mind" aria-hidden="true">
-      <small>The guard is thinking</small>
-      <span>{thought}</span>
+      <small>{moment.says ? "The guard says" : "The guard is thinking"}</small>
+      <span key={moment.text}>
+        {moment.text.split(" ").map((word, index) => <i key={index} style={{ animationDelay: `${index * 130}ms` }}>{word} </i>)}
+      </span>
     </p>
     <button type="button" onClick={toggle} aria-label={playing ? "Pause MindLab animation" : "Play MindLab animation"}>
       <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
