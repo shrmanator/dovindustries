@@ -1,9 +1,12 @@
 "use client";
 
+import { Frank_Ruhl_Libre } from "next/font/google";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { whenNear } from "../utils/frame-pack";
 import { followScene, MOVES } from "../utils/scroll-scene";
+
+const hebrew = Frank_Ruhl_Libre({ weight: "400", subsets: ["hebrew"], display: "swap", preload: false });
 
 const LAST = 149;
 
@@ -12,13 +15,13 @@ const LAST = 149;
 // Numbers are frames of the film.
 const NOISE = 27;
 const MIND = [
-  { from: 0, says: false, text: "" },
-  { from: 37, says: false, text: "What was that?" },
-  { from: 53, says: false, text: "" },
-  { from: 60, says: true, text: "“Must have been the wind.”" },
-  { from: 82, says: false, text: "" },
-  { from: 100, says: false, text: "Behind the couch. Give it a minute." },
-  { from: 131, says: false, text: "" },
+  { from: 0, says: false, text: "", means: "" },
+  { from: 37, says: false, text: "מה זה היה?", means: "What was that?" },
+  { from: 53, says: false, text: "", means: "" },
+  { from: 60, says: true, text: "זה בטח הרוח.", means: "Must have been the wind." },
+  { from: 82, says: false, text: "", means: "" },
+  { from: 100, says: false, text: "מאחורי הספה. נחכה דקה.", means: "Behind the couch. Give it a minute." },
+  { from: 131, says: false, text: "", means: "" },
 ];
 
 export function MindlabFilm() {
@@ -44,14 +47,15 @@ export function MindlabFilm() {
   return <div className="mindlab-film">
     <div className="scene-picture"><div className="mindlab-room">
       <Image src="/images/mindlab-wind.webp" width={1600} height={900} sizes="(max-aspect-ratio: 1/1) 178vw, 100vw"
-        alt="A dark living room. Someone in a black mask hides behind the couch and knocks over a mug. An Israeli soldier spins toward the sound, says it must have been the wind and walks out. When the one hiding looks over the couch, four green night vision lenses are watching from the dark doorway." />
+        alt="A dark living room. Someone in a black mask hides behind the couch and knocks over a mug. An Israeli soldier spins toward the sound, says in Hebrew that it must have been the wind and walks out. When the one hiding looks over the couch, two green night vision lenses are watching from the dark doorway." />
       <canvas ref={film} width={1600} height={900} aria-hidden="true" />
       {noise && <span className="mindlab-noise" aria-hidden="true">clink</span>}
       {moment.text && <p className="mindlab-mind" aria-hidden="true" data-says={moment.says || undefined}>
         <small>{moment.says ? "The soldier says" : "The soldier is thinking"}</small>
-        <span key={moment.text}>
+        <span key={moment.text} className={hebrew.className} lang="he" dir="rtl">
           {moment.text.split(" ").map((word, index) => <i key={index} style={{ animationDelay: `${index * 110}ms` }}>{word} </i>)}
         </span>
+        <em>{moment.means}</em>
       </p>}
     </div></div>
   </div>;

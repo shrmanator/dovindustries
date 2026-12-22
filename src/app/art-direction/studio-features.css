@@ -67,10 +67,11 @@
   pointer-events: none;
   text-shadow: 0 0 14px #0009;
 }
-.mindlab-mind small { font-size: min(15px, 3.8vw); color: #c9c5bb; }
-.mindlab-mind span { font: 400 clamp(min(20px, 5.1vw), 2.2vw, 36px)/1.16 var(--font-display), Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
+.mindlab-mind small { white-space: nowrap; font-size: min(15px, 3.8vw); color: #c9c5bb; }
+.mindlab-mind span { justify-self: start; font-size: clamp(min(23px, 5.9vw), 2.5vw, 40px); line-height: 1.12; text-wrap: balance; }
 .mindlab-mind i { font-style: normal; }
-.mindlab-mind:not([data-says]) i { font-style: italic; }
+.mindlab-mind em { font: 400 clamp(min(16px, 4.1vw), 1.35vw, 22px)/1.25 var(--font-display), Georgia, serif; color: #ddd9cf; text-wrap: balance; }
+.mindlab-mind:not([data-says]) em { font-style: italic; }
 @media (prefers-reduced-motion: no-preference) {
   .mindlab-mind i { animation: word-arrives .25s ease-out both; }
 }
@@ -97,5 +98,6 @@
 }
 
 @media (max-aspect-ratio: 1/1) {
+  .mindlab-mind { width: 21%; }
   .feature-copy { padding: 28px var(--gutter) 24px; }
 }
