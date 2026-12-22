@@ -18,15 +18,17 @@ export function SceneLights() {
     const site = marker.current?.closest<HTMLElement>(".studio-site");
     if (!site || !matchMedia(MOVES).matches) return;
     const stop = new AbortController();
+    const header = site.querySelector<HTMLElement>(".site-header");
     const [first, ...scenes] = Array.from(site.querySelectorAll<HTMLElement>(".scene"));
 
+    let night = false;
     // The scene opens as a growing circle. The header sits above the stage, so it draws the same circle.
     const open = (stage: HTMLElement, { from, x, y }: Opening, color: string, progress: number) => {
       const start = site.querySelector(from)?.getBoundingClientRect();
       // It is also open when someone jumps so far down the page that the scene before has gone.
       if (progress === 1 || !start || (progress > 0 && start.bottom < 0)) {
         stage.style.setProperty("--opening", "none");
-        site.style.setProperty(`--${color}-circle`, "200vmax at 0 0");
+        header?.style.setProperty(`--${color}-circle`, "200vmax at 0 0");
         return true;
       }
       const { left, top, width, height } = stage.getBoundingClientRect();
@@ -34,7 +36,7 @@ export function SceneLights() {
       const reach = Math.hypot(Math.max(at[0], width - at[0]), Math.max(at[1], height - at[1]) + top);
       const radius = (progress ** 2.4 * reach * 1.02).toFixed(1);
       stage.style.setProperty("--opening", `circle(${radius}px at ${at[0].toFixed(1)}px ${at[1].toFixed(1)}px)`);
-      site.style.setProperty(`--${color}-circle`, `${radius}px at ${(at[0] + left).toFixed(1)}px ${(at[1] + top).toFixed(1)}px`);
+      header?.style.setProperty(`--${color}-circle`, `${radius}px at ${(at[0] + left).toFixed(1)}px ${(at[1] + top).toFixed(1)}px`);
       return false;
     };
 
@@ -47,7 +49,8 @@ export function SceneLights() {
         if (opening) {
           const opened = open(stage, opening, index ? "blue" : "night", progress);
           if (index === 0) {
-            site.style.setProperty("--night", opened ? "1" : "0");
+            if (opened !== night) site.style.setProperty("--night", opened ? "1" : "0"); // every element inherits it
+            night = opened;
             site.toggleAttribute("data-turning", progress > 0 && !opened);
           }
           return;

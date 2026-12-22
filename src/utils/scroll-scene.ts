@@ -27,25 +27,41 @@ function sceneProgress(section: HTMLElement, from: number, to: number) {
 }
 
 type Scene = { from: number; to: number; fastest?: number; signal: AbortSignal; show: (progress: number) => void };
+type Follower = { target: () => number; fastest: number; show: (progress: number) => void; shown: number };
+
+const followers = new Set<Follower>();
+let request = 0;
+let last = 0;
+let resized = false;
+
+function step(now: number) {
+  request = 0;
+  const seconds = Math.min(.05, (now - last) / 1000);
+  last = now;
+  // Measure every scene before changing any, so the browser lays the page out once a frame.
+  const moves = Array.from(followers, (follower) => ({ follower, target: follower.target() }));
+  for (const { follower, target } of moves) {
+    const next = approach(follower.shown, target, seconds, follower.fastest);
+    if (next !== follower.shown || resized) follower.show(next);
+    follower.shown = next;
+    if (next !== target) follow();
+  }
+  resized = false;
+}
+
+function follow() {
+  request ||= requestAnimationFrame(step);
+}
 
 /** Calls `show` with 0 to 1 as the section around `element` scrolls between two distances. */
 export function followScene(element: HTMLElement, { from, to, fastest = 1, signal, show }: Scene) {
   const section = element.closest<HTMLElement>(".scene");
   if (!section) return;
-  let shown = sceneProgress(section, from, to);
-  let request = 0;
-  let last = 0;
-  const step = (now: number) => {
-    request = 0;
-    const target = sceneProgress(section, from, to);
-    shown = approach(shown, target, Math.min(.05, (now - last) / 1000), fastest);
-    last = now;
-    show(shown);
-    if (shown !== target) request = requestAnimationFrame(step);
-  };
-  const follow = () => { request ||= requestAnimationFrame(step); };
+  const target = () => sceneProgress(section, from, to);
+  const follower = { target, fastest, show, shown: target() };
+  followers.add(follower);
   addEventListener("scroll", follow, { passive: true, signal });
-  addEventListener("resize", follow, { signal });
-  signal.addEventListener("abort", () => cancelAnimationFrame(request));
-  show(shown);
+  addEventListener("resize", () => { resized = true; follow(); }, { signal });
+  signal.addEventListener("abort", () => followers.delete(follower));
+  show(follower.shown);
 }
