@@ -2,7 +2,7 @@
 
 The discovery excerpt is curated from run `20261012-085228` in
 `shrmanator/MindLab`, revision `d989888f5e563784d29298cd37c43b4f71a53ed1`
-on the unmerged `review-issue14` branch. It is a schematic reconstruction,
+on the unmerged `review-issue14` branch. It is a reconstruction,
 not gameplay footage. Sources were checked on 13 October 2026.
 
 Sources: `Transcripts/events-20261012-085228.jsonl` and the corresponding
@@ -25,14 +25,14 @@ Recorded events:
 
 Thirty-six original position, facing and visibility samples are curated into
 `src/content/mindlab-discovery-run.ts`. Position and facing interpolate between
-samples; visibility changes only at the actual recorded sample. The presentation
-holds the initial position to introduce the person, then holds the accepted model
-response for reading. Its camera framing is editorial; the positions are recorded.
+samples; visibility changes only at the actual recorded sample.
 
-The beginning highlights the person for the visitor before shifting attention
-to the seeker. That introductory emphasis is not the seeker's perception.
-The model quote reflects the earlier sighting supplied in its input, rather than
-a new range measurement at the instant the response was accepted.
+The homepage film (`public/videos/mindlab-room.mp4`) is a 3D illustration made
+from this excerpt, not a capture of the game. The seeker's position and facing
+and the person's position are recorded. The furniture, figures, lighting and
+camera are invented. The light spans the game's own field of view, 35 degrees
+either side. It uses moments from 113.87 to 114.90 and 116.30 to 117.22, slowed down;
+the seeker is standing still in the part left out.
 
 The ending means visual contact restored and approach executed. It is not a
 recorded capture, hiding-place clearance, game victory, successful learning,
