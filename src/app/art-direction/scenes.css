@@ -44,9 +44,10 @@
   .scene { --run: 1.7; position: relative; height: calc(var(--stage) * (1 + var(--run))); pointer-events: none; }
   .scene-first { --run: .6; }
   .sefer-feature { --run: 2.2; }
-  .mindlab-feature { --run: 3.2; }
-  .scene-last { --run: .5; }
+  .mindlab-feature { --run: 3.8; }
+  .scene-last { --run: .8; --best: .8; }
   .scene:not(.scene-first) { margin-top: calc(var(--stage) * -1.5); }
+  .scene.scene-last { margin-top: calc(var(--stage) * -1.8); }
   .scene-stage {
     position: sticky;
     top: var(--bar);
@@ -57,6 +58,9 @@
     opacity: var(--melt, 1);
     clip-path: var(--opening, none);
   }
+  .scene-last .scene-stage { mask: var(--closing, none) no-clip; }
+  /* The last room shrinks into the eye. It keeps its own layer so it is not redrawn on the way. */
+  .mindlab-feature .scene-stage { transform: var(--shrink, none); transform-origin: var(--shrink-to, 0 0); will-change: transform; }
   .scene[data-away] .scene-stage { pointer-events: none; }
   .scene-stage .scene-picture { opacity: var(--picture-left, 1); }
   .scene-stage .feature-copy { opacity: calc(var(--words, 1) * var(--words-left, 1)); }
@@ -76,7 +80,7 @@
   .studio-site .site-header {
     border-bottom: 0;
     background:
-      radial-gradient(circle var(--blue-circle, 0px at 0 0), #133fba 100%, transparent 0),
+      var(--closing, linear-gradient(transparent, transparent)),
       radial-gradient(circle var(--night-circle, 0px at 0 0), #171614 100%, transparent 0),
       linear-gradient(var(--line) 0 0) 50% 100% / min(var(--content), 100% - 2 * var(--gutter)) 1px no-repeat,
       var(--paper);
