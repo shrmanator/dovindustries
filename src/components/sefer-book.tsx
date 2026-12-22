@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import { whenNear } from "../utils/frame-pack";
 import { followScene, MOVES } from "../utils/scroll-scene";
 
-const LAST = 59; // the slow start, up to moment 20, keeps every second frame
+const LAST = 63;
 
-// One book leaves the shelf as the page scrolls. Only the part of the picture that changes is painted.
+// One book leaves the shelf as the page scrolls, and turns to show its front cover.
 export function SeferBook() {
   const cover = useRef<HTMLCanvasElement>(null);
 
@@ -15,13 +15,10 @@ export function SeferBook() {
     if (!canvas || !matchMedia(MOVES).matches) return;
     const stop = new AbortController();
     whenNear(canvas, "simplysefer-book", stop.signal, (paint) => {
-      followScene(canvas, { from: .2, to: 1.2, signal: stop.signal, show: (progress) => {
-        const moment = progress * LAST;
-        paint(moment < 20.5 ? Math.round(moment / 2) : Math.round(moment) - 10);
-      } });
+      followScene(canvas, { from: .2, to: 1.35, signal: stop.signal, show: (progress) => paint(Math.round(progress * LAST)) });
     });
     return () => stop.abort();
   }, []);
 
-  return <canvas ref={cover} width={744} height={1200} aria-hidden="true" />;
+  return <canvas ref={cover} width={1200} height={1200} aria-hidden="true" />;
 }

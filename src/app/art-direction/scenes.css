@@ -43,6 +43,7 @@
   .studio-site { --stage: calc(100lvh - var(--bar)); background: color-mix(in srgb, #171614 calc(var(--night) * 100%), var(--paper)); }
   .scene { --run: 1.7; position: relative; height: calc(var(--stage) * (1 + var(--run))); pointer-events: none; }
   .scene-first { --run: .6; }
+  .sefer-feature { --run: 2.2; }
   .mindlab-feature { --run: 3.2; }
   .scene-last { --run: .5; }
   .scene:not(.scene-first) { margin-top: calc(var(--stage) * -1.5); }
@@ -67,7 +68,7 @@
   /* A link to a scene lands where its picture is at its best, not at the start of the melt. */
   .scene { scroll-margin-top: calc(var(--bar) - var(--header-height) - 24px - var(--stage) * var(--best, .6)); }
   .drawing-feature { --best: 1.1; }
-  .sefer-feature { --best: .75; }
+  .sefer-feature { --best: 1.4; }
   .mindlab-feature { --best: .75; }
   .scene-first { --best: 0; }
 
