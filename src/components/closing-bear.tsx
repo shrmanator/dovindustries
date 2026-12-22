@@ -15,7 +15,7 @@ export function ClosingBear() {
     const node = mark.current;
     if (!node || !matchMedia(MOVES).matches) return;
     const stop = new AbortController();
-    followScene(node, { from: .2, to: .8, fastest: .8, signal: stop.signal, show: (progress) => {
+    followScene(node, { from: .5, to: 1.2, fastest: .8, signal: stop.signal, show: (progress) => {
       node.textContent = progress === 1 ? finished : frame(progress * duration, undefined, drawn);
     } });
     return () => {

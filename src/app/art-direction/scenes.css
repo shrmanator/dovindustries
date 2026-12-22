@@ -45,10 +45,10 @@
   .scene-first { --run: .6; }
   .sefer-feature { --run: 2.2; }
   .abc-feature { --run: 3.2; }
-  .mindlab-feature { --run: 3.8; }
-  .scene-last { --run: .8; --best: .8; }
+  .mindlab-feature { --run: 4.3; }
+  .scene-last { --run: 1.2; --best: 1.2; }
   .scene:not(.scene-first) { margin-top: calc(var(--stage) * -1.5); }
-  .scene.scene-last { margin-top: calc(var(--stage) * -1.8); }
+  .scene.scene-last { margin-top: calc(var(--stage) * -2.2); }
   .scene-stage {
     position: sticky;
     top: var(--bar);
@@ -60,8 +60,21 @@
     clip-path: var(--opening, none);
   }
   .scene-last .scene-stage { mask: var(--closing, none) no-clip; }
-  /* The last room shrinks into the eye. It keeps its own layer so it is not redrawn on the way. */
-  .mindlab-feature .scene-stage { transform: var(--shrink, none); transform-origin: var(--shrink-to, 0 0); will-change: transform; }
+  /* The film ends on black with one glint. The black turns out to be the bear's eye, and the glint stays in it. */
+  .mindlab-feature .scene-stage::after {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 40px;
+    aspect-ratio: 1;
+    background: radial-gradient(circle closest-side, #f4f7ff 22%, #c9d6ff66 40%, transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mindlab-feature .scene-stage[style*="--glint"]::after { opacity: 1; transform: var(--glint); }
+  .scene-last pre { transform: scale(var(--pull, 1)); transform-origin: 81.25% 24.1%; }
+  .scene-last .footer-bottom { opacity: var(--signed, 1); }
   .scene[data-away] .scene-stage { pointer-events: none; }
   .scene-stage .scene-picture { opacity: var(--picture-left, 1); }
   .scene-stage .feature-copy { opacity: calc(var(--words, 1) * var(--words-left, 1)); }
@@ -75,7 +88,7 @@
   .drawing-feature { --best: 1.1; }
   .sefer-feature { --best: 1.4; }
   .abc-feature { --best: 1.5; }
-  .mindlab-feature { --best: .75; }
+  .mindlab-feature { --best: 1.45; }
   .scene-first { --best: 0; }
 
   /* The header sits above the stage, so it draws the same opening circles as the scenes under it. */
