@@ -1,64 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-// The bear logo drawn in the character that starts every rule heading.
-const bear = `                                     ####
-                                   ##############
-                                  ###################
-                                  #####################
-                                ########################
-                              ###########################
-                            #######################  ######
-                ###################################  #########
-            ####################################################
-          #####################################################
-        #######################################################
-      #######################################################
-     #####################################################
-     ################################################
-    ###############################################
-   ###############################################
-   ###############################################
-   ##############################################
-  ###############################################
-  ###############################################
-  ##############################################
-  ##############################################
- ###################################### ########
- ###############         #############  ########
- ##############  #######  ############  ########
- #############  #########  ###########  ########
-##############  #########  ############  #########
-##############  ##########  ############  #########
- #############   #########   ############ #########`;
-
-const columns = 64;
-const rows = bear.split("\n").map(row => row.padEnd(columns));
-const symbols = "const{}=>[]lint()&&test();typecheck./*+-";
-const duration = 3200;
-
-// A diagonal wave resolves fragments of code into the bear.
-type Ripple = { x: number; y: number; start: number };
-
-function frame(elapsed: number, ripple?: Ripple) {
-  const tick = Math.floor(elapsed / 85);
-  return rows.map((row, y) => Array.from(row, (character, x) => {
-    const seed = x * 17 + y * 43 + x * y;
-    if (ripple) {
-      const distance = Math.hypot(x - ripple.x, (y - ripple.y) * 1.65);
-      const age = elapsed - ripple.start - distance * 14;
-      if (distance < 24 && age >= 0 && age < 380 - distance * 9) {
-        return character === " " ? "·" : symbols[(seed + tick) % symbols.length];
-      }
-    }
-    if (character === " ") return character;
-    const settle = 300 + (columns - x) * 30 + y * 21 + seed % 390;
-    if (elapsed >= settle) return character;
-    if (elapsed < settle - 1200) return seed % 4 === 0 ? "·" : character;
-    return symbols[(seed + tick) % symbols.length];
-  }).join("")).join("\n");
-}
+import { bear, columns, duration, frame, rows, type Ripple } from "../utils/bear-art";
 
 export function StandardsBear() {
   const mark = useRef<HTMLPreElement>(null);

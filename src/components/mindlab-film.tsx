@@ -1,62 +1,47 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { whenNear } from "../utils/frame-pack";
+import { followScene, MOVES, portion } from "../utils/scroll-scene";
+
+const LAST = 111;
 
 // The story is invented. It shows where MindLab is headed, not a recorded run.
 const MIND = [
   { from: 0, says: false, text: "Something moved over there." },
-  { from: 1.7, says: false, text: "Wait. Too loud. That was on purpose." },
-  { from: 3.6, says: false, text: "So where are you really?" },
-  { from: 4.8, says: false, text: "There. Behind the couch." },
-  { from: 6.7, says: true, text: "You can come out now." },
-  { from: 9.9, says: false, text: "Something moved over there." },
+  { from: .13, says: false, text: "Wait. Too loud. That was on purpose." },
+  { from: .32, says: false, text: "So where are you really?" },
+  { from: .55, says: false, text: "There. Behind the couch." },
+  { from: .82, says: true, text: "“You can come out now.”" },
 ];
 
 export function MindlabFilm() {
-  const film = useRef<HTMLVideoElement>(null);
-  const stopped = useRef(false);
-  const [playing, setPlaying] = useState(false);
+  const film = useRef<HTMLCanvasElement>(null);
   const [moment, setMoment] = useState(MIND[0]);
 
   useEffect(() => {
-    const video = film.current;
-    if (!video) return;
-    stopped.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) video.pause();
-      else if (!stopped.current) video.play().catch(() => {});
-    }, { threshold: .35 });
-    observer.observe(video);
-    return () => observer.disconnect();
+    const canvas = film.current;
+    if (!canvas || !matchMedia(MOVES).matches) return;
+    const stop = new AbortController();
+    whenNear(canvas, "mindlab-room", stop.signal, (paint) => {
+      followScene(canvas, { from: .4, to: 1.75, fastest: .5, signal: stop.signal, show: (progress) => {
+        paint(Math.round(portion(progress, .2, .9) * LAST));
+        setMoment(MIND.findLast(({ from }) => progress >= from) ?? MIND[0]);
+      } });
+    });
+    return () => stop.abort();
   }, []);
 
-  const toggle = () => {
-    const video = film.current;
-    if (!video) return;
-    stopped.current = !video.paused;
-    if (stopped.current) video.pause();
-    else video.play().catch(() => {});
-  };
-
-  const followFilm = () => {
-    const time = film.current?.currentTime ?? 0;
-    setMoment(MIND.findLast(({ from }) => time >= from) ?? MIND[0]);
-  };
-
-  return <div className="mindlab-film">
-    <video ref={film} src="/videos/mindlab-room.mp4" poster="/images/mindlab-room.webp" width={1000} height={1000}
-      muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={followFilm}
-      aria-label="A dark living room seen from above. A guard points his flashlight at a noise, decides it was a trick, turns around, finds someone in red hiding behind the couch and tells them to come out." />
-    <p className="mindlab-mind" aria-hidden="true">
+  return <div className="scene-picture mindlab-film">
+    <Image src="/images/mindlab-room.webp" width={1000} height={1000} sizes="(max-aspect-ratio: 1/1) 100vw, 60vw"
+      alt="A dark living room seen from above. A guard points his flashlight at a noise, decides it was a trick, turns around, finds someone in red hiding behind the couch and tells them to come out." />
+    <canvas ref={film} width={1000} height={1000} aria-hidden="true" />
+    <p className="mindlab-mind" aria-hidden="true" data-says={moment.says || undefined}>
       <small>{moment.says ? "The guard says" : "The guard is thinking"}</small>
       <span key={moment.text}>
-        {moment.text.split(" ").map((word, index) => <i key={index} style={{ animationDelay: `${index * 130}ms` }}>{word} </i>)}
+        {moment.text.split(" ").map((word, index) => <i key={index} style={{ animationDelay: `${index * 110}ms` }}>{word} </i>)}
       </span>
     </p>
-    <button type="button" onClick={toggle} aria-label={playing ? "Pause MindLab animation" : "Play MindLab animation"}>
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-        <path d={playing ? "M1 0H5V14H1ZM9 0H13V14H9Z" : "M2 0L13 7L2 14Z"} />
-      </svg>
-    </button>
   </div>;
 }

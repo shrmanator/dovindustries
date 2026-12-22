@@ -29,8 +29,10 @@
   font: 400 clamp(34px, 4vw, 58px)/1.08 var(--font-display), Georgia, serif;
   letter-spacing: -.03em;
 }
-.studio-site .site-footer { background: #133fba; color: var(--paper); padding-block: clamp(44px, 6vw, 80px) 24px; }
-.studio-site .footer-intro { align-items: end; padding-bottom: 56px; }
+.studio-site .site-footer { background: #133fba; color: var(--paper); padding-block: clamp(44px, 6vw, 80px) 24px; display: grid; }
+.studio-site .site-footer .container { display: grid; grid-template-rows: 1fr auto; }
+.studio-site .footer-intro { align-items: center; padding-bottom: 56px; }
+.studio-site .contact-link { font-size: clamp(24px, 2.9vw, 44px); font-weight: 550; letter-spacing: -.05em; line-height: 1.1; }
 .studio-site .footer-invitation p { max-width: 36ch; color: #e0e6f1; }
 .studio-site .footer-bottom { border-color: #ffffff45; color: #e0e6f1; }
 @media (max-width: 700px) {
@@ -38,4 +40,5 @@
   .studio-site .brand { font-size: 20px; gap: 8px; }
   .studio-site .brand img { width: 30px; height: 30px; }
   .studio-site .footer-intro { align-items: start; padding-bottom: 40px; }
+  .studio-site .contact-link { font-size: clamp(20px, 6.6vw, 34px); }
 }
