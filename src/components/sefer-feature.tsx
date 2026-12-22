@@ -1,17 +1,14 @@
 import Image from "next/image";
-import { LinkIcon } from "./external-link";
+import { ExternalLink } from "./external-link";
 
 export function SeferFeature() {
   return <section id="work" className="sefer-feature" aria-labelledby="simplysefer-title">
-    <a id="simplysefer" href="https://simplysefer.com" target="_blank" rel="noopener noreferrer">
-      <div className="container sefer-copy">
-        <h2 id="simplysefer-title">Simply Sefer<LinkIcon /></h2>
-        <p>Identify a sefer from a photo, find a copy or sell one from your shelf.</p>
-        <span className="visually-hidden">(opens in a new tab)</span>
-      </div>
-      <Image src="/images/simplysefer-bereishis.webp" width={2172} height={724} sizes="(max-width: 700px) 200vw, 100vw"
-        alt="Painting of a river at night, with deer drinking beneath fig, olive and palm trees" />
-    </a>
-    <p className="container sefer-caption">Its homepage painting follows the weekly parsha. This one is for Bereishis.</p>
+    <div id="simplysefer" className="feature-copy">
+      <h2 id="simplysefer-title">Simply Sefer</h2>
+      <p>A seforim marketplace that writes your listing from a photo.</p>
+      <ExternalLink href="https://simplysefer.com">Visit Simply Sefer</ExternalLink>
+    </div>
+    <Image src="/images/simplysefer-listing.webp" width={1139} height={803} sizes="(max-width: 860px) 92vw, 56vw"
+      alt="The Simply Sefer listing form. A photo of a brown sefer has been turned into the title Chochmah U'Mussar by Rav Dr. Salomon Breuer, with a description." />
   </section>;
 }
