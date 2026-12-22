@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 
 const SIZE = 1000;
 const OPENING = .2; // drawn without scrolling: the trapeze and the man's legs
+const ARRIVED = .68; // drawn by scrolling; the falling woman then draws herself while you watch
 const INK = 0x141618; // the drawing's own black, blue first
 
 // Covers the finished drawing in its own black and lifts the cover as the page scrolls.
@@ -47,10 +48,11 @@ export function DrawingReveal() {
         // On tall screens the drawing already shows below the bear, so it starts from where it rests.
         const start = Math.min(innerHeight * .85, top + scrollY);
         const end = Math.min(start - 1, Math.max(innerHeight * .55 - height / 2, 90));
-        target = OPENING + (1 - OPENING) * Math.min(1, Math.max(0, (start - top) / (start - end)));
+        const scrolled = Math.min(1, Math.max(0, (start - top) / (start - end)));
+        target = scrolled === 1 ? 1 : OPENING + (ARRIVED - OPENING) * scrolled;
         const elapsed = Math.min(.05, (now - last) / 1000);
         const change = (target - shown) * (1 - Math.exp(-9 * elapsed));
-        shown += Math.sign(change) * Math.min(Math.abs(change), elapsed * .9);
+        shown += Math.sign(change) * Math.min(Math.abs(change), elapsed * (target === 1 && shown >= ARRIVED - .01 ? .2 : .9));
         if (Math.abs(target - shown) < .002) shown = target;
       }
       last = now;

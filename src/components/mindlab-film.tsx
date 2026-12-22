@@ -14,20 +14,28 @@ const MIND = [
 
 export function MindlabFilm() {
   const film = useRef<HTMLVideoElement>(null);
+  const mind = useRef<HTMLParagraphElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [moment, setMoment] = useState(MIND[0]);
 
   useEffect(() => {
     const video = film.current;
-    if (!video) return;
+    if (!video || !mind.current) return;
     stopped.current = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const observer = new IntersectionObserver(([entry]) => {
+    const leaving = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) video.pause();
-      else if (!stopped.current) video.play().catch(() => {});
     }, { threshold: .35 });
-    observer.observe(video);
-    return () => observer.disconnect();
+    // The story starts once his thoughts are on screen, so the first one is never missed.
+    const arriving = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !stopped.current) video.play().catch(() => {});
+    }, { threshold: .9 });
+    leaving.observe(video);
+    arriving.observe(mind.current);
+    return () => {
+      leaving.disconnect();
+      arriving.disconnect();
+    };
   }, []);
 
   const toggle = () => {
@@ -47,12 +55,14 @@ export function MindlabFilm() {
     <video ref={film} src="/videos/mindlab-room.mp4" poster="/images/mindlab-room.webp" width={1000} height={1000}
       muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={followFilm}
       aria-label="A dark living room seen from above. A guard points his flashlight at a noise, decides it was a trick, turns around, finds someone in red hiding behind the couch and tells them to come out." />
-    <p className="mindlab-mind" aria-hidden="true">
-      <small>{moment.says ? "The guard says" : "The guard is thinking"}</small>
-      <span key={moment.text}>
-        {moment.text.split(" ").map((word, index) => <i key={index} style={{ animationDelay: `${index * 130}ms` }}>{word} </i>)}
-      </span>
-    </p>
+    <div className="mindlab-mind" aria-hidden="true">
+      <p ref={mind}>
+        <small>{moment.says ? "The guard says" : "The guard is thinking"}</small>
+        <span key={moment.text}>
+          {moment.text.split(" ").map((word, index) => <i key={index} style={{ animationDelay: `${index * 130}ms` }}>{word} </i>)}
+        </span>
+      </p>
+    </div>
     <button type="button" onClick={toggle} aria-label={playing ? "Pause MindLab animation" : "Play MindLab animation"}>
       <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
         <path d={playing ? "M1 0H5V14H1ZM9 0H13V14H9Z" : "M2 0L13 7L2 14Z"} />
