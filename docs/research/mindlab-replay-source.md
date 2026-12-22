@@ -34,6 +34,10 @@ camera are invented. The light spans the game's own field of view, 35 degrees
 either side. It uses moments from 113.87 to 114.90 and 116.30 to 117.22, slowed down;
 the seeker is standing still in the part left out.
 
+The thoughts shown over the film, and the noise they refer to, are invented.
+They show where MindLab is headed: a character that can suspect a trick. They
+are not taken from the run. The turn is slowed down further than the rest.
+
 The ending means visual contact restored and approach executed. It is not a
 recorded capture, hiding-place clearance, game victory, successful learning,
 finished SDK or proof of the project's broader generalization hypothesis.
