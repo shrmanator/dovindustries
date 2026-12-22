@@ -36,6 +36,11 @@
   pointer-events: none;
 }
 .mindlab-mind span { font: 400 clamp(17px, 1.6vw, 24px)/1.25 var(--font-display), Georgia, serif; letter-spacing: -.02em; }
+.mindlab-mind i { font-style: normal; }
+@media (prefers-reduced-motion: no-preference) {
+  .mindlab-mind i { animation: word-arrives .25s ease-out both; }
+}
+@keyframes word-arrives { from { opacity: 0; } }
 .mindlab-mind small { font-size: 14px; color: #c9c5bb; }
 .mindlab-film button {
   position: absolute;
