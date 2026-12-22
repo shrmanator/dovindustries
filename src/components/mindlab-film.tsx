@@ -8,7 +8,7 @@ const MIND = [
   { from: 1.7, says: false, text: "Wait. Too loud. That was on purpose." },
   { from: 3.6, says: false, text: "So where are you really?" },
   { from: 4.8, says: false, text: "There. Behind the couch." },
-  { from: 6.7, says: true, text: "You can come out now." },
+  { from: 6.7, says: true, text: "“You can come out now.”" },
   { from: 9.9, says: false, text: "Something moved over there." },
 ];
 
@@ -56,7 +56,7 @@ export function MindlabFilm() {
       muted loop playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={followFilm}
       aria-label="A dark living room seen from above. A guard points his flashlight at a noise, decides it was a trick, turns around, finds someone in red hiding behind the couch and tells them to come out." />
     <div className="mindlab-mind" aria-hidden="true">
-      <p ref={mind}>
+      <p ref={mind} data-says={moment.says || undefined}>
         <small>{moment.says ? "The guard says" : "The guard is thinking"}</small>
         <span key={moment.text}>
           {moment.text.split(" ").map((word, index) => <i key={index} style={{ animationDelay: `${index * 130}ms` }}>{word} </i>)}

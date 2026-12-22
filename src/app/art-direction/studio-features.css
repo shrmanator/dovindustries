@@ -38,7 +38,7 @@
 /* His thoughts stay at the bottom of the window while the dark floor behind them scrolls in. */
 .mindlab-mind {
   position: absolute;
-  bottom: clamp(16px, 5vw, 90px);
+  bottom: clamp(14px, 3.6vw, 66px);
   left: max(var(--gutter), (100vw - var(--content)) / 2);
   display: flex;
   align-items: flex-end;
@@ -48,7 +48,9 @@
   pointer-events: none;
 }
 .mindlab-mind p { position: sticky; bottom: 24px; display: grid; gap: 4px; }
-.mindlab-mind span { font: 400 clamp(17px, 1.6vw, 24px)/1.25 var(--font-display), Georgia, serif; letter-spacing: -.02em; }
+.mindlab-mind span { font: 400 clamp(20px, 2.2vw, 36px)/1.16 var(--font-display), Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
+.mindlab-mind p:not([data-says]) span { color: #d6d2c8; font-style: italic; }
+.mindlab-mind p:not([data-says]) i { font-style: inherit; }
 .mindlab-mind i { font-style: normal; }
 @media (prefers-reduced-motion: no-preference) {
   .mindlab-mind i { animation: word-arrives .25s ease-out both; }
