@@ -1,31 +1,23 @@
-.studio-statement {
-  max-width: 64ch;
-  padding-top: clamp(28px, 3.4vw, 52px);
-  font: 400 clamp(23px, 2.3vw, 34px)/1.24 var(--font-display), Georgia, serif;
-  letter-spacing: -.03em;
-  text-wrap: balance;
-}
 .standards-project {
   display: grid;
   grid-template-columns: 46% 54%;
   align-items: center;
-  padding-block: clamp(28px, 3.5vw, 56px) clamp(56px, 6vw, 96px);
+  padding-block: clamp(56px, 7vw, 112px);
 }
 .standards-copy { grid-area: 1 / 1; min-width: 0; position: relative; }
-.standards-copy h2 {
+.standards-copy h1 {
   font: 550 clamp(68px, 8.8vw, 138px)/1 var(--font-dm-sans), sans-serif;
   letter-spacing: -.083em;
   margin-left: -.045em;
 }
-.standards-summary {
+.standards-copy > p {
   font: 400 clamp(22px, 2vw, 30px)/1.24 var(--font-display), Georgia, serif;
   letter-spacing: -.033em;
   max-width: 28ch;
-  margin-block: 20px 12px;
-  text-wrap: pretty;
+  margin-block: 20px 16px;
+  text-wrap: balance;
 }
-.standards-copy .standards-detail { max-width: 40ch; margin-bottom: 28px; color: var(--muted); font-size: 17px; }
-.standards-copy .text-link { min-height: 48px; padding-inline: 18px; background: #20221f; border-radius: 2px; color: #fafafa; }
+.standards-copy .text-link { color: #1745c1; }
 
 .terminal-art {
   grid-area: 1 / 2;
@@ -49,6 +41,6 @@
   .standards-project { grid-template-columns: 100%; padding-block: 16px 32px; }
   .terminal-art { grid-area: 1 / 1; width: min(100%,420px); justify-self: center; }
   .standards-copy { grid-area: 2 / 1; margin-top: 14px; }
-  .standards-copy h2 { font-size: clamp(50px, 16vw, 86px); }
-  .standards-summary { font-size: 21px; margin-block: 14px 10px; }
+  .standards-copy h1 { font-size: clamp(50px, 16vw, 86px); }
+  .standards-copy > p { font-size: 21px; margin-block: 14px 8px; }
 }
