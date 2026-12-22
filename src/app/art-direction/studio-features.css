@@ -34,8 +34,8 @@
 .scene-picture .mindlab-room img { height: 100%; object-fit: cover; }
 .mindlab-noise {
   position: absolute;
-  top: 24.5%;
-  left: 20.5%;
+  top: 88%;
+  left: 28%;
   color: #ffe2b0;
   font: italic 400 clamp(20px, 1.9vw, 34px)/1 var(--font-display), Georgia, serif;
   text-shadow: 0 0 10px #000c;
@@ -57,17 +57,18 @@
 @keyframes noise-spreads { from { transform: translate(-50%, -50%) scale(.15); } to { opacity: 0; transform: translate(-50%, -50%); } }
 .mindlab-mind {
   position: absolute;
-  bottom: 8%;
-  left: max(var(--gutter), (100vw - var(--content)) / 2);
+  top: 15%;
+  left: 36.5%;
   display: grid;
   gap: 4px;
-  max-width: calc(100% - var(--gutter) * 2);
+  width: 25%;
+  margin: 0;
   color: #faf8f2;
   pointer-events: none;
   text-shadow: 0 0 14px #0009;
 }
-.mindlab-mind small { font-size: 15px; color: #c9c5bb; }
-.mindlab-mind span { font: 400 clamp(20px, 2.2vw, 36px)/1.16 var(--font-display), Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
+.mindlab-mind small { font-size: min(15px, 3.8vw); color: #c9c5bb; }
+.mindlab-mind span { font: 400 clamp(min(20px, 5.1vw), 2.2vw, 36px)/1.16 var(--font-display), Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
 .mindlab-mind i { font-style: normal; }
 .mindlab-mind:not([data-says]) i { font-style: italic; }
 @media (prefers-reduced-motion: no-preference) {
@@ -78,7 +79,7 @@
 @media (min-aspect-ratio: 1/1) {
   /* The crowd thins out along the curve of the ring. */
   .drawing-feature { --inner: radial-gradient(circle farthest-side at 33% 54%, #000 86%, transparent 101%); }
-  .mindlab-feature { --edge: linear-gradient(transparent, #000 9%, #000 62%, #0008); }
+  .mindlab-feature { --edge: linear-gradient(transparent, #000 9%, #000 84%, transparent); }
   .scene.mindlab-feature .scene-stage { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .mindlab-feature .mindlab-film { grid-area: 1 / 1; width: 100%; height: var(--room); }
   .mindlab-feature .feature-copy { position: relative; grid-area: 1 / 1; align-self: end; margin-left: 60vw; padding-block: 0 calc(var(--room) * .08); }
@@ -88,6 +89,11 @@
   .scene.sefer-feature .scene-stage { grid-template-columns: minmax(max-content, 1fr) var(--side); }
   .sefer-feature .scene-picture { order: 1; }
   .sefer-feature .feature-copy { padding: 48px clamp(32px, 4.5vw, 80px) 48px max(var(--gutter), (100vw - var(--content)) / 2); }
+}
+
+/* A phone on its side is too short to hold a scene still, so the whole room shows and scrolls by. */
+@media (min-aspect-ratio: 1/1) and (max-height: 439.98px) {
+  .mindlab-feature .mindlab-film { height: auto; aspect-ratio: 16 / 9; }
 }
 
 @media (max-aspect-ratio: 1/1) {
