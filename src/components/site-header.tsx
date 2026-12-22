@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MobileNav } from "./mobile-nav";
 type SiteHeaderProps = { homeHref?: string; researchHref?: string; workHref?: string; markSrc?: string };
 
 export function SiteHeader({ homeHref = "/", researchHref = "#research", workHref = "#work", markSrc = "/images/bear-mark.webp" }: SiteHeaderProps) {
@@ -18,10 +17,9 @@ export function SiteHeader({ homeHref = "/", researchHref = "#research", workHre
           <span>dovindustries</span>
         </Link>
         <p className="studio-intro">Software <span>&amp;</span> research</p>
-        <nav className="desktop-nav" aria-label="Primary">
+        <nav className="site-nav" aria-label="Primary">
           {navigation.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
         </nav>
-        <MobileNav links={navigation} />
       </div>
     </header>
   </>;

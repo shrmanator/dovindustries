@@ -5,35 +5,24 @@ import { followScene, HOLDS, MOVES, portion } from "../utils/scroll-scene";
 
 // How long scenes share the window. Both match the overlaps in scenes.css.
 const MELT = .5;
-const CLOSE = .8;
+const CLOSE = 1.2;
 
 // The bear's eye, as parts of the width and height of its drawing. The dark scenes open out of the eye
 // of the first bear, and go back into the eye of the last one.
 const EYE = { x: .8125, y: .241, size: .0125 };
 
-// What the page closes on: between the doorway and the one hiding, as parts of the film.
-const STORY = { film: ".mindlab-room", x: .36, y: .42 };
-
-/** Where the story is on its stage. Offsets are used because they do not change while the stage is moved. */
-function storyOn(stage: HTMLElement) {
-  let node = stage.querySelector<HTMLElement>(STORY.film);
-  let x = (node?.offsetWidth ?? 0) * STORY.x;
-  let y = (node?.offsetHeight ?? 0) * STORY.y;
-  for (; node && node !== stage; node = node.offsetParent as HTMLElement | null) {
-    x += node.offsetLeft;
-    y += node.offsetTop;
-  }
-  return { x, y };
-}
+// The glint the last film ends on, as parts of its picture.
+const GLINT = { film: ".mindlab-room", x: .31, y: .5 };
 
 function eyeOf(bear: Element | null, stage: DOMRect) {
   if (!bear) return;
+  // The eye is what the closing bear is scaled around, so it stays where it is. The bear's own width does not.
   const { left, top, width, height, bottom } = bear.getBoundingClientRect();
   const x = left + width * EYE.x - stage.left;
   const y = top + height * EYE.y - stage.top;
   // Far enough to cover the whole window, header included.
   const reach = Math.hypot(Math.max(x, stage.width - x), Math.max(y, stage.height - y) + stage.top) * 1.02;
-  return { x, y, reach, size: width * EYE.size, gone: bottom < 0 };
+  return { x, y, reach, size: (bear as HTMLElement).offsetWidth * EYE.size, gone: bottom < 0 };
 }
 
 /** Moves each scene into the next, and lets the header take the color of the scene under it. */
@@ -61,28 +50,35 @@ export function SceneLights() {
       return opened;
     };
 
-    // The last scene lies over the one before it with a round hole in it. As the hole shrinks to the bear's eye,
-    // the room behind it slides over until the story is in the middle, then shrinks along.
+    // The last scene lies over the one before it with a round hole in it. The film behind has gone black,
+    // so the hole reads as the pupil of an eye: it draws back at an even pace until the whole bear is there.
     const close = (stage: HTMLElement, room: HTMLElement, progress: number) => {
       const box = stage.getBoundingClientRect();
       const eye = eyeOf(stage.querySelector("pre"), box);
-      const story = storyOn(room); // measured before anything changes, so the page is laid out once
-      const away = progress === 0 || !eye;
+      const film = room.querySelector(GLINT.film)?.getBoundingClientRect(); // measured before anything changes
+      const away = progress === 0 || !eye || !film;
       stage.style.setProperty("--opening", progress === 0 ? "circle(0)" : "none");
       if (away) {
         header?.style.removeProperty("--closing");
-        room.style.removeProperty("--shrink");
+        room.style.removeProperty("--glint");
         return;
       }
-      const radius = (1 - progress) ** 2.4 * eye.reach + eye.size;
+      const back = progress * progress * (3 - 2 * progress);
+      const radius = eye.reach * (eye.size / eye.reach) ** back;
       const hole = (x: number, y: number, inside: string, outside: string) =>
         `radial-gradient(circle ${radius.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px, ${inside} calc(100% - 1px), ${outside})`;
       stage.style.setProperty("--closing", hole(eye.x, eye.y, "transparent", "#000"));
       header?.style.setProperty("--closing", hole(eye.x + box.left, eye.y + box.top, "#171614", "#133fba"));
-      const slid = portion(eye.x - radius, 0, Math.max(1, eye.x - story.x));
-      const scale = Math.min(1, radius / Math.min(story.x, box.width - story.x));
-      room.style.setProperty("--shrink-to", `${story.x.toFixed(1)}px ${story.y.toFixed(1)}px`);
-      room.style.setProperty("--shrink", `translate(${((eye.x - story.x) * slid).toFixed(1)}px, ${((eye.y - story.y) * (1 - scale)).toFixed(1)}px) scale(${scale.toFixed(4)})`);
+      stage.style.setProperty("--pull", ((radius / eye.size) ** .35).toFixed(3));
+      stage.style.setProperty("--signed", portion(progress, .8, 1).toFixed(3));
+      // The glint starts where the film left it, stays inside the shrinking eye and settles up and to the right.
+      const x = film.left + film.width * GLINT.x - box.left - eye.x;
+      const y = film.top + film.height * GLINT.y - box.top - eye.y;
+      const drift = portion(progress, .1, 1); // it waits until the film has faded, so there is never a second glint
+      const inside = Math.min(1, radius * (.95 - .45 * drift) / Math.hypot(x, y));
+      const at = (from: number, to: number) => (from * inside * (1 - drift) + to * radius * drift).toFixed(1);
+      const size = 1 + (eye.size / 30 - 1) * drift;
+      room.style.setProperty("--glint", `translate(calc(${eye.x.toFixed(1)}px + ${at(x, .3)}px), calc(${eye.y.toFixed(1)}px + ${at(y, -.3)}px)) scale(${size.toFixed(3)})`);
     };
 
     scenes.forEach((scene, index) => {
@@ -93,6 +89,7 @@ export function SceneLights() {
         scene.toggleAttribute("data-away", progress < .5);
         if (last) {
           before.style.setProperty("--words-left", (1 - portion(progress, 0, .14)).toFixed(3));
+          before.style.setProperty("--picture-left", (1 - portion(progress, 0, .1)).toFixed(3));
           return close(stage, before.firstElementChild as HTMLElement, progress);
         }
         if (index === 0) {

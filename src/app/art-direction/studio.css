@@ -24,7 +24,7 @@
 .studio-site .header-inner { height: 84px; border-bottom: 1px solid var(--line); }
 .studio-site .brand { font-size: 26px; letter-spacing: -.07em; font-weight: 700; }
 .studio-site .brand img { width: 40px; height: 40px; }
-.studio-site .desktop-nav a { font-size: 16px; font-weight: 500; }
+.studio-site .site-nav a { font-size: 16px; font-weight: 500; }
 .studio-site .section-title, .studio-site .footer-intro h2 {
   font: 400 clamp(34px, 4vw, 58px)/1.08 var(--font-display), Georgia, serif;
   letter-spacing: -.03em;
