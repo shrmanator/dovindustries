@@ -7,7 +7,7 @@ export function StandardsProject() {
       <StandardsBear />
       <div className="standards-copy">
         <h1 id="standards-title">Standards</h1>
-        <p>The coding rules we make our AI agents follow.</p>
+        <p>One set of coding rules for every AI agent.</p>
         <ExternalLink href="https://github.com/shrmanator/dovindustries-standards">View on GitHub</ExternalLink>
       </div>
     </article>
