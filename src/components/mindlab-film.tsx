@@ -47,7 +47,7 @@ export function MindlabFilm() {
   return <div className="mindlab-film">
     <div className="scene-picture"><div className="mindlab-room">
       <Image src="/images/mindlab-wind.webp" width={1600} height={900} sizes="(max-aspect-ratio: 1/1) 178vw, 100vw"
-        alt="A dark living room. Someone in a black mask hides behind the couch and knocks over a mug. An Israeli soldier spins toward the sound, says in Hebrew that it must have been the wind and walks out. When the one hiding looks over the couch, four green night vision lenses are watching from the dark doorway." />
+        alt="A dark living room. Someone in a black mask hides behind the couch and knocks over a mug. An Israeli soldier spins toward the sound, says in Hebrew that it must have been the wind and walks out. When the one hiding looks over the couch, two green night vision lenses are watching from the dark doorway." />
       <canvas ref={film} width={1600} height={900} aria-hidden="true" />
       {noise && <span className="mindlab-noise" aria-hidden="true">clink</span>}
       {moment.text && <p className="mindlab-mind" aria-hidden="true" data-says={moment.says || undefined}>
