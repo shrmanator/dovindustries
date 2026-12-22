@@ -1,13 +1,13 @@
 import { StandardsProject } from "./standards-project";
-import { StudioResearch } from "./studio-research";
+import { DrawingFeature } from "./drawing-feature";
+import { SeferFeature } from "./sefer-feature";
+import { ProjectIndex } from "./project-index";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
-import { WorkSection } from "./work-section";
 import "../app/art-direction/standards.css";
 import "../app/art-direction/studio.css";
-import "../app/art-direction/studio-work.css";
-import "../app/art-direction/studio-donation.css";
-import "../app/art-direction/studio-research.css";
+import "../app/art-direction/studio-features.css";
+import "../app/art-direction/studio-index.css";
 import "../app/art-direction/studio-mindlab.css";
 
 export function StudioPortfolio({ homeHref = "/" }: { homeHref?: string }) {
@@ -16,8 +16,9 @@ export function StudioPortfolio({ homeHref = "/" }: { homeHref?: string }) {
     <SiteHeader homeHref={homeHref} markSrc="/images/bear-mark-clean.webp" />
     <main id="main" tabIndex={-1}>
       <StandardsProject />
-      <WorkSection presentation="studio" />
-      <StudioResearch researchHref={researchHref} />
+      <DrawingFeature researchHref={researchHref} />
+      <SeferFeature />
+      <ProjectIndex />
     </main>
     <SiteFooter homeHref={homeHref} invitation="Get in touch" description="" />
   </div>;

@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { ExternalLink } from "./external-link";
 import { DigiDovProject } from "./digidov-project";
-import { StudioProjects } from "./studio-projects";
 
-export function ReleasedProjects({ presentation = "standard" }: { presentation?: "standard" | "studio" }) {
-  if (presentation === "studio") return <StudioProjects />;
+export function ReleasedProjects() {
   return <div className="released-projects">
     <article id="simplysefer" className="work-project">
       <div className="project-heading"><h3>Simply Sefer</h3></div>
