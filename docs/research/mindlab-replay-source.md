@@ -27,7 +27,7 @@ Thirty-six original position, facing and visibility samples are curated into
 `src/content/mindlab-discovery-run.ts`. Position and facing interpolate between
 samples; visibility changes only at the actual recorded sample.
 
-The homepage film (`public/videos/mindlab-room.mp4`) is a 3D illustration made
+The homepage film (`public/images/mindlab-room.bin`) is a 3D illustration made
 from this excerpt, not a capture of the game. The seeker's position and facing
 and the person's position are recorded. The furniture, figures, lighting and
 camera are invented. The light spans the game's own field of view, 35 degrees
