@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { duration, frame, spell } from "../utils/bear-art";
 import { followScene, MOVES } from "../utils/scroll-scene";
 
-const drawn = spell("contact@dovindustries.com");
+const drawn = spell("dovindustries");
 const finished = drawn.join("\n");
 
-// The bear from the top of the page comes back, written in the contact address.
-export function ContactBear() {
+// The bear from the top of the page comes back at the end, written in our name.
+export function ClosingBear() {
   const mark = useRef<HTMLPreElement>(null);
 
   useEffect(() => {

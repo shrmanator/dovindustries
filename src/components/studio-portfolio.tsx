@@ -1,6 +1,6 @@
 import { SceneLights } from "./scene-lights";
 import { StandardsProject } from "./standards-project";
-import { ContactBear } from "./contact-bear";
+import { ClosingBear } from "./closing-bear";
 import { DrawingFeature } from "./drawing-feature";
 import { SeferFeature } from "./sefer-feature";
 import { MindlabFeature } from "./mindlab-feature";
@@ -21,7 +21,7 @@ export function StudioPortfolio({ homeHref = "/" }: { homeHref?: string }) {
       <MindlabFeature />
     </main>
     <div id="contact" className="scene scene-last"><div className="scene-stage">
-      <SiteFooter id="get-in-touch" homeHref={homeHref} invitation="Get in touch" description="" picture={<ContactBear />} />
+      <SiteFooter id="site-footer" homeHref={homeHref} picture={<ClosingBear />} />
     </div></div>
     <SceneLights />
   </div>;

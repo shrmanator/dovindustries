@@ -1,26 +1,21 @@
-/* Each scene holds still while the page scrolls through it, then melts into the next one. */
+/* Each scene holds still while the page scrolls through it, then opens or melts into the next one. */
 .studio-site {
   --bar: 85px;
   --night: 0;
-  --blue-hour: 0;
   --room: calc(100svh - var(--bar));
   --side: min(60vw, 1040px, var(--room));
 }
-.scene-stage { background: #171614; color: #faf8f2; }
-.scene-first .scene-stage { background: var(--paper); color: var(--ink); }
-.scene-last .scene-stage { background: #133fba; }
-.scene-last .footer-intro {
-  display: grid;
-  grid-template-columns: 46% 54%;
-  align-content: center;
-  gap: 0;
-  padding-bottom: 24px;
-}
-.scene-last .footer-intro h2 { font: 550 clamp(42px, 5vw, 76px)/1 var(--font-dm-sans), sans-serif; letter-spacing: -.07em; }
-.scene-last .footer-invitation { align-self: end; }
-.studio-site .scene-last .contact-link { grid-column: 1; align-self: start; margin-top: 20px; font: 400 clamp(22px, 2.3vw, 34px)/1.24 var(--font-display), Georgia, serif; letter-spacing: -.033em; }
-.scene-last .contact-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.scene-last .terminal-art { grid-area: 1 / 2 / span 2; justify-self: end; width: min(100%, (var(--room) - 220px) * 1.43); color: #faf8f2; }
+/* The shadow reaches under the header, so no light line shows between them at fractional zoom levels. */
+.scene-stage { --ground: #171614; background: var(--ground); box-shadow: 0 -2px var(--ground); color: #faf8f2; }
+.scene-first .scene-stage { --ground: var(--paper); color: var(--ink); }
+.scene-last .scene-stage { --ground: #133fba; }
+/* The page closes on the bear alone, as large as the window allows. */
+.studio-site .scene-last .site-footer { padding-block: 24px; }
+.scene-last .terminal-art { grid-area: 1 / 1; place-self: center; width: min(100%, 860px, (var(--room) - 150px) * 1.43); color: #faf8f2; }
+.scene-last .footer-bottom { grid-area: 2 / 1; white-space: nowrap; }
+.scene-last .footer-email { margin-left: auto; }
+.scene-last .footer-email:hover { text-decoration: underline; text-underline-offset: 4px; }
+.scene-last .footer-email + .text-link { margin-left: 0; }
 .scene-picture { position: relative; width: var(--side); }
 .scene-picture img { display: block; width: 100%; height: auto; }
 .scene-picture canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -37,19 +32,19 @@
   .scene:not(.scene-first, .scene-last) .scene-stage { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; }
   .scene-stage .feature-copy { justify-self: start; }
 }
-@media (max-width: 760px) {
-  .scene-last .footer-intro { grid-template-columns: minmax(0, 1fr); }
-  .scene-last .terminal-art { grid-area: 1 / 1; justify-self: center; width: min(100%, 420px, (var(--room) - 260px) * 1.43); }
-  .scene-last .footer-invitation { margin-top: 28px; }
-  .studio-site .scene-last .contact-link { margin-top: 14px; }
+@media (max-width: 560px) {
+  .scene-last .footer-bottom { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
+  .scene-last .footer-email { order: 1; margin-left: 0; }
+  .scene-last .footer-bottom > span { margin-right: auto; }
 }
 @media (max-width: 700px) { .studio-site { --bar: 73px; } }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 440px) {
-  .studio-site { --stage: calc(100lvh - var(--bar)); }
+  .studio-site { --stage: calc(100lvh - var(--bar)); background: color-mix(in srgb, #171614 calc(var(--night) * 100%), var(--paper)); }
   .scene { --run: 1.7; position: relative; height: calc(var(--stage) * (1 + var(--run))); pointer-events: none; }
   .scene-first { --run: .6; }
-  .mindlab-feature { --run: 2.4; }
+  .sefer-feature { --run: 2.2; }
+  .mindlab-feature { --run: 3.2; }
   .scene-last { --run: .5; }
   .scene:not(.scene-first) { margin-top: calc(var(--stage) * -1.5); }
   .scene-stage {
@@ -60,10 +55,11 @@
     overflow: clip;
     pointer-events: auto;
     opacity: var(--melt, 1);
+    clip-path: var(--opening, none);
   }
   .scene[data-away] .scene-stage { pointer-events: none; }
-  .scene-first .scene-stage > *, .mindlab-mind { opacity: var(--words-left, 1); }
-  .scene-stage .feature-copy, .scene-last .scene-stage .container { opacity: calc(var(--words, 1) * var(--words-left, 1)); }
+  .scene-stage .scene-picture { opacity: var(--picture-left, 1); }
+  .scene-stage .feature-copy { opacity: calc(var(--words, 1) * var(--words-left, 1)); }
   /* Until the script is ready only the first scene shows. If it never comes, the scenes follow one another. */
   .studio-site:not([data-held]) .scene:not(.scene-first) { animation: scenes-part 0s 6s forwards; }
   .studio-site:not([data-held]) .scene:not(.scene-first) .scene-stage { visibility: hidden; animation: scene-shows 0s 6s forwards; }
@@ -72,17 +68,27 @@
   /* A link to a scene lands where its picture is at its best, not at the start of the melt. */
   .scene { scroll-margin-top: calc(var(--bar) - var(--header-height) - 24px - var(--stage) * var(--best, .6)); }
   .drawing-feature { --best: 1.1; }
-  .sefer-feature { --best: .75; }
+  .sefer-feature { --best: 1.4; }
+  .mindlab-feature { --best: .75; }
   .scene-first { --best: 0; }
 
+  /* The header sits above the stage, so it draws the same opening circles as the scenes under it. */
   .studio-site .site-header {
-    --ground: color-mix(in srgb, #171614 calc(var(--night) * 100%), var(--paper));
-    background: color-mix(in srgb, #133fba calc(var(--blue-hour) * 100%), var(--ground));
+    border-bottom: 0;
+    background:
+      radial-gradient(circle var(--blue-circle, 0px at 0 0), #133fba 100%, transparent 0),
+      radial-gradient(circle var(--night-circle, 0px at 0 0), #171614 100%, transparent 0),
+      linear-gradient(var(--line) 0 0) 50% 100% / min(var(--content), 100% - 2 * var(--gutter)) 1px no-repeat,
+      var(--paper);
     color: color-mix(in srgb, #faf8f2 calc(var(--night) * 100%), var(--ink));
   }
-  .studio-site .header-inner { border-bottom-color: color-mix(in srgb, transparent calc(var(--night) * 100%), var(--line)); }
+  .studio-site .header-inner { height: var(--bar); border-bottom: 0; }
   .studio-site .brand img { filter: invert(var(--night)); }
   .studio-intro span { color: color-mix(in srgb, #9bb2ff calc(var(--night) * 100%), #204cca); }
+  /* While the circle crosses the header, each letter is dark outside it and light inside it. */
+  .studio-site[data-turning] :is(.brand, .studio-intro, .desktop-nav, .menu-toggle) { color: #faf8f2; mix-blend-mode: difference; }
+  .studio-site[data-turning] .brand img { filter: invert(1); }
+  .studio-site[data-turning] .studio-intro span { color: inherit; }
   .studio-site .mobile-menu { color: var(--ink); }
 }
 @keyframes scenes-part { to { margin-top: 0; } }

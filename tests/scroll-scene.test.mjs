@@ -29,8 +29,8 @@ test("a frame pack gives back each frame whole and in order", async () => {
   assert.deepEqual(frames, [[9], [5, 6, 7]]);
 });
 
-test("the closing bear keeps its shape and ends on the contact address", () => {
-  const word = "contact@dovindustries.com";
+test("the closing bear keeps its shape and is written in our name", () => {
+  const word = "dovindustries";
   const drawn = spell(word);
   assert.deepEqual(drawn.map((row) => row.replace(/\S/g, "#")), rows);
   assert.ok(drawn.join("").replace(/\s/g, "").startsWith(word + word));

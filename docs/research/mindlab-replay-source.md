@@ -27,16 +27,12 @@ Thirty-six original position, facing and visibility samples are curated into
 `src/content/mindlab-discovery-run.ts`. Position and facing interpolate between
 samples; visibility changes only at the actual recorded sample.
 
-The homepage film (`public/images/mindlab-room.bin`) is a 3D illustration made
-from this excerpt, not a capture of the game. The seeker's position and facing
-and the person's position are recorded. The furniture, figures, lighting and
-camera are invented. The light spans the game's own field of view, 35 degrees
-either side. It uses moments from 113.87 to 114.90 and 116.30 to 117.22, slowed down;
-the seeker is standing still in the part left out.
-
-The thoughts shown over the film, and the noise they refer to, are invented.
-They show where MindLab is headed: a character that senses, thinks, moves and
-speaks at the same time, and can suspect a trick. They are not taken from the run. The turn is slowed down further than the rest.
+The homepage film (`public/images/mindlab-noise.bin`) no longer uses this
+excerpt. It is an invented 3D illustration of where MindLab is headed, not a
+recorded run and not a capture of the game. A soldier hears the same noise three
+times. Each reaction starts from the state the last one left: a startle that
+settles, a wary look, then the thought that someone is making the noise. The
+figures, room, movement, thoughts and words are all made for the film.
 
 The ending means visual contact restored and approach executed. It is not a
 recorded capture, hiding-place clearance, game victory, successful learning,
