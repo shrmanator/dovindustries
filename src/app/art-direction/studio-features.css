@@ -10,19 +10,51 @@
 
 /* Pictures fade into the dark around them on every side that is not the edge of the window. */
 .scene-picture {
-  --edge: linear-gradient(transparent, #000 7%, #000 88%, transparent);
-  mask-image: var(--edge), var(--inner, linear-gradient(#000, #000));
+  mask-image: var(--edge, linear-gradient(transparent, #000 7%, #000 88%, transparent)), var(--inner, linear-gradient(#000, #000));
   mask-composite: intersect;
 }
 
+.drawing-feature { --edge: linear-gradient(transparent, #000 7%, #000 97%, transparent); }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .drawing-feature canvas:not([data-ready]) { background: #181614; animation: cover-lifts 0s 5s forwards; }
 }
 @keyframes cover-lifts { to { background: transparent; } }
 
-.sefer-feature .scene-picture canvas { inset: 0 auto auto 32%; width: 62%; }
-
-.mindlab-feature .scene-picture { --edge: linear-gradient(transparent, #000 7%, #000 93%, transparent); }
+/* The room is wide. It fills its box from the left, where the story is, and labels keep their place in it. */
+.mindlab-film { container-type: size; position: relative; width: 100%; height: var(--side); }
+.mindlab-film .scene-picture { width: 100%; height: 100%; overflow: clip; }
+.mindlab-room {
+  --wide: max(100cqw, 100cqh * 16 / 9);
+  position: absolute;
+  top: calc((100cqh - var(--wide) * 9 / 16) * .3);
+  left: calc((100cqw - var(--wide)) * .06);
+  width: var(--wide);
+  height: calc(var(--wide) * 9 / 16);
+}
+.scene-picture .mindlab-room img { height: 100%; object-fit: cover; }
+.mindlab-noise {
+  position: absolute;
+  top: 24.5%;
+  left: 20.5%;
+  color: #ffe2b0;
+  font: italic 400 clamp(20px, 1.9vw, 34px)/1 var(--font-display), Georgia, serif;
+  text-shadow: 0 0 10px #000c;
+  transform: translate(-50%, -190%);
+  animation: noise-fades 1.1s ease-out both;
+}
+.mindlab-noise::after {
+  content: "";
+  position: absolute;
+  top: 250%;
+  left: 50%;
+  width: 4.2em;
+  aspect-ratio: 2.1;
+  border: 1.5px solid;
+  border-radius: 50%;
+  animation: noise-spreads .8s ease-out both;
+}
+@keyframes noise-fades { 60% { opacity: 1; } to { opacity: 0; } }
+@keyframes noise-spreads { from { transform: translate(-50%, -50%) scale(.15); } to { opacity: 0; transform: translate(-50%, -50%); } }
 .mindlab-mind {
   position: absolute;
   bottom: 8%;
@@ -34,10 +66,9 @@
   pointer-events: none;
   text-shadow: 0 0 14px #0009;
 }
-.mindlab-mind small { font-size: 14px; color: #c9c5bb; }
+.mindlab-mind small { font-size: 15px; color: #c9c5bb; }
 .mindlab-mind span { font: 400 clamp(20px, 2.2vw, 36px)/1.16 var(--font-display), Georgia, serif; letter-spacing: -.03em; text-wrap: balance; }
 .mindlab-mind i { font-style: normal; }
-.mindlab-mind:not([data-says]) span { color: #d6d2c8; }
 .mindlab-mind:not([data-says]) i { font-style: italic; }
 @media (prefers-reduced-motion: no-preference) {
   .mindlab-mind i { animation: word-arrives .25s ease-out both; }
@@ -45,8 +76,13 @@
 @keyframes word-arrives { from { opacity: 0; } }
 
 @media (min-aspect-ratio: 1/1) {
-  .drawing-feature { --inner: linear-gradient(to left, transparent, #000 7%); }
-  .mindlab-feature { --inner: linear-gradient(to left, transparent, #000 16%); }
+  /* The crowd thins out along the curve of the ring. */
+  .drawing-feature { --inner: radial-gradient(circle farthest-side at 33% 54%, #000 86%, transparent 101%); }
+  .mindlab-feature { --edge: linear-gradient(transparent, #000 9%, #000 62%, #0008); }
+  .scene.mindlab-feature .scene-stage { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .mindlab-feature .mindlab-film { grid-area: 1 / 1; width: 100%; height: var(--room); }
+  .mindlab-feature .feature-copy { position: relative; grid-area: 1 / 1; align-self: end; margin-left: 60vw; padding-block: 0 calc(var(--room) * .08); }
+  .mindlab-feature .feature-copy > p { margin-bottom: 0; }
   .sefer-feature { --inner: linear-gradient(to right, transparent, #000 16%); }
   .sefer-feature .feature-copy > p { max-width: 20ch; }
   .scene.sefer-feature .scene-stage { grid-template-columns: minmax(max-content, 1fr) var(--side); }
