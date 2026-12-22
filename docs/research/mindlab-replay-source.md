@@ -25,14 +25,11 @@ Recorded events:
 
 Thirty-six original position, facing and visibility samples are curated into
 `src/content/mindlab-discovery-run.ts`. Position and facing interpolate between
-samples; visibility changes only at the actual recorded sample. The presentation
-holds the initial position to introduce the person, then holds the accepted model
-response for reading. Its camera framing is editorial; the positions are recorded.
-
-The beginning highlights the person for the visitor before shifting attention
-to the seeker. That introductory emphasis is not the seeker's perception.
-The model quote reflects the earlier sighting supplied in its input, rather than
-a new range measurement at the instant the response was accepted.
+samples; visibility changes only at the actual recorded sample. The homepage
+loops the excerpt at about half speed and rests on the last frame. Its crop is
+editorial; the positions are recorded. The lit area is calculated from the game's
+own vision settings (12m, 35 degrees either side) and the simplified walls. It
+agrees with recorded visibility except within two degrees of the edge of view.
 
 The ending means visual contact restored and approach executed. It is not a
 recorded capture, hiding-place clearance, game victory, successful learning,

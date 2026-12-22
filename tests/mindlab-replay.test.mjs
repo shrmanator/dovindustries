@@ -1,23 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { recordedTime, replayStage, sampleRecordedPose, worldToDiagram } from "../src/utils/mindlab-replay.ts";
-import { mindlabViewBox, showsSeekerLabel } from "../src/utils/mindlab-camera.ts";
-import { mindlabSeekerTrack } from "../src/content/mindlab-discovery-run.ts";
+import { sampleRecordedPose, worldToDiagram } from "../src/utils/mindlab-replay.ts";
+import { loopedTime, sightArea } from "../src/utils/mindlab-sight.ts";
+import { mindlabRecordedRun, mindlabSeekerTrack } from "../src/content/mindlab-discovery-run.ts";
 
-test("recorded clock stays bounded and holds the actual response timestamp for reading", () => {
-  assert.equal(recordedTime(-100), 113.87);
-  assert.equal(recordedTime(2000), 113.87);
-  assert.equal(recordedTime(6000), 116.9);
-  assert.equal(recordedTime(8000), 116.9);
-  assert.equal(recordedTime(10000), 116.9);
-  assert.equal(recordedTime(99999), 118.29);
-  for (let elapsed = 0; elapsed < 20000; elapsed += 100) assert.ok(recordedTime(elapsed + 100) >= recordedTime(elapsed));
-  assert.equal(replayStage(1999), "subject");
-  assert.equal(replayStage(2000), "observe");
-  assert.equal(replayStage(6000), "interpret");
-  assert.equal(replayStage(10000), "act");
-  assert.equal(replayStage(16000), "result");
-});
+function contains(area, { x, y }) {
+  return area.reduce((inside, a, i) => {
+    const b = area.at(i - 1);
+    return (a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x ? !inside : inside;
+  }, false);
+}
 
 test("positions clamp to real samples and interpolate facing through the shortest turn", () => {
   const track = [[1, 2, 4, 350, false], [3, 6, 8, 10, true]];
@@ -33,22 +25,28 @@ test("visibility changes at recorded sightings rather than between samples", () 
   assert.equal(sampleRecordedPose(mindlabSeekerTrack, 118.29).visible, true);
 });
 
-test("introducing the person preserves frame proportions and settles before the sighting", () => {
-  const start = mindlabViewBox(0).split(" ").map(Number);
-  const middle = mindlabViewBox(2375).split(" ").map(Number);
-  const end = mindlabViewBox(2750).split(" ").map(Number);
-  assert.equal(start[2], 400);
-  assert.ok(middle[2] > start[2] && middle[2] < end[2]);
-  for (const box of [start, middle, end]) assert.ok(Math.abs(box[2] / box[3] - 724 / 484) < 1e-10);
-  assert.equal(mindlabViewBox(2000, true), mindlabViewBox(2750));
-  assert.equal(mindlabViewBox(4000), mindlabViewBox(99999));
+test("the drawn light agrees with recorded sightings, apart from two degrees at its edge", () => {
+  const [personX, personZ] = mindlabRecordedRun.person;
+  const person = worldToDiagram(personX, personZ);
+  const clear = mindlabSeekerTrack.filter(([, x, z, facing]) => {
+    const bearing = Math.atan2(personX - x, personZ - z) * 180 / Math.PI;
+    return Math.abs(Math.abs((bearing - facing + 540) % 360 - 180) - 35) > 2;
+  });
+  assert.ok(clear.length >= mindlabSeekerTrack.length - 3);
+  for (const [time, x, z, facing, visible] of clear)
+    assert.equal(contains(sightArea(worldToDiagram(x, z), facing), person), visible, `at ${time}`);
 });
 
-test("the seeker is labelled only once the whole plan is in view", () => {
-  for (const elapsed of [0, 2000, 2749]) assert.equal(showsSeekerLabel(elapsed), false);
-  assert.equal(showsSeekerLabel(2750), true);
-  assert.equal(mindlabViewBox(2750), mindlabViewBox(99999));
-  assert.equal(showsSeekerLabel(2000, true), true);
+test("walls stop the light but doorways let it through", () => {
+  const facingWall = sightArea({ x: 450, y: 420 }, 270);
+  assert.ok(facingWall.slice(1).every(point => point.x >= 390 - 1e-6 || (point.y > 268 && point.y < 340)));
+  assert.ok(sightArea({ x: 450, y: 304 + 10 }, 270).some(point => point.x < 390));
+});
+
+test("the replay loops within the recording and rests on its last frame", () => {
+  assert.equal(loopedTime(0, 100, 110), 100);
+  assert.equal(loopedTime(11, 100, 110), 110);
+  assert.equal(loopedTime(12, 100, 110), 100);
 });
 
 test("world coordinates preserve room and doorway geometry", () => {
