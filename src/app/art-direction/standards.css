@@ -34,7 +34,8 @@
   width: 64ch;
   transform: translate(3%, -1%);
   letter-spacing: 0;
-  text-shadow: -1.25cqw .65cqw #144add35, -2.5cqw 1.3cqw #144add1f, -3.75cqw 1.95cqw #144add0c;
+  --trail: color-mix(in srgb, currentColor 21%, transparent);
+  text-shadow: -1.25cqw .65cqw var(--trail), -2.5cqw 1.3cqw color-mix(in srgb, var(--trail) 57%, transparent), -3.75cqw 1.95cqw color-mix(in srgb, var(--trail) 23%, transparent);
   user-select: none;
 }
 @media (max-width: 760px) {

@@ -21,7 +21,9 @@ function sceneProgress(section: HTMLElement, from: number, to: number) {
   if (section.offsetHeight > stage.offsetHeight + 1) {
     return portion((parseFloat(getComputedStyle(stage).top) - top) / stage.offsetHeight, from, to);
   }
-  return portion(innerHeight * .85 - top, 0, innerHeight * .8); // small windows, where nothing is held
+  // Small windows, where nothing is held. The last scene may never reach the top, so the end of the page counts too.
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) return 1;
+  return portion(innerHeight * .85 - top, 0, innerHeight * .8);
 }
 
 type Scene = { from: number; to: number; fastest?: number; signal: AbortSignal; show: (progress: number) => void };

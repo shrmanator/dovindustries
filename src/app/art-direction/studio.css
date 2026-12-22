@@ -39,6 +39,6 @@
   .studio-site .header-inner { height: 72px; }
   .studio-site .brand { font-size: 20px; gap: 8px; }
   .studio-site .brand img { width: 30px; height: 30px; }
-  .studio-site .footer-intro { align-items: start; justify-content: center; padding-bottom: 40px; }
+  .studio-site .footer-intro { align-items: start; padding-bottom: 40px; }
   .studio-site .contact-link { font-size: clamp(20px, 6.6vw, 34px); }
 }

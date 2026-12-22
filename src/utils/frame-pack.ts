@@ -17,6 +17,7 @@ export function whenNear(canvas: HTMLCanvasElement, name: string, signal: AbortS
     const response = await fetch(`/images/${name}${innerWidth > 860 ? "" : "-small"}.bin`, { signal });
     if (!response.ok) return;
     const frames = unpackFrames(await response.arrayBuffer());
+    (await createImageBitmap(frames[0])).close(); // an older browser that cannot read AVIF stops here
     let wanted = -1;
     let painted = -1;
     let busy = false;
