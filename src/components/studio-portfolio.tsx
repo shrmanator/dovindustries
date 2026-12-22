@@ -9,12 +9,11 @@ import "../app/art-direction/studio.css";
 import "../app/art-direction/studio-features.css";
 
 export function StudioPortfolio({ homeHref = "/" }: { homeHref?: string }) {
-  const researchHref = homeHref === "/" ? "/vibe-draw" : `${homeHref}/vibe-draw`;
   return <div className="studio-site">
     <SiteHeader homeHref={homeHref} markSrc="/images/bear-mark-clean.webp" />
     <main id="main" tabIndex={-1}>
       <StandardsProject />
-      <DrawingFeature researchHref={researchHref} />
+      <DrawingFeature />
       <SeferFeature />
       <MindlabFeature />
     </main>

@@ -1,8 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { LinkIcon } from "./external-link";
 
-export function DrawingFeature({ researchHref }: { researchHref: string }) {
+export function DrawingFeature() {
   return <section id="research" className="drawing-feature" aria-labelledby="vibe-draw-title">
     <Image id="vibe-draw" src="/images/vibe-draw-trapeze.webp" width={2000} height={2000} loading="eager"
       sizes="(max-width: 860px) 100vw, (max-width: 1733px) 60vw, 1040px"
@@ -10,7 +8,6 @@ export function DrawingFeature({ researchHref }: { researchHref: string }) {
     <div className="feature-copy">
       <h2 id="vibe-draw-title">Vibe Draw</h2>
       <p>Our AI drew this from one sentence.</p>
-      <Link href={researchHref} className="text-link study-link">See the hand study <LinkIcon /></Link>
     </div>
   </section>;
 }

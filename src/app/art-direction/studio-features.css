@@ -16,8 +16,6 @@
   letter-spacing: -.033em;
   text-wrap: balance;
 }
-.study-link svg { transform: rotate(45deg); }
-.studio-site .study-link:hover svg { transform: rotate(45deg) translateX(2px); }
 .studio-site main :is(.drawing-feature, .sefer-feature, .mindlab-feature) :focus-visible { outline-color: #9bb2ff; }
 
 .mindlab-film { position: relative; }
@@ -36,6 +34,7 @@
 @media (min-width: 861px) {
   .sefer-feature { grid-template-columns: minmax(max-content, 1fr) min(60%, 1040px); }
   .sefer-feature img { order: 1; mask-image: linear-gradient(to right, transparent, #000 16%); }
+  .drawing-feature img { mask-image: linear-gradient(to left, transparent, #000 7%); }
   .mindlab-film video { mask-image: linear-gradient(to left, transparent, #000 16%); }
   .sefer-feature .feature-copy { padding: 48px clamp(32px, 4.5vw, 80px) 48px max(var(--gutter), (100vw - var(--content)) / 2); }
 }
