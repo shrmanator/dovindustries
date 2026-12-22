@@ -9,9 +9,8 @@ export function DrawingFeature({ researchHref }: { researchHref: string }) {
       alt="Ink drawing seen from high above a circus ring. A man hanging by his knees from a trapeze holds a falling woman by one wrist, with rings of tiny spectators around them." />
     <div className="drawing-copy">
       <h2 id="vibe-draw-title">Vibe Draw</h2>
-      <p>Our AI drew this from one sentence:</p>
-      <blockquote>Looking straight down as a heavy bearded trapeze man catches a falling young woman by one wrist, far above the circus crowd.</blockquote>
-      <Link href={researchHref} className="drawing-link">Read an earlier hand study <LinkIcon /></Link>
+      <p>Our AI drew this from one sentence.</p>
+      <Link href={researchHref} className="drawing-link">See the hand study <LinkIcon /></Link>
     </div>
   </section>;
 }
