@@ -7,7 +7,7 @@ export function DrawingFeature() {
       alt="Ink drawing seen from high above a circus ring. A man hanging by his knees from a trapeze holds a falling woman by one wrist, with rings of tiny spectators around them." />
     <div className="feature-copy">
       <h2 id="vibe-draw-title">Vibe Draw</h2>
-      <p>Our AI drew this from one sentence.</p>
+      <p>Teaching AI to draw.</p>
     </div>
   </section>;
 }
