@@ -92,10 +92,9 @@
   .studio-site .brand img { filter: invert(var(--night)); }
   .studio-intro span { color: color-mix(in srgb, #9bb2ff calc(var(--night) * 100%), #204cca); }
   /* While the circle crosses the header, each letter is dark outside it and light inside it. */
-  .studio-site[data-turning] :is(.brand, .studio-intro, .desktop-nav, .menu-toggle) { color: #faf8f2; mix-blend-mode: difference; }
+  .studio-site[data-turning] :is(.brand, .studio-intro, .site-nav) { color: #faf8f2; mix-blend-mode: difference; }
   .studio-site[data-turning] .brand img { filter: invert(1); }
   .studio-site[data-turning] .studio-intro span { color: inherit; }
-  .studio-site .mobile-menu { color: var(--ink); }
 }
 @keyframes scenes-part { to { margin-top: 0; } }
 @keyframes scene-shows { to { visibility: visible; } }
