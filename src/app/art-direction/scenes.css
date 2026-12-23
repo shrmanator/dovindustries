@@ -53,7 +53,7 @@
   .scene-first { --run: .6; }
   .sefer-feature { --run: 2.2; }
   .abc-feature { --run: 3.2; }
-  .mindlab-feature { --run: 5.1; }
+  .mindlab-feature { --run: 5.4; }
   .scene-last { --run: 1.2; --best: 1.2; }
   .scene:not(.scene-first) { margin-top: calc(var(--stage) * -1.5); }
   .scene.scene-last { margin-top: calc(var(--stage) * -2.2); }

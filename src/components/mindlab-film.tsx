@@ -8,10 +8,10 @@ import { followScene, MOVES } from "../utils/scroll-scene";
 // The same moment twice. You back into a stack of cans and a cat gets the blame. One guard follows its script.
 // The other walks away, and then feels that something is off. The story is invented: it shows where
 // MindLab is headed, not a recorded run.
-const LAST = 277;
+const LAST = 300;
 const UPRIGHT = "(max-aspect-ratio: 1/1) and (max-width: 860px)"; // matches studio-features.css
 
-const alt = "Two identical rooms seen from above, named Scripted and MindLab. In both, someone has backed into a stack of cans by mistake and hidden. A guard comes to look and a cat walks out. The scripted guard thinks: Cat. All clear. It has no heartbeat. The MindLab guard calms down and walks away, then its heart starts to race. It thinks: That was too loud for a cat. It turns back toward the hiding place.";
+const alt = "Two identical rooms seen from above, named Scripted and MindLab. In both, someone has backed into a tall stack of cans by mistake, sent them flying, and hidden. A guard comes to look and a cat walks out. The scripted guard thinks: Cat. All clear. It has no heartbeat. The MindLab guard calms down and walks away, then its heart starts to race. It thinks: That was too loud for a cat. It turns back toward the hiding place.";
 
 export function MindlabFilm() {
   const film = useRef<HTMLCanvasElement>(null);
@@ -26,7 +26,7 @@ export function MindlabFilm() {
       const { signal } = stop;
       whenNear(canvas, upright.matches ? "mindlab-cat-upright" : "mindlab-cat", signal, (paint) => {
         // It moves only when the page does, and catches up at once after a quick scroll.
-        followScene(canvas, { from: .4, to: 3.8, fastest: 1.5, signal, show: (progress) => paint(Math.round(progress * LAST)) });
+        followScene(canvas, { from: .4, to: 4.1, fastest: 1.5, signal, show: (progress) => paint(Math.round(progress * LAST)) });
       });
     };
     const turn = () => { stop.abort(); stop = new AbortController(); start(); };
