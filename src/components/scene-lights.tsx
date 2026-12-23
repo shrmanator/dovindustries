@@ -57,18 +57,19 @@ export function SceneLights() {
       const eye = eyeOf(stage.querySelector("pre"), box);
       const film = room.querySelector(GLINT.film)?.getBoundingClientRect(); // measured before anything changes
       const away = progress === 0 || !eye || !film;
-      stage.style.setProperty("--opening", progress === 0 ? "circle(0)" : "none");
       if (away) {
+        stage.style.setProperty("--opening", progress === 0 ? "circle(0)" : "none");
         header?.style.removeProperty("--closing");
         room.style.removeProperty("--glint");
         return;
       }
       const back = progress * progress * (3 - 2 * progress);
       const radius = eye.reach * (eye.size / eye.reach) ** back;
-      const hole = (x: number, y: number, inside: string, outside: string) =>
-        `radial-gradient(circle ${radius.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px, ${inside} calc(100% - 1px), ${outside})`;
-      stage.style.setProperty("--closing", hole(eye.x, eye.y, "transparent", "#000"));
-      header?.style.setProperty("--closing", hole(eye.x + box.left, eye.y + box.top, "#171614", "#133fba"));
+      // Plain shapes: a soft gradient would make the graphics card stop for a tenth of a second at its first use.
+      const [r, across] = [radius.toFixed(1), (radius * 2).toFixed(1)];
+      stage.style.setProperty("--opening", `path(evenodd, "M0 -9H${Math.ceil(box.width)}V${Math.ceil(box.height) + 9}H0Z`
+        + `M${(eye.x - radius).toFixed(1)} ${eye.y.toFixed(1)}a${r} ${r} 0 1 0 ${across} 0a${r} ${r} 0 1 0 -${across} 0Z")`);
+      header?.style.setProperty("--closing", `radial-gradient(circle ${r}px at ${(eye.x + box.left).toFixed(1)}px ${(eye.y + box.top).toFixed(1)}px, #171614 100%, #133fba 0)`);
       stage.style.setProperty("--pull", ((radius / eye.size) ** .35).toFixed(3));
       stage.style.setProperty("--signed", portion(progress, .8, 1).toFixed(3));
       // The glint starts where the film left it, stays inside the shrinking eye and settles up and to the right.

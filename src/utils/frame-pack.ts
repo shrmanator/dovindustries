@@ -9,6 +9,26 @@ export function unpackFrames(file: ArrayBuffer) {
   });
 }
 
+type Picture = ImageBitmap | HTMLImageElement;
+
+async function throughImage(frame: Blob): Promise<Picture> {
+  const picture = new Image();
+  picture.src = URL.createObjectURL(frame);
+  await picture.decode().finally(() => URL.revokeObjectURL(picture.src));
+  return picture;
+}
+
+/** Some browsers read AVIF in an image but not as a bitmap. Fails when a browser cannot read it at all. */
+async function decoderFor(frame: Blob): Promise<(frame: Blob) => Promise<Picture>> {
+  try {
+    (await createImageBitmap(frame)).close();
+    return (blob) => createImageBitmap(blob);
+  } catch {
+    await throughImage(frame);
+    return throughImage;
+  }
+}
+
 /** Loads a pack once the canvas is near the window, then hands over a function that paints a frame. */
 export function whenNear(canvas: HTMLCanvasElement, name: string, signal: AbortSignal, ready: (paint: (frame: number) => void) => void) {
   const context = canvas.getContext("2d");
@@ -17,7 +37,7 @@ export function whenNear(canvas: HTMLCanvasElement, name: string, signal: AbortS
     const response = await fetch(`/images/${name}${innerWidth > 860 ? "" : "-small"}.bin`, { signal });
     if (!response.ok) return;
     const frames = unpackFrames(await response.arrayBuffer());
-    (await createImageBitmap(frames[0])).close(); // an older browser that cannot read AVIF stops here
+    const decode = await decoderFor(frames[0]); // an older browser that cannot read AVIF stops here
     let wanted = -1;
     let painted = -1;
     let busy = false;
@@ -25,13 +45,13 @@ export function whenNear(canvas: HTMLCanvasElement, name: string, signal: AbortS
       if (busy || wanted === painted) return;
       busy = true;
       const frame = wanted;
-      const picture = await createImageBitmap(frames[frame]).catch(() => null);
+      const picture = await decode(frames[frame]).catch(() => null);
       busy = false;
       painted = frame;
       if (!picture || signal.aborted) return;
       if (canvas.width !== picture.width) Object.assign(canvas, { width: picture.width, height: picture.height });
       context.drawImage(picture, 0, 0, canvas.width, canvas.height);
-      picture.close();
+      if ("close" in picture) picture.close();
       void paint();
     };
     ready((frame) => { wanted = Math.min(frames.length - 1, Math.max(0, frame)); void paint(); });

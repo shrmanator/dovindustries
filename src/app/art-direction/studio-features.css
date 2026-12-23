@@ -76,9 +76,18 @@
   .sefer-feature .feature-copy { padding: 48px clamp(32px, 4.5vw, 80px) 48px max(var(--gutter), (100vw - var(--content)) / 2); }
 }
 
-/* A phone on its side is too short to hold a scene still, so the whole room shows and scrolls by. */
+/* A phone on its side has width to spare and no height, so the whole room shows, with its name beside it. */
 @media (min-aspect-ratio: 1/1) and (max-height: 439.98px) {
-  .wide-scene .wide-film { height: auto; aspect-ratio: 16 / 9; }
+  .wide-scene { --inner: linear-gradient(to right, transparent, #000 5%); }
+  .scene.wide-scene .scene-stage { --film: min(66vw, var(--room) * 16 / 9); grid-template-columns: minmax(0, 1fr) var(--film); align-items: center; }
+  .wide-scene .wide-film { grid-area: 1 / 2; height: auto; aspect-ratio: 16 / 9; }
+  .wide-scene .feature-copy { align-self: center; margin-left: 0; }
+  .scene .feature-copy { padding: 0 20px 0 var(--gutter); }
+  .feature-copy h2, .abc-feature h2 { font-size: clamp(28px, 4.4vw, 38px); }
+  .feature-copy > p { margin-top: 12px; font-size: clamp(17px, 2.3vw, 21px); }
+  .mindlab-feature .feature-copy::before { content: none; }
+  .mindlab-praise span { font-size: 22px; }
+  .mindlab-praise em { font-size: 14px; }
 }
 
 @media (max-aspect-ratio: 1/1) {
