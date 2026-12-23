@@ -2,7 +2,7 @@
 // Distances are in stage heights, counted from the moment the stage takes hold.
 
 export const MOVES = "(prefers-reduced-motion: no-preference)";
-export const HOLDS = `${MOVES} and (min-height: 440px)`; // matches scenes.css
+export const HOLDS = `${MOVES} and (min-height: 220px)`; // matches scenes.css
 
 export function portion(value: number, from: number, to: number) {
   return Math.min(1, Math.max(0, (value - from) / (to - from)));

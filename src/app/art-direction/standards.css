@@ -38,10 +38,17 @@
   text-shadow: -1.25cqw .65cqw var(--trail), -2.5cqw 1.3cqw color-mix(in srgb, var(--trail) 57%, transparent), -3.75cqw 1.95cqw color-mix(in srgb, var(--trail) 23%, transparent);
   user-select: none;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (min-height: 440px), (max-width: 760px) and (max-aspect-ratio: 1/1) {
   .standards-project { grid-template-columns: 100%; padding-block: 16px 32px; }
   .terminal-art { grid-area: 1 / 1; width: min(100%,420px); justify-self: center; }
   .standards-copy { grid-area: 2 / 1; margin-top: 14px; }
   .standards-copy h1 { font-size: clamp(50px, 16vw, 86px); }
   .standards-copy > p { font-size: 21px; margin-block: 14px 8px; }
+}
+/* A phone on its side keeps the words and the bear side by side, whole and above the fold. */
+@media (min-aspect-ratio: 1/1) and (max-height: 439.98px) {
+  .standards-project { padding-block: 8px; }
+  .terminal-art { width: min(100%, (100svh - 80px) * 1.43); justify-self: center; }
+  .standards-copy h1 { font-size: clamp(44px, 8vw, 72px); }
+  .standards-copy > p { font-size: clamp(17px, 2.3vw, 21px); margin-block: 10px 4px; }
 }

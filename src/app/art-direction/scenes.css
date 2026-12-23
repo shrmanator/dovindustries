@@ -38,8 +38,16 @@
   .scene-last .footer-bottom > span { margin-right: auto; }
 }
 @media (max-width: 700px) { .studio-site { --bar: 73px; } }
+/* A phone on its side: a thinner header, and everything sized to the little height there is. */
+@media (min-aspect-ratio: 1/1) and (max-height: 439.98px) {
+  .studio-site { --bar: 53px; }
+  .studio-site .header-inner { height: 52px; }
+  .studio-site .scene-last .site-footer { padding-block: 8px; }
+  .scene-last .terminal-art { width: min(100%, (var(--room) - 76px) * 1.43); }
+  .scene-last .footer-bottom { padding-top: 8px; }
+}
 
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 440px) {
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 220px) {
   .studio-site { --stage: calc(100lvh - var(--bar)); background: color-mix(in srgb, #171614 calc(var(--night) * 100%), var(--paper)); }
   .scene { --run: 1.7; position: relative; height: calc(var(--stage) * (1 + var(--run))); pointer-events: none; }
   .scene-first { --run: .6; }
