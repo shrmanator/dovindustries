@@ -6,13 +6,13 @@ import { nextFrame } from "../utils/film-clock";
 import { whenNear } from "../utils/frame-pack";
 import { followScene, MOVES } from "../utils/scroll-scene";
 
-// The same moment twice. You knock over some cans and a cat gets the blame. One guard follows its script.
+// The same moment twice. You back into a stack of cans and a cat gets the blame. One guard follows its script.
 // The other walks away, and then feels that something is off. The story is invented: it shows where
 // MindLab is headed, not a recorded run. Numbers are frames of the film.
-const FILM = { hold: 247, last: 269, perSecond: 15 };
+const FILM = { hold: 265, last: 277, perSecond: 15 };
 const UPRIGHT = "(max-aspect-ratio: 1/1) and (max-width: 860px)"; // matches studio-features.css
 
-const alt = "Two identical rooms seen from above, named Scripted and MindLab. In both, someone hiding has knocked over some cans, a guard comes to look and a cat walks out. The scripted guard thinks: Cat. All clear. It has no heartbeat. The MindLab guard calms down and walks away, then its heart starts to race. It thinks: That was too loud for a cat. It turns back toward the hiding place.";
+const alt = "Two identical rooms seen from above, named Scripted and MindLab. In both, someone has backed into a stack of cans by mistake and hidden. A guard comes to look and a cat walks out. The scripted guard thinks: Cat. All clear. It has no heartbeat. The MindLab guard calms down and walks away, then its heart starts to race. It thinks: That was too loud for a cat. It turns back toward the hiding place.";
 
 export function MindlabFilm() {
   const film = useRef<HTMLCanvasElement>(null);

@@ -67,21 +67,6 @@
     opacity: var(--melt, 1);
     clip-path: var(--opening, none);
   }
-  /* The film ends on black with one glint. The black turns out to be the bear's eye, and the glint stays in it. */
-  .mindlab-feature .scene-stage::after {
-    content: "";
-    position: absolute;
-    top: -5px;
-    left: -5px;
-    width: 10px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #f4f7ff;
-    box-shadow: 0 0 12px 3px #c9d6ff66;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .mindlab-feature .scene-stage[style*="--glint"]::after { opacity: 1; transform: var(--glint); }
   .scene-last pre { transform: scale(var(--pull, 1)); transform-origin: 81.25% 24.1%; }
   .scene-last .footer-bottom { opacity: var(--signed, 1); }
   .scene[data-away] .scene-stage { pointer-events: none; }

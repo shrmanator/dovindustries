@@ -11,9 +11,6 @@ const CLOSE = 1.2;
 // of the first bear, and go back into the eye of the last one.
 const EYE = { x: .8125, y: .241, size: .0125 };
 
-// The glint the last film ends on, as parts of its picture.
-const GLINT = { film: ".mindlab-room", x: .31, y: .5 };
-
 function eyeOf(bear: Element | null, stage: DOMRect) {
   if (!bear) return;
   // The eye is what the closing bear is scaled around, so it stays where it is. The bear's own width does not.
@@ -52,15 +49,12 @@ export function SceneLights() {
 
     // The last scene lies over the one before it with a round hole in it. The film behind has gone black,
     // so the hole reads as the pupil of an eye: it draws back at an even pace until the whole bear is there.
-    const close = (stage: HTMLElement, room: HTMLElement, progress: number) => {
+    const close = (stage: HTMLElement, progress: number) => {
       const box = stage.getBoundingClientRect();
       const eye = eyeOf(stage.querySelector("pre"), box);
-      const film = room.querySelector(GLINT.film)?.getBoundingClientRect(); // measured before anything changes
-      const away = progress === 0 || !eye || !film;
-      if (away) {
+      if (progress === 0 || !eye) {
         stage.style.setProperty("--opening", progress === 0 ? "circle(0)" : "none");
         header?.style.removeProperty("--closing");
-        room.style.removeProperty("--glint");
         return;
       }
       const back = progress * progress * (3 - 2 * progress);
@@ -72,14 +66,6 @@ export function SceneLights() {
       header?.style.setProperty("--closing", `radial-gradient(circle ${r}px at ${(eye.x + box.left).toFixed(1)}px ${(eye.y + box.top).toFixed(1)}px, #171614 100%, #133fba 0)`);
       stage.style.setProperty("--pull", ((radius / eye.size) ** .35).toFixed(3));
       stage.style.setProperty("--signed", portion(progress, .8, 1).toFixed(3));
-      // The glint starts where the film left it, stays inside the shrinking eye and settles up and to the right.
-      const x = film.left + film.width * GLINT.x - box.left - eye.x;
-      const y = film.top + film.height * GLINT.y - box.top - eye.y;
-      const drift = portion(progress, .1, 1); // it waits until the film has faded, so there is never a second glint
-      const inside = Math.min(1, radius * (.95 - .45 * drift) / Math.hypot(x, y));
-      const at = (from: number, to: number) => (from * inside * (1 - drift) + to * radius * drift).toFixed(1);
-      const size = 1 + (eye.size / 30 - 1) * drift;
-      room.style.setProperty("--glint", `translate(calc(${eye.x.toFixed(1)}px + ${at(x, .3)}px), calc(${eye.y.toFixed(1)}px + ${at(y, -.3)}px)) scale(${size.toFixed(3)})`);
     };
 
     scenes.forEach((scene, index) => {
@@ -91,7 +77,7 @@ export function SceneLights() {
         if (last) {
           before.style.setProperty("--words-left", (1 - portion(progress, 0, .14)).toFixed(3));
           before.style.setProperty("--picture-left", (1 - portion(progress, 0, .1)).toFixed(3));
-          return close(stage, before.firstElementChild as HTMLElement, progress);
+          return close(stage, progress);
         }
         if (index === 0) {
           const opened = open(stage, progress);
