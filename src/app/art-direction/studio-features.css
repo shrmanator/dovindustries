@@ -42,20 +42,20 @@
   letter-spacing: -.035em;
   pointer-events: none;
 }
-.mindlab-praise {
-  position: absolute;
-  top: 11%;
-  left: 47%;
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  color: #faf8f2;
-  pointer-events: none;
-  animation: praise-arrives .35s ease-out both;
+/* Two rooms side by side, or one above the other on an upright phone. They melt into the ground around them. */
+.mindlab-feature { --shape: 16 / 9; --film: min(100vw, (var(--room) - 190px) * 16 / 9); }
+.mindlab-room {
+  --edge: linear-gradient(transparent, #000 3%, #000 95%, transparent);
+  --inner: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
+  width: var(--film);
+  aspect-ratio: var(--shape);
 }
-.mindlab-praise span { font-size: clamp(30px, 3.4vw, 58px); line-height: 1; }
-.mindlab-praise em { font: 400 clamp(17px, 1.5vw, 25px)/1.25 var(--font-display), Georgia, serif; color: #ddd9cf; }
-@keyframes praise-arrives { from { opacity: 0; } }
+.scene-picture.mindlab-room img { height: 100%; object-fit: cover; }
+@media (max-aspect-ratio: 1/1) and (max-width: 860px) {
+  .mindlab-feature { --shape: 9 / 16; --film: min(100vw, (var(--room) - 132px) * 9 / 16); }
+  .mindlab-feature .feature-copy { padding-block: 8px 16px; }
+  .mindlab-feature .feature-copy > p { margin-block: 8px 0; }
+}
 
 @media (min-aspect-ratio: 1/1) {
   /* The crowd thins out along the curve of the ring. */
@@ -65,10 +65,14 @@
   .wide-scene .wide-film { grid-area: 1 / 1; width: 100%; height: var(--room); }
   .wide-scene .feature-copy { position: relative; grid-area: 1 / 1; align-self: end; margin-left: 60vw; padding-block: 0 calc(var(--room) * .08); }
   .wide-scene .feature-copy > p { margin-bottom: 0; }
-  .mindlab-feature .feature-copy { isolation: isolate; }
-  .mindlab-feature .feature-copy::before { content: ""; position: absolute; z-index: -1; inset: -90px 0 0 -120px; background: radial-gradient(closest-side, #171614b8, #17161470 50%, transparent); }
   .abc-feature .feature-copy { margin-left: 64vw; }
   .abc-feature h2 { font-size: clamp(30px, 3.7vw, 76px); } /* two lines, below the counter */
+  .mindlab-feature { --aside: max(var(--gutter), (100vw - var(--content)) / 2); --film: min(100vw - var(--aside) * 1.6 - 17vw, (var(--room) - 32px) * 16 / 9); }
+  .scene.mindlab-feature .scene-stage { grid-template-columns: minmax(0, 1fr) var(--film); }
+  .mindlab-feature .scene-picture { order: 1; margin-left: calc(var(--aside) * -.6); }
+  .mindlab-feature .feature-copy { padding: 48px 0 48px var(--aside); }
+  .mindlab-feature h2 { font-size: clamp(38px, 4.4vw, 76px); }
+  .mindlab-feature .feature-copy > p { max-width: 12ch; }
   .sefer-feature { --inner: linear-gradient(to right, transparent, #000 16%); }
   .sefer-feature .feature-copy > p { max-width: 20ch; }
   .scene.sefer-feature .scene-stage { grid-template-columns: minmax(max-content, 1fr) var(--side); }
@@ -85,14 +89,10 @@
   .scene .feature-copy { padding: 0 20px 0 var(--gutter); }
   .feature-copy h2, .abc-feature h2 { font-size: clamp(28px, 4.4vw, 38px); }
   .feature-copy > p { margin-top: 12px; font-size: clamp(17px, 2.3vw, 21px); }
-  .mindlab-feature .feature-copy::before { content: none; }
-  .mindlab-praise span { font-size: 22px; }
-  .mindlab-praise em { font-size: 14px; }
 }
 
 @media (max-aspect-ratio: 1/1) {
   /* Only the left of the room shows here, so the year moves to the wall beside the window. */
-  .mindlab-praise { top: 6%; left: 46%; font-size: 14px; }
   .abc-year { top: 11%; left: 5%; width: 5em; font-size: clamp(18px, 5.6vw, 44px); }
   .feature-copy { padding: 28px var(--gutter) 24px; }
 }
