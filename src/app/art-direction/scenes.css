@@ -53,7 +53,7 @@
   .scene-first { --run: .6; }
   .sefer-feature { --run: 2.2; }
   .abc-feature { --run: 3.2; }
-  .mindlab-feature { --run: 4.3; }
+  .mindlab-feature { --run: 5.1; }
   .scene-last { --run: 1.2; --best: 1.2; }
   .scene:not(.scene-first) { margin-top: calc(var(--stage) * -1.5); }
   .scene.scene-last { margin-top: calc(var(--stage) * -2.2); }
@@ -97,7 +97,6 @@
   .drawing-feature { --best: 1.1; }
   .sefer-feature { --best: 1.4; }
   .abc-feature { --best: 1.5; }
-  .mindlab-feature { --best: 1.45; }
   .scene-first { --best: 0; }
 
   /* The header sits above the stage, so it draws the same opening circles as the scenes under it. */
