@@ -17,12 +17,13 @@ const finished = drawn.join("\n");
 // In stage heights. It is walking before the page has finished pulling back from its eye, so the two are one move.
 const [SETS_OFF, ENDS] = [.15, 2.4]; // the end matches scenes.css
 const DISTANCE = STRIDE * 6; // letters it walks before the page ends
-const [SNOWFALL, HEAVIER] = [4, .5]; // how fast snow falls by itself, and how much each letter walked adds to that
+const SNOWFALL = 5; // how much snow comes down in a second, whatever the bear does
+const ALREADY = .5; // the part of its back that is snowed on when we meet it
 const TICK = 80; // its letters change this often as they fall into place, in milliseconds of their own time
 
 // The bear from the top of the page comes back at the end, written in our name, already walking through snow as the page
 // pulls back from its eye. At the end of the page it keeps walking for as long as someone keeps scrolling. The snow can be brushed off
-// its back, a tap makes it shake, and more settles as it walks on.
+// its back, a tap makes it shake, and falling snow covers it again.
 export function ClosingBear() {
   const mark = useRef<HTMLPreElement>(null);
   const far = useRef<HTMLCanvasElement>(null);
@@ -35,7 +36,7 @@ export function ClosingBear() {
     if (!node || !stage || !farther || !nearer || !matchMedia(MOVES).matches) return;
     const stop = new AbortController();
     const { signal } = stop;
-    const left = bare(); // how much snow is on each part of its back, from 0 to all it can hold
+    const left = bare().fill(ALREADY); // how much snow is on each part of its back, from 0 to all it can hold
     const { bear, parts, write } = buildBear(finished);
     node.replaceChildren(bear);
     const [legs, face, trunk] = [parts.slice(0, 4), parts[4], parts[5]];
@@ -44,8 +45,7 @@ export function ClosingBear() {
     let ghosts: HTMLElement[] = [];
     let flakes: Flake[] = [];
     let gait = standing();
-    let coming = 0; // snow still to settle on its back, in letters walked
-    let fallen = 0; // how far the snow has come down, which it does whichever way the bear walks
+    let fallen = 0; // how much snow has come down
     let snowing = 0; // from 0 to 1 as the scene opens. It keeps snowing while the bear is on screen, walking or not
     let waited = 0; // seconds since the last frame, while nothing moves but the snow
     let [progress, shaking, turn] = [0, 0, 0];
@@ -82,7 +82,7 @@ export function ClosingBear() {
         if (behind) one.style.opacity = (strength(elapsed) * (behind === 1 ? .4 : .2)).toFixed(3);
       });
       paintFar(farther, here, walked);
-      paintNear(nearer, here, { walked, fallen, left, body, turned, snowing, pace, flakes,
+      paintNear(nearer, here, { walked, fallen, left, body, turned, snowing, flakes,
         sway: Math.tan(swing(elapsed - 14) * 5 * Math.PI / 180) });
       return here;
     };
@@ -102,18 +102,16 @@ export function ClosingBear() {
       if (signal.aborted) return;
       // Snow alone does not need more than about 60 frames a second, whatever the screen can do.
       waited += seconds;
-      const still = !shaking && !flakes.length && !coming && rests(gait) && (loose > .99 || !whole) && snowing > .99;
+      const still = !shaking && !flakes.length && rests(gait) && (loose > .99 || !whole) && snowing > .99;
       if (still && progress && waited < .012) return wake();
       const elapsed = shaking ? now - shaking : -1;
-      const before = gait.walked;
       if (!rests(gait)) advance(gait, seconds);
-      fallen += Math.abs(gait.walked - before) * HEAVIER + SNOWFALL * waited;
+      const down = SNOWFALL * waited;
       waited = 0;
+      fallen += down;
+      if (!shaking) pile(left, down);
       snowing += ((progress ? 1 : 0) - snowing) * (1 - Math.exp(-4 * seconds));
       if (!progress && snowing < .01) snowing = 0;
-      const lands = coming < .01 ? coming : coming * (1 - Math.exp(-5 * seconds));
-      coming -= lands;
-      pile(left, lands);
       loose = whole ? loose + (1 - loose) * (1 - Math.exp(-3 * seconds)) : 0;
       const here = paint(elapsed);
       flakes = drop(flakes, here, gait.walked, seconds);
@@ -129,7 +127,7 @@ export function ClosingBear() {
       }
       if (elapsed > SHAKE + 700) endShake();
       else if (elapsed > SHAKE) { left.fill(0); stage.removeAttribute("data-shaking"); }
-      if (elapsed >= 0 || shaking || flakes.length || coming || snowing || progress || !rests(gait)) wake();
+      if (elapsed >= 0 || shaking || flakes.length || snowing || progress || !rests(gait)) wake();
     };
     const wake = () => afterScenes(step);
     const endShake = () => {
@@ -198,17 +196,16 @@ export function ClosingBear() {
       written = at;
       wake();
     } });
-    /** Walks on, or back when the page is scrolled back. More snow settles either way. */
+    /** Walks on, or back when the page is scrolled back. */
     const walkOn = (letters: number) => {
       if (shaking) endShake();
       ask(gait, letters);
-      coming += Math.abs(letters);
       wake();
     };
     followScene(node, { from: SETS_OFF, to: ENDS, fastest: .8, signal, show: (walk) => {
       const moved = walk - progress;
       progress = walk;
-      if (walk === 0) { left.fill(0); [gait, coming, flakes] = [standing(), 0, []]; }
+      if (walk === 0) { left.fill(ALREADY); [gait, flakes] = [standing(), []]; }
       else walkOn(moved * DISTANCE);
       wake();
     } });

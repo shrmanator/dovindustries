@@ -55,7 +55,7 @@ test("nothing opens between the head and the body while the bear walks", () => {
   assert.ok(widest > 0 && widest < .4, `${widest} letters`);
 });
 
-test("snow piles up as the bear walks, but only so high", () => {
+test("falling snow piles up on the bear, but only so high", () => {
   const left = bare();
   pile(left, 20);
   const early = remaining(left);
