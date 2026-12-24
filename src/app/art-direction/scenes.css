@@ -64,9 +64,12 @@
   .scene-last pre { transform: scale(var(--pull, 1)); transform-origin: 81.25% 24.1%; }
   .scene-last .footer-bottom { opacity: var(--signed, 1); }
   /* While the bear is still huge, its letters fade out below the header instead of being cut off by it. */
-  .scene-last .site-footer { mask-image: linear-gradient(rgb(0 0 0 / var(--clear, 1)), #000 clamp(48px, 16%, 130px)); }
+  /* The fade is a picture, from blue to nothing: the first gradient drawn while scrolling stops Chrome for a moment. */
+  .scene-last .scene-stage::after { content: ""; position: absolute; inset: 0 0 auto; height: clamp(48px, 16%, 130px); background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAbklEQVR42u3aQQ0AIBAEsSXBAYLwjTYuwcfRkdD3jLVP5eNmkgsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0B/AHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL17wk9BDHzUSwUAAAAASUVORK5CYII=") 0 0 / 100% 100%; opacity: calc(1 - var(--clear, 1)); pointer-events: none; }
   /* The closing bear walks through snow. It is in pieces then, with an eye of its own instead of the hole in the stage. */
   .scene-last .scene-stage[data-walking] { clip-path: none; }
+  /* Phones lift the whole page when someone scrolls past its end. If one still does, there is more snow under it. */
+  html[data-ending] { overscroll-behavior-y: none; background: #fbfcff; }
   .closing-snow { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .scene-stage[data-snow] .footer-bottom { position: relative; z-index: 1; border-color: transparent; color: #133fba; }
   .scene-stage[data-snow] .footer-brand { color: #133fba; }
@@ -74,6 +77,11 @@
   .bear-whole, .bear-whole > span { display: block; }
   /* Its letters are moved as pictures, which blur if it stops while it is huge. */
   [data-zooming] .bear-whole > span, [data-walking]:not([data-zooming]) :is(.bear-whole, .bear-whole > span) { will-change: transform; }
+  /* The faint copies behind its letters. As a text shadow they took Safari half a second to draw. */
+  .scene-last [data-snow] pre { text-shadow: none; }
+  .bear-whole > span { position: relative; }
+  .bear-whole > span::before, .bear-whole > span::after { content: attr(data-letters); position: absolute; inset: 0; z-index: -1; color: color-mix(in srgb, currentColor 13%, transparent); transform: translate(-2.5cqw, 1.3cqw); }
+  .bear-whole > span::after { color: color-mix(in srgb, currentColor 21%, transparent); transform: translate(-1.25cqw, .65cqw); }
   .bear-whole { transform-origin: 45% 100%; } /* its feet */
   .bear-whole > :not(:last-child), .bear-whole:not(:nth-last-child(1 of .bear-whole)) { position: absolute; inset: 0; }
   .bear-whole > :nth-child(-n + 4) { transform-origin: 50% 77.6%; } /* its hips */

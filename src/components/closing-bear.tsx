@@ -7,6 +7,7 @@ import { SHAKE, strength, SWING, swing } from "../utils/bear-shake";
 import { back, bare, brush, DEEPEST, PER, pile, remaining } from "../utils/bear-snow";
 import { bob, foot, KNEES, pieces, STRIDE } from "../utils/bear-walk";
 import { drop, type Flake, paintFar, paintNear, type Place } from "../utils/paint-snow";
+import { followPageEnd } from "../utils/page-end";
 import { afterScenes, followScene, MOVES } from "../utils/scroll-scene";
 import { throwLetters } from "./thrown-letters";
 
@@ -20,7 +21,11 @@ const TICK = 80; // its letters change this often as they fall into place, in mi
 function buildBear() {
   const bear = document.createElement("span");
   bear.className = "bear-whole";
-  bear.append(...pieces(finished).map((text) => Object.assign(document.createElement("span"), { textContent: text })));
+  bear.append(...pieces(finished).map((text) => {
+    const piece = Object.assign(document.createElement("span"), { textContent: text });
+    piece.dataset.letters = text;
+    return piece;
+  }));
   const eye = document.createElement("span");
   eye.className = "bear-eye";
   bear.children[4].append(eye);
@@ -160,7 +165,6 @@ export function ClosingBear() {
       const { below } = under(place(), touches[0].clientX, touches[0].clientY);
       holding = whole && progress === 1 && touches.length === 1 && Math.abs(below) < 3.5 && remaining(left) > .1;
     };
-    const hold = (event: TouchEvent) => { if (holding && event.cancelable) event.preventDefault(); };
     const sweep = ({ clientX, clientY, timeStamp, pointerType, buttons }: PointerEvent) => {
       const before = brushed;
       brushed = { x: clientX, y: clientY, at: timeStamp };
@@ -193,10 +197,11 @@ export function ClosingBear() {
       whole = drawing === 1;
       if (!whole) endShake();
       stage.toggleAttribute("data-walking", whole);
+      document.documentElement.toggleAttribute("data-ending", whole);
       const at = whole ? Infinity : Math.floor(drawing * duration / TICK) * TICK;
       if (at !== written) pieces(whole ? finished : frame(at, undefined, drawn)).forEach((text, i) => {
         const letters = parts[i].firstChild as Text;
-        if (letters.data !== text) letters.data = text;
+        if (letters.data !== text) letters.data = parts[i].dataset.letters = text;
       });
       written = at;
       wake();
@@ -216,26 +221,16 @@ export function ClosingBear() {
       wake();
     } });
     // The page has ended, but the bear has not: scrolling on keeps it walking.
-    const beyond = (pixels: number) => {
-      if (pixels > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) walkOn(pixels / stage.offsetHeight / (ENDS - SETS_OFF) * DISTANCE);
-    };
-    let finger = 0;
-    addEventListener("wheel", ({ deltaY, deltaMode, ctrlKey }) => { if (!ctrlKey) beyond(deltaY * [1, 18, innerHeight][deltaMode]); }, { signal, passive: true });
-    addEventListener("touchstart", ({ touches }) => { finger = touches[0].clientY; }, { signal, passive: true });
-    addEventListener("touchmove", ({ touches }) => {
-      if (!holding) beyond(finger - touches[0].clientY);
-      finger = touches[0].clientY;
-    }, { signal, passive: true });
-    addEventListener("keydown", ({ key }) => beyond({ ArrowDown: 40, PageDown: innerHeight * .6, " ": innerHeight * .6 }[key] ?? 0), { signal });
+    followPageEnd({ stage, signal, busy: () => holding, beyond: (pixels) => walkOn(pixels / stage.offsetHeight / (ENDS - SETS_OFF) * DISTANCE) });
     stage.dataset.snow = "";
     stage.addEventListener("pointermove", sweep, { signal });
     stage.addEventListener("touchstart", land, { signal, passive: true });
-    stage.addEventListener("touchmove", hold, { signal, passive: false });
     node.addEventListener("click", shake, { signal });
     return () => {
       stop.abort();
       clearTimeout(rested);
       for (const state of ["shaking", "walking", "zooming", "snow"]) stage.removeAttribute(`data-${state}`);
+      document.documentElement.removeAttribute("data-ending");
       node.textContent = finished;
     };
   }, []);
