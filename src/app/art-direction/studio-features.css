@@ -45,8 +45,7 @@
 /* Two rooms side by side, or one above the other on an upright phone. They melt into the ground around them. */
 .mindlab-feature { --shape: 16 / 9; --film: min(100vw, (var(--room) - 190px) * 16 / 9); }
 .mindlab-room {
-  --edge: linear-gradient(transparent, #000 3%, #000 95%, transparent);
-  --inner: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
+  mask-image: none;
   width: var(--film);
   aspect-ratio: var(--shape);
 }
