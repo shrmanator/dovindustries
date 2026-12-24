@@ -10,8 +10,11 @@
 .drawing-title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 40px; margin-bottom: clamp(18px, 2.2vw, 30px); }
 .drawing-title h1 { font-size: clamp(50px, 7vw, 96px); font-weight: 550; letter-spacing: -.07em; line-height: 1; margin-left: -.03em; }
 .drawing-title p { font: 400 clamp(22px, 2vw, 30px)/1.24 var(--font-display), Georgia, serif; letter-spacing: -.033em; }
-/* The picture gives up a little sky and ground so the play button stays in the window. */
+/* On a computer the title, the margins and a little sky and ground give way, so the play button stays in the window. */
 @media (min-width: 801px) {
+  .drawing-page main { padding-block: clamp(12px, 3svh, 40px); }
+  .drawing-title { margin-bottom: clamp(12px, 2.6svh, 30px); }
+  .drawing-title h1 { font-size: clamp(44px, min(7vw, 9svh), 96px); }
   .drawing-page .vibe-hero { container-type: inline-size; }
-  .drawing-page .bear-presentation { aspect-ratio: auto; height: clamp(40cqw, 100svh - 425px, 46.5cqw); }
+  .drawing-page .bear-presentation { aspect-ratio: auto; height: clamp(40cqw, 100svh - 395px, 46.5cqw); }
 }
