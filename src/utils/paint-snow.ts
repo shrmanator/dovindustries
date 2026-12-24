@@ -42,10 +42,10 @@ export function paintFar(context: CanvasRenderingContext2D, place: Place, walked
   ground(context, place, (column) => drift(column + walked) + .6, "#5179e2");
 }
 
-type Near = { walked: number; left: Float32Array; body: number; turned: number; sway: number; falling: number; flakes: Flake[] };
+type Near = { walked: number; fallen: number; left: Float32Array; body: number; turned: number; sway: number; falling: number; flakes: Flake[] };
 
 /** Snow on the bear's back, the path it makes, and everything in the air. */
-export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, left, body, turned, sway, falling, flakes }: Near) {
+export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, fallen, left, body, turned, sway, falling, flakes }: Near) {
   begin(context, place);
   const { top, letter, row, eyeX, eyeY, pull, width, height } = place;
   const at = (i: number, lift: number): [number, number] => {
@@ -73,7 +73,7 @@ export function paintNear(context: CanvasRenderingContext2D, place: Place, { wal
     const count = Math.min(170, width / 7);
     for (let n = 0; n < count; n++) {
       const near = .35 + seed(n) * .65;
-      const y = wrap(seed(n + 300) + walked * .02 * (.6 + near)) * height;
+      const y = wrap(seed(n + 300) + fallen * .02 * (.6 + near)) * height;
       const x = wrap(seed(n + 600) - walked * letter * near / width * 1.1 + Math.sin(y / 70 + n) * .006) * width;
       // While the page is close to the bear, the snow is close too.
       const spread = pull ** (.25 + near * .35);

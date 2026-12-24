@@ -49,6 +49,7 @@ export function ClosingBear() {
     let ghosts: HTMLElement[] = [];
     let flakes: Flake[] = [];
     let [walked, goal, pace] = [0, 0, 0]; // in letters, and from 0 standing to 1 walking
+    let fallen = 0; // how far the snow has come down, which it does whichever way the bear walks
     let [progress, shaking, turn, request, last] = [0, 0, 0, 0, 0];
     let brushed: { x: number; y: number; at: number } | null = null;
 
@@ -83,7 +84,7 @@ export function ClosingBear() {
         if (behind) one.style.opacity = (strength(elapsed) * (behind === 1 ? .4 : .2)).toFixed(3);
       });
       paintFar(farther, here, walked);
-      paintNear(nearer, here, { walked, left, body, turned, falling: pace, flakes,
+      paintNear(nearer, here, { walked, fallen, left, body, turned, falling: pace, flakes,
         sway: Math.tan(swing(elapsed - 14) * 5 * Math.PI / 180) });
       return here;
     };
@@ -102,9 +103,11 @@ export function ClosingBear() {
       const seconds = Math.min(.04, (now - last) / 1000);
       last = now;
       const elapsed = shaking ? now - shaking : -1;
-      goal = Math.min(goal, walked + BEHIND);
-      const ahead = goal - walked;
-      walked = ahead < .02 ? goal : walked + ahead * (1 - Math.exp(-11 * seconds));
+      goal = Math.min(walked + BEHIND, Math.max(walked - BEHIND, goal));
+      const ahead = Math.abs(goal - walked);
+      const before = walked;
+      walked = ahead < .02 ? goal : walked + (goal - walked) * (1 - Math.exp(-11 * seconds));
+      fallen += Math.abs(walked - before);
       // It falls into step as it sets off, and puts its feet down under it when it stops.
       pace += (Math.min(1, ahead / .6) - pace) * (1 - Math.exp(-(ahead > .1 ? 14 : 7) * seconds));
       if (ahead < .02 && pace < .01) pace = 0;
@@ -123,7 +126,7 @@ export function ClosingBear() {
       }
       if (elapsed > SHAKE + 700) endShake();
       else if (elapsed > SHAKE) { left.fill(0); stage.removeAttribute("data-shaking"); }
-      request = shaking || flakes.length || pace || goal > walked ? requestAnimationFrame(step) : 0;
+      request = shaking || flakes.length || pace || goal !== walked ? requestAnimationFrame(step) : 0;
       if (!request) paint();
     };
     const wake = () => { if (!request) { last = performance.now(); request = requestAnimationFrame(step); } };
@@ -191,15 +194,15 @@ export function ClosingBear() {
       written.forEach((text, i) => { (bear.children[i].firstChild as Text).data = text; });
       refresh();
     } });
-    /** Walks on. Whichever way the page moves, the bear goes forward. */
+    /** Walks on, or back when the page is scrolled back. More snow settles either way. */
     const walkOn = (letters: number) => {
       if (shaking) endShake();
       goal += letters;
-      pile(left, letters);
+      pile(left, Math.abs(letters));
       wake();
     };
     followScene(node, { from: SETS_OFF, to: ENDS, fastest: .8, signal, show: (walk) => {
-      const moved = Math.abs(walk - progress);
+      const moved = walk - progress;
       progress = walk;
       if (walk === 0) { left.fill(0); [walked, goal, pace, flakes] = [0, 0, 0, []]; }
       else walkOn(moved * DISTANCE);

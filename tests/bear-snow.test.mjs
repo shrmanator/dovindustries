@@ -68,3 +68,10 @@ test("snow piles up as the bear walks, but only so high", () => {
   assert.ok(remaining(left) > brushed);
   assert.ok(Math.max(...left) <= 1);
 });
+
+test("walking back is the same walk the other way", () => {
+  for (let leg = 0; leg < 4; leg++) for (let walked = 0; walked < STRIDE; walked += .5) {
+    const [there, back] = [foot(leg, walked, 1), foot(leg, walked - STRIDE * 5, 1)];
+    assert.ok(Math.abs(there.forward - back.forward) < 1e-9 && Math.abs(there.lift - back.lift) < 1e-9);
+  }
+});
