@@ -1,6 +1,6 @@
-// A bear shaking itself dry. It moves as one body, fast, with its feet planted and its head ahead of the rest.
+// The bear shaking off its snow. It moves as one body, fast, with its feet planted and its head ahead of the rest.
 export const SHAKE = 1350; // milliseconds
-const SWING = 68; // from one side to the other
+export const SWING = 68; // from one side to the other
 
 /** How hard it is shaking, from 0 to 1. */
 export function strength(elapsed: number) {
@@ -13,14 +13,6 @@ export function strength(elapsed: number) {
 export function swing(elapsed: number) {
   const wave = Math.sin(elapsed / SWING * Math.PI);
   return Math.sign(wave) * Math.abs(wave) ** .7 * strength(elapsed);
-}
-
-/** Splits the drawing at the neck, so the head can move on its shoulders. Blank letters keep everything in place. */
-export function headAndBody(lines: string[]) {
-  const neck = (row: number) => row > 13 ? Infinity : 31 + row * 1.25;
-  const keep = (head: boolean) => lines.map((line, row) =>
-    Array.from(line, (letter, column) => (column > neck(row)) === head ? letter : " ").join("")).join("\n");
-  return { head: keep(true), body: keep(false) };
 }
 
 export type Drop = { row: number; side: -1 | 1; at: number; out: number; up: number; turn: number; life: number; size: number };

@@ -1,0 +1,42 @@
+import { rows } from "./bear-art.ts";
+
+// The closing bear in pieces, so that it can walk. Distances are in letters across and rows down.
+export const KNEES = 23; // the first row where the legs are apart
+const neck = (row: number) => row > 13 ? Infinity : 31 + row * 1.25;
+
+/** Which piece each letter of the bear belongs to: 0 to 3 for the legs from back to front, 4 the head, 5 the body. */
+const piece = rows.map((line, row) => {
+  const runs = Array.from(line.matchAll(/#+/g), (run) => ({ from: run.index, to: run.index + run[0].length }));
+  const legs = runs.length === 3 ? [0, 2, 3] : [0, 1, 2, 3]; // one leg hides behind another at the top
+  return Array.from(line, (_, column) => {
+    if (row < KNEES) return column > neck(row) ? 4 : 5;
+    return legs[Math.max(0, runs.findLastIndex(({ from }) => column >= from))];
+  });
+});
+
+/** The six pieces of the drawing. Blank letters keep each one in its place. */
+export function pieces(text: string) {
+  const lines = text.split("\n");
+  return Array.from({ length: 6 }, (_, wanted) => lines.map((line, row) =>
+    Array.from(line, (letter, column) => piece[row][column] === wanted ? letter : " ").join("")).join("\n"));
+}
+
+export const STRIDE = 12; // letters covered by one round of all four legs
+const DOWN = .64; // the part of a round that a foot is on the ground
+const PHASES = [0, .5, .25, .75];
+
+/** How far forward a foot is, and how far off the ground, after walking some letters. `pace` is 0 when it stands. */
+export function foot(leg: number, walked: number, pace: number) {
+  const round = (((walked / STRIDE + PHASES[leg]) % 1) + 1) % 1;
+  const reach = STRIDE * DOWN / 2;
+  if (round < DOWN) return { forward: (reach - round * STRIDE) * pace, lift: 0 };
+  const through = (round - DOWN) / (1 - DOWN);
+  const eased = through * through * (3 - 2 * through);
+  return { forward: (eased * 2 - 1) * reach * pace, lift: Math.sin(through * Math.PI) * pace };
+}
+
+/** The body dips each time weight lands on a front foot. The head follows a little later. */
+export function bob(walked: number, pace: number) {
+  const at = walked / STRIDE * Math.PI * 4;
+  return { body: Math.sin(at) * .22 * pace, head: Math.sin(at - .9) * .42 * pace };
+}

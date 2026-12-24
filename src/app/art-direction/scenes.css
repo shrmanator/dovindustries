@@ -13,6 +13,7 @@
 .studio-site .scene-last .site-footer { padding-block: 24px; }
 .scene-last .terminal-art { grid-area: 1 / 1; place-self: center; width: min(100%, 860px, (var(--room) - 150px) * 1.43); color: #faf8f2; }
 .scene-last .footer-bottom { grid-area: 2 / 1; }
+.closing-snow { display: none; }
 .scene-picture { position: relative; width: var(--side); }
 .scene-picture img { display: block; width: 100%; height: auto; }
 .scene-picture canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -30,12 +31,13 @@
   .scene-stage .feature-copy { justify-self: start; }
 }
 @media (max-width: 700px) { .studio-site { --bar: 73px; } }
+@media (max-aspect-ratio: 3/4) { .scene-last .terminal-art { margin-top: 14svh; } }
 /* A phone on its side: a thinner header, and everything sized to the little height there is. */
 @media (min-aspect-ratio: 1/1) and (max-height: 439.98px) {
   .studio-site { --bar: 53px; }
   .studio-site .header-inner { height: 52px; }
   .studio-site .scene-last .site-footer { padding-block: 8px; }
-  .scene-last .terminal-art { width: min(100%, (var(--room) - 76px) * 1.43); }
+  .scene-last .terminal-art { width: min(100%, (var(--room) - 112px) * 1.43); margin-top: 24px; }
   .scene-last .footer-bottom { padding-top: 8px; }
 }
 
@@ -46,7 +48,7 @@
   .sefer-feature { --run: 2.2; }
   .abc-feature { --run: 3.2; }
   .mindlab-feature { --run: 5.4; }
-  .scene-last { --run: 1.2; --best: 1.2; }
+  .scene-last { --run: 3; --best: 3; }
   .scene:not(.scene-first) { margin-top: calc(var(--stage) * -1.5); }
   .scene.scene-last { margin-top: calc(var(--stage) * -2.2); }
   .scene-stage {
@@ -62,13 +64,20 @@
   .scene-last pre { transform: scale(var(--pull, 1)); transform-origin: 81.25% 24.1%; }
   .scene-last .footer-bottom { opacity: var(--signed, 1); }
   /* While the bear is still huge, its letters fade out below the header instead of being cut off by it. */
-  .scene-last .site-footer { mask-image: linear-gradient(transparent, #000 clamp(48px, 16%, 130px)); }
-  /* The closing bear shakes itself dry. Its eye is a hole in the stage, so closing the hole shuts the eye. */
-  .scene-last .scene-stage[data-shaking] { clip-path: none; }
-.bear-whole, .bear-whole > span { display: block; will-change: transform; }
+  .scene-last .site-footer { mask-image: linear-gradient(rgb(0 0 0 / var(--clear, 1)), #000 clamp(48px, 16%, 130px)); }
+  /* The closing bear walks through snow. It is in pieces then, with an eye of its own instead of the hole in the stage. */
+  .scene-last .scene-stage[data-walking] { clip-path: none; }
+  .closing-snow { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .scene-stage[data-snow] .footer-bottom { position: relative; z-index: 1; border-color: transparent; color: #133fba; }
+  .scene-stage[data-snow] .footer-brand { color: #133fba; }
+  .scene-last pre { cursor: pointer; touch-action: pan-y; }
+  .bear-whole, .bear-whole > span { display: block; will-change: transform; }
   .bear-whole { transform-origin: 45% 100%; } /* its feet */
-  .bear-whole > :first-child, .bear-whole:not(:nth-last-child(1 of .bear-whole)) { position: absolute; inset: 0; }
-  .bear-whole > :first-child { transform-origin: 63% 38%; } /* its neck */
+  .bear-whole > :not(:last-child), .bear-whole:not(:nth-last-child(1 of .bear-whole)) { position: absolute; inset: 0; }
+  .bear-whole > :nth-child(-n + 4) { transform-origin: 50% 77.6%; } /* its hips */
+  .bear-whole > :nth-child(5) { transform-origin: 63% 38%; } /* its neck */
+  .bear-eye { position: absolute; left: 81.25%; top: 24.1%; width: 2.5%; aspect-ratio: 1; margin: -1.25% 0 0 -1.25%; border-radius: 50%; background: #171614; }
+  [data-shaking] .bear-eye { opacity: 0; } /* it shuts its eyes to shake, as they do */
   .thrown-letter { position: absolute; opacity: 0; line-height: 1; text-shadow: none; pointer-events: none; }
   .scene[data-away] .scene-stage { pointer-events: none; }
   .scene-stage .scene-picture { opacity: var(--picture-left, 1); }
