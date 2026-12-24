@@ -33,24 +33,40 @@ const followers = new Set<Follower>();
 let request = 0;
 let last = 0;
 let resized = false;
+let moving = false;
+const after = new Set<(now: number, seconds: number) => void>();
 
 function step(now: number) {
   request = 0;
-  const seconds = Math.min(.05, (now - last) / 1000);
+  const seconds = Math.min(.05, Math.max(0, now - last) / 1000);
   last = now;
   // Measure every scene before changing any, so the browser lays the page out once a frame.
   const moves = Array.from(followers, (follower) => ({ follower, target: follower.target() }));
+  moving = true;
   for (const { follower, target } of moves) {
     const next = approach(follower.shown, target, seconds, follower.fastest);
     if (next !== follower.shown || resized) follower.show(next);
     follower.shown = next;
-    if (next !== target) follow();
+    if (next !== target) request ||= requestAnimationFrame(step);
   }
+  moving = false;
   resized = false;
+  const due = Array.from(after);
+  after.clear();
+  for (const run of due) run(now, seconds);
 }
 
 function follow() {
-  request ||= requestAnimationFrame(step);
+  if (request) return;
+  // After a rest, the first frame is an ordinary one. Counting the rest would make everything jump.
+  if (performance.now() - last > 60) last = performance.now() - 16;
+  request = requestAnimationFrame(step);
+}
+
+/** Calls `run` once, after the scenes have moved in this frame, or in the next one if they already have. */
+export function afterScenes(run: (now: number, seconds: number) => void) {
+  after.add(run);
+  if (!moving) follow();
 }
 
 /** Calls `show` with 0 to 1 as the section around `element` scrolls between two distances. */

@@ -51,7 +51,7 @@ export function remaining(left: Float32Array) {
 }
 export const bare = () => new Float32Array(COUNT);
 
-const FULL = 80; // letters walked until its back can hold no more
+const FULL = 60; // letters walked until its back can hold no more
 /** Snow settles while the bear walks, up to as much as each part of its back can hold. */
 export function pile(left: Float32Array, walked: number) {
   for (let i = 0; i < left.length; i++) left[i] = Math.min(1, left[i] + walked / FULL);
