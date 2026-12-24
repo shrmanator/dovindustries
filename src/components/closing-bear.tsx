@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { duration, frame, spell } from "../utils/bear-art";
-import { drops, fall, lean, PUFF, puff, SHAKE } from "../utils/bear-shake";
+import { drops, fall, headAndBody, SHAKE, strength, swing } from "../utils/bear-shake";
 import { followScene, MOVES } from "../utils/scroll-scene";
 
 const word = "dovindustries";
@@ -49,21 +49,26 @@ export function ClosingBear() {
     };
     const shake = () => {
       if (request || shown < .9) return;
-      const lines = text.split("\n").map((line) => {
-        const row = document.createElement("span");
-        row.className = "bear-row";
-        row.textContent = line;
-        return row;
+      const { head, body } = headAndBody(text.split("\n"));
+      // The bear, and two fainter ones just behind it that blur the movement.
+      const bears = [0, 1, 2].map(() => {
+        const bear = document.createElement("span");
+        bear.className = "bear-whole";
+        bear.append(...[head, body].map((part) => Object.assign(document.createElement("span"), { textContent: part })));
+        return bear;
       });
-      const letters = throwLetters(node);
-      node.replaceChildren(...lines, ...letters);
-      stage?.setAttribute("data-shaking", ""); // it shuts its eye, as they do
+      node.replaceChildren(...bears.toReversed(), ...throwLetters(node));
+      stage?.setAttribute("data-shaking", ""); // it shuts its eyes, as they do
       const start = performance.now();
       const step = (now: number) => {
         const elapsed = now - start;
-        if (elapsed > SHAKE + PUFF) return settle();
-        const wide = puff(elapsed).toFixed(4);
-        lines.forEach((line, row) => { line.style.transform = `translateX(${(lean(row, lines.length, elapsed) * 5).toFixed(3)}ch) scaleX(${wide})`; });
+        if (elapsed > SHAKE + 700) return settle();
+        bears.forEach((bear, behind) => {
+          const time = elapsed - behind * 20;
+          bear.style.transform = `skewX(${(swing(time - 14) * -5).toFixed(3)}deg)`;
+          (bear.firstElementChild as HTMLElement).style.transform = `translateX(${(swing(time) * 1.4).toFixed(3)}ch) rotate(${(swing(time) * 5).toFixed(3)}deg)`;
+          if (behind) bear.style.opacity = (strength(elapsed) * (behind === 1 ? .4 : .2)).toFixed(3);
+        });
         if (elapsed > SHAKE) stage?.removeAttribute("data-shaking");
         request = requestAnimationFrame(step);
       };
