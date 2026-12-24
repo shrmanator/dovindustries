@@ -51,6 +51,7 @@ export function whenNear(canvas: HTMLCanvasElement, name: string, signal: AbortS
       if (!picture || signal.aborted) return;
       if (canvas.width !== picture.width) Object.assign(canvas, { width: picture.width, height: picture.height });
       context.drawImage(picture, 0, 0, canvas.width, canvas.height);
+      canvas.dataset.painted = "";
       if ("close" in picture) picture.close();
       void paint();
     };

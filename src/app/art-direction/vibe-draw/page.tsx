@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { VibeDrawResearch } from "@/components/vibe-draw-research";
 
 export const metadata: Metadata = {
-  title: "Vibe Draw research | Dovindustries",
+  title: "Vibe Draw study | Dovindustries",
   robots: { index: false, follow: false },
 };
 

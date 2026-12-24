@@ -12,10 +12,7 @@
 /* The page closes on the bear alone, as large as the window allows. */
 .studio-site .scene-last .site-footer { padding-block: 24px; }
 .scene-last .terminal-art { grid-area: 1 / 1; place-self: center; width: min(100%, 860px, (var(--room) - 150px) * 1.43); color: #faf8f2; }
-.scene-last .footer-bottom { grid-area: 2 / 1; white-space: nowrap; }
-.scene-last .footer-email { margin-left: auto; }
-.scene-last .footer-email:hover { text-decoration: underline; text-underline-offset: 4px; }
-.scene-last .footer-email + .text-link { margin-left: 0; }
+.scene-last .footer-bottom { grid-area: 2 / 1; }
 .scene-picture { position: relative; width: var(--side); }
 .scene-picture img { display: block; width: 100%; height: auto; }
 .scene-picture canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -31,11 +28,6 @@
   .studio-site { --side: min(100vw, var(--room) - 210px); }
   .scene:not(.scene-first, .scene-last) .scene-stage { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; }
   .scene-stage .feature-copy { justify-self: start; }
-}
-@media (max-width: 560px) {
-  .scene-last .footer-bottom { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
-  .scene-last .footer-email { order: 1; margin-left: 0; }
-  .scene-last .footer-bottom > span { margin-right: auto; }
 }
 @media (max-width: 700px) { .studio-site { --bar: 73px; } }
 /* A phone on its side: a thinner header, and everything sized to the little height there is. */

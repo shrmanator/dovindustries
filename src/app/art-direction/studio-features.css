@@ -35,22 +35,25 @@
 .abc-year {
   position: absolute;
   top: 19%;
-  left: 59%;
+  left: 5.6%;
   margin: 0;
   color: #faf8f2;
-  font: 400 clamp(20px, 3.4vw, 58px)/1.05 var(--font-display), Georgia, serif;
+  font: 400 clamp(18px, 3.1vw, 54px)/1.05 var(--font-display), Georgia, serif;
   letter-spacing: -.035em;
   pointer-events: none;
 }
 /* Two rooms side by side, or one above the other on an upright phone. They melt into the ground around them. */
 .mindlab-feature { --shape: 16 / 9; --film: min(100vw, (var(--room) - 190px) * 16 / 9); }
 .mindlab-room {
-  --edge: linear-gradient(transparent, #000 3%, #000 95%, transparent);
-  --inner: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
+  mask-image: none;
   width: var(--film);
   aspect-ratio: var(--shape);
 }
 .scene-picture.mindlab-room img { height: 100%; object-fit: cover; }
+/* The film is drawn on black and only adds light, so its edges are exactly the color of the page. */
+.mindlab-room { background: var(--ground); }
+.mindlab-room :is(img, canvas) { mix-blend-mode: screen; }
+.mindlab-room:has(canvas[data-painted]) img { opacity: 0; } /* or the still would shine through the film */
 @media (max-aspect-ratio: 1/1) and (max-width: 860px) {
   .mindlab-feature { --shape: 9 / 16; --film: min(100vw, (var(--room) - 132px) * 9 / 16); }
   .mindlab-feature .feature-copy { padding-block: 8px 16px; }
@@ -67,17 +70,23 @@
   .wide-scene .feature-copy > p { margin-bottom: 0; }
   .abc-feature .feature-copy { margin-left: 64vw; }
   .abc-feature h2 { font-size: clamp(30px, 3.7vw, 76px); } /* two lines, below the counter */
-  .mindlab-feature { --aside: max(var(--gutter), (100vw - var(--content)) / 2); --film: min(100vw - var(--aside) * 1.6 - 17vw, (var(--room) - 32px) * 16 / 9); }
+  .mindlab-feature { --aside: max(var(--gutter), (100vw - var(--content)) / 2); --film: min(100vw - var(--aside) - var(--gutter) * .6 - 17vw, (var(--room) - 32px) * 16 / 9); }
   .scene.mindlab-feature .scene-stage { grid-template-columns: minmax(0, 1fr) var(--film); }
-  .mindlab-feature .scene-picture { order: 1; margin-left: calc(var(--aside) * -.6); }
+  .mindlab-feature .scene-picture { order: 1; margin-left: calc(var(--gutter) * -.6); }
   .mindlab-feature .feature-copy { padding: 48px 0 48px var(--aside); }
   .mindlab-feature h2 { font-size: clamp(38px, 4.4vw, 76px); }
-  .mindlab-feature .feature-copy > p { max-width: 12ch; }
+  .mindlab-feature .feature-copy > p { max-width: 15ch; }
   .sefer-feature { --inner: linear-gradient(to right, transparent, #000 16%); }
   .sefer-feature .feature-copy > p { max-width: 20ch; }
   .scene.sefer-feature .scene-stage { grid-template-columns: minmax(max-content, 1fr) var(--side); }
   .sefer-feature .scene-picture { order: 1; }
   .sefer-feature .feature-copy { padding: 48px clamp(32px, 4.5vw, 80px) 48px max(var(--gutter), (100vw - var(--content)) / 2); }
+}
+
+/* A wide window has bare wall to the right of the kitchen window, so the name goes there, clear of the cupboards. */
+@media (min-aspect-ratio: 3/2) {
+  .abc-feature .feature-copy { margin-left: 60vw; padding-bottom: calc(var(--room) * .47); }
+  .abc-feature h2 { font-size: clamp(34px, 4.4vw, 84px); }
 }
 
 /* A phone on its side has width to spare and no height, so the whole room shows, with its name beside it. */
@@ -88,6 +97,7 @@
   .wide-scene .feature-copy { align-self: center; margin-left: 0; }
   .scene .feature-copy { padding: 0 20px 0 var(--gutter); }
   .feature-copy h2, .abc-feature h2 { font-size: clamp(28px, 4.4vw, 38px); }
+  .abc-year { left: 4%; font-size: 18px; }
   .feature-copy > p { margin-top: 12px; font-size: clamp(17px, 2.3vw, 21px); }
 }
 
