@@ -11,22 +11,23 @@ import { throwLetters } from "./thrown-letters";
 
 const drawn = spell("dovindustries");
 const finished = drawn.join("\n");
-const parts = pieces(finished);
-const DISTANCE = STRIDE * 8; // letters it walks before the page ends
+// In stage heights. It is walking before the page has finished pulling back from its eye, so the two are one move.
+const [SETS_OFF, ENDS] = [.15, 2.4]; // the end matches scenes.css
+const DISTANCE = STRIDE * 10; // letters it walks before the page ends
 const BEHIND = STRIDE * 2; // how far it may fall behind a quick scroll before it gives up on catching up
 
 function buildBear() {
   const bear = document.createElement("span");
   bear.className = "bear-whole";
-  bear.append(...parts.map((text) => Object.assign(document.createElement("span"), { textContent: text })));
+  bear.append(...pieces(finished).map((text) => Object.assign(document.createElement("span"), { textContent: text })));
   const eye = document.createElement("span");
   eye.className = "bear-eye";
   bear.children[4].append(eye);
   return bear;
 }
 
-// The bear from the top of the page comes back at the end, written in our name, and walks through snow as the page
-// scrolls. At the end of the page it keeps walking for as long as someone keeps scrolling. The snow can be brushed off
+// The bear from the top of the page comes back at the end, written in our name, already walking through snow as the page
+// pulls back from its eye. At the end of the page it keeps walking for as long as someone keeps scrolling. The snow can be brushed off
 // its back, a tap makes it shake, and more settles as it walks on.
 export function ClosingBear() {
   const mark = useRef<HTMLPreElement>(null);
@@ -41,7 +42,10 @@ export function ClosingBear() {
     const stop = new AbortController();
     const { signal } = stop;
     const left = bare(); // how much snow is on each part of its back, from 0 to all it can hold
-    let bear: HTMLElement | null = null; // in pieces once it stands on its own feet
+    const bear = buildBear();
+    node.replaceChildren(bear);
+    let whole = false; // once its letters are in place and the page has pulled all the way back
+    let loose = 0; // its body stays still around the hole in the stage until it has an eye of its own
     let ghosts: HTMLElement[] = [];
     let flakes: Flake[] = [];
     let [walked, goal, pace] = [0, 0, 0]; // in letters, and from 0 standing to 1 walking
@@ -62,24 +66,22 @@ export function ClosingBear() {
         const [width, height] = [Math.round(here.width * sharp), Math.round(here.height * sharp)];
         if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
       }
-      const { body, nod } = bob(walked, pace);
+      const { body, nod } = bob(walked, pace * loose);
       const turned = nod + swing(elapsed) * 4;
-      if (bear) {
-        const [legs, face, trunk] = [Array.from(bear.children).slice(0, 4), bear.children[4], bear.children[5]] as [HTMLElement[], HTMLElement, HTMLElement];
-        legs.forEach((leg, i) => {
-          const { forward, lift } = foot(i, walked, pace);
-          const lean = Math.atan(forward * here.letter / ((drawn.length - KNEES) * here.row));
-          leg.style.transform = `translateY(${(body * here.row).toFixed(2)}px) skewX(${lean.toFixed(4)}rad) scaleY(${(1 - lift * .16).toFixed(3)})`;
-        });
-        trunk.style.transform = `translateY(${(body * here.row).toFixed(2)}px)`;
-        [bear, ...ghosts].forEach((one, behind) => {
-          const time = elapsed - behind * 20;
-          one.style.transform = `skewX(${(swing(time - 14) * -5).toFixed(3)}deg)`;
-          const head = one === bear ? face : one.children[4] as HTMLElement;
-          head.style.transform = `translate(${(swing(time) * .7).toFixed(3)}ch, ${(body * here.row).toFixed(2)}px) rotate(${(nod + swing(time) * 4).toFixed(3)}deg)`;
-          if (behind) one.style.opacity = (strength(elapsed) * (behind === 1 ? .4 : .2)).toFixed(3);
-        });
-      }
+      const [legs, face, trunk] = [Array.from(bear.children).slice(0, 4), bear.children[4], bear.children[5]] as [HTMLElement[], HTMLElement, HTMLElement];
+      legs.forEach((leg, i) => {
+        const { forward, lift } = foot(i, walked, pace);
+        const lean = Math.atan(forward * here.letter / ((drawn.length - KNEES) * here.row));
+        leg.style.transform = `translateY(${(body * here.row).toFixed(2)}px) skewX(${lean.toFixed(4)}rad) scaleY(${(1 - lift * .16).toFixed(3)})`;
+      });
+      trunk.style.transform = `translateY(${(body * here.row).toFixed(2)}px)`;
+      [bear, ...ghosts].forEach((one, behind) => {
+        const time = elapsed - behind * 20;
+        one.style.transform = `skewX(${(swing(time - 14) * -5).toFixed(3)}deg)`;
+        const head = one === bear ? face : one.children[4] as HTMLElement;
+        head.style.transform = `translate(${(swing(time) * .7).toFixed(3)}ch, ${(body * here.row).toFixed(2)}px) rotate(${(nod + swing(time) * 4).toFixed(3)}deg)`;
+        if (behind) one.style.opacity = (strength(elapsed) * (behind === 1 ? .4 : .2)).toFixed(3);
+      });
       paintFar(farther, here, walked);
       paintNear(nearer, here, { walked, left, body, turned, falling: pace, flakes,
         sway: Math.tan(swing(elapsed - 14) * 5 * Math.PI / 180) });
@@ -106,6 +108,7 @@ export function ClosingBear() {
       // It falls into step as it sets off, and puts its feet down under it when it stops.
       pace += (Math.min(1, ahead / .6) - pace) * (1 - Math.exp(-(ahead > .1 ? 14 : 7) * seconds));
       if (ahead < .02 && pace < .01) pace = 0;
+      loose = whole ? loose + (1 - loose) * (1 - Math.exp(-3 * seconds)) : 0;
       const here = paint(elapsed);
       flakes = drop(flakes, here, walked, seconds);
       if (elapsed >= 0 && elapsed < SHAKE) {
@@ -131,7 +134,7 @@ export function ClosingBear() {
       ghosts = [];
     };
     const shake = () => {
-      if (shaking || !bear) return;
+      if (shaking || !whole) return;
       // Two fainter bears just behind it blur the movement.
       ghosts = [1, 2].map(() => { const ghost = buildBear(); ghost.classList.add("bear-ghost"); return ghost; });
       node.prepend(...ghosts.toReversed());
@@ -151,13 +154,13 @@ export function ClosingBear() {
     let holding = false;
     const land = ({ touches }: TouchEvent) => {
       const { below } = under(place(), touches[0].clientX, touches[0].clientY);
-      holding = !!bear && progress === 1 && touches.length === 1 && Math.abs(below) < 3.5 && remaining(left) > .1;
+      holding = whole && progress === 1 && touches.length === 1 && Math.abs(below) < 3.5 && remaining(left) > .1;
     };
     const hold = (event: TouchEvent) => { if (holding && event.cancelable) event.preventDefault(); };
     const sweep = ({ clientX, clientY, timeStamp, pointerType, buttons }: PointerEvent) => {
       const before = brushed;
       brushed = { x: clientX, y: clientY, at: timeStamp };
-      if (!bear || shaking || !before || timeStamp - before.at > 120 || (pointerType !== "mouse" && !buttons)) return;
+      if (!whole || shaking || !before || timeStamp - before.at > 120 || (pointerType !== "mouse" && !buttons)) return;
       const here = place();
       const { column, below } = under(here, clientX, clientY);
       if (!(below > -5 && below < 4)) return;
@@ -172,38 +175,39 @@ export function ClosingBear() {
       else wake();
     };
 
+    // The stage is scaled after this scene in the same frame, so the snow waits for that before it is painted.
+    let due = false;
+    const refresh = () => {
+      if (due) return;
+      due = true;
+      queueMicrotask(() => { due = false; if (!signal.aborted) paint(); });
+    };
+    followScene(node, { from: 0, to: 1.2, fastest: 3, signal, show: refresh }); // as the page pulls back
     followScene(node, { from: .5, to: 1.2, fastest: .8, signal, show: (drawing) => {
-      const whole = drawing === 1;
-      endShake();
-      if (whole === !!bear && whole) return;
-      bear = whole ? buildBear() : null;
-      if (!bear) { left.fill(0); [walked, goal, pace, flakes] = [0, 0, 0, []]; }
+      whole = drawing === 1;
+      if (!whole) endShake();
       stage.toggleAttribute("data-walking", whole);
-      if (bear) {
-        node.replaceChildren(bear);
-        walked = goal = progress * DISTANCE; // someone may have jumped straight to the end of the page
-        pile(left, walked);
-      }
-      else node.textContent = frame(drawing * duration, undefined, drawn);
-      paint();
+      const written = pieces(whole ? finished : frame(drawing * duration, undefined, drawn));
+      written.forEach((text, i) => { (bear.children[i].firstChild as Text).data = text; });
+      refresh();
     } });
     /** Walks on. Whichever way the page moves, the bear goes forward. */
     const walkOn = (letters: number) => {
-      if (!bear) return;
       if (shaking) endShake();
       goal += letters;
       pile(left, letters);
       wake();
     };
-    followScene(node, { from: 1.25, to: 3, fastest: .8, signal, show: (walk) => {
+    followScene(node, { from: SETS_OFF, to: ENDS, fastest: .8, signal, show: (walk) => {
       const moved = Math.abs(walk - progress);
       progress = walk;
-      if (moved) walkOn(moved * DISTANCE);
-      else paint();
+      if (walk === 0) { left.fill(0); [walked, goal, pace, flakes] = [0, 0, 0, []]; }
+      else walkOn(moved * DISTANCE);
+      refresh();
     } });
     // The page has ended, but the bear has not: scrolling on keeps it walking.
     const beyond = (pixels: number) => {
-      if (pixels > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) walkOn(pixels / stage.offsetHeight / 1.75 * DISTANCE);
+      if (pixels > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) walkOn(pixels / stage.offsetHeight / (ENDS - SETS_OFF) * DISTANCE);
     };
     let finger = 0;
     addEventListener("wheel", ({ deltaY, deltaMode, ctrlKey }) => { if (!ctrlKey) beyond(deltaY * [1, 18, innerHeight][deltaMode]); }, { signal, passive: true });

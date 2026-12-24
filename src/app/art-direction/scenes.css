@@ -48,7 +48,7 @@
   .sefer-feature { --run: 2.2; }
   .abc-feature { --run: 3.2; }
   .mindlab-feature { --run: 5.4; }
-  .scene-last { --run: 3; --best: 3; }
+  .scene-last { --run: 2.4; --best: 2.4; }
   .scene:not(.scene-first) { margin-top: calc(var(--stage) * -1.5); }
   .scene.scene-last { margin-top: calc(var(--stage) * -2.2); }
   .scene-stage {
@@ -71,7 +71,8 @@
   .scene-stage[data-snow] .footer-bottom { position: relative; z-index: 1; border-color: transparent; color: #133fba; }
   .scene-stage[data-snow] .footer-brand { color: #133fba; }
   .scene-last pre { cursor: pointer; touch-action: pan-y; }
-  .bear-whole, .bear-whole > span { display: block; will-change: transform; }
+  .bear-whole, .bear-whole > span { display: block; }
+  [data-walking] :is(.bear-whole, .bear-whole > span) { will-change: transform; } /* not while it is huge, or its letters blur */
   .bear-whole { transform-origin: 45% 100%; } /* its feet */
   .bear-whole > :not(:last-child), .bear-whole:not(:nth-last-child(1 of .bear-whole)) { position: absolute; inset: 0; }
   .bear-whole > :nth-child(-n + 4) { transform-origin: 50% 77.6%; } /* its hips */
