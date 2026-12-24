@@ -49,7 +49,13 @@ export function remaining(left: Float32Array) {
   back.forEach(({ deep }, i) => { on += left[i] * deep; all += deep; });
   return on / all;
 }
-export const fresh = () => new Float32Array(COUNT).fill(1);
+export const bare = () => new Float32Array(COUNT);
+
+const FULL = 80; // letters walked until its back can hold no more
+/** Snow settles while the bear walks, up to as much as each part of its back can hold. */
+export function pile(left: Float32Array, walked: number) {
+  for (let i = 0; i < left.length; i++) left[i] = Math.min(1, left[i] + walked / FULL);
+}
 
 /** The height of untouched snow, in rows above the bear's feet, at a place in the world. */
 export function drift(x: number) {

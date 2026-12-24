@@ -42,10 +42,10 @@ export function paintFar(context: CanvasRenderingContext2D, place: Place, walked
   ground(context, place, (column) => drift(column + walked) + .6, "#5179e2");
 }
 
-type Near = { walked: number; left: Float32Array; cover: number; body: number; turned: number; sway: number; falling: number; flakes: Flake[] };
+type Near = { walked: number; left: Float32Array; body: number; turned: number; sway: number; falling: number; flakes: Flake[] };
 
 /** Snow on the bear's back, the path it makes, and everything in the air. */
-export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, left, cover, body, turned, sway, falling, flakes }: Near) {
+export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, left, body, turned, sway, falling, flakes }: Near) {
   begin(context, place);
   const { top, letter, row, width, height } = place;
   const at = (i: number, lift: number): [number, number] => {
@@ -57,9 +57,9 @@ export function paintNear(context: CanvasRenderingContext2D, place: Place, { wal
   for (const [color, under, over] of [[SHADE, .5, .9], [WHITE, .2, 1]] as const) {
     context.fillStyle = color;
     context.beginPath();
-    for (let i = 0; i < back.length; i++) context.lineTo(...at(i, back[i].deep * left[i] * cover * DEEPEST * over));
+    for (let i = 0; i < back.length; i++) context.lineTo(...at(i, back[i].deep * left[i] * DEEPEST * over));
     for (let i = back.length - 1; i >= 0; i--) {
-      const here = Math.min(1, back[i].deep * left[i] * cover * 2.4);
+      const here = Math.min(1, back[i].deep * left[i] * 2.4);
       context.lineTo(...at(i, -(under + .22 * Math.sin(i * .21) + .14 * Math.sin(i * .57)) * here));
     }
     context.fill();
