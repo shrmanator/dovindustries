@@ -4,6 +4,7 @@
   Decorative composition, not a photograph of a Dovindustries product or prototype.
   Generated October 7, 2026; optimized from the original raster output.
 - `bear-mark.webp`: optimized from the existing Dovindustries black bear logo.
+- `logo.png`: the same bear in white on blue, for search engines. The browser icons in `src/app` match it.
 - `simplysefer-marketplace.webp`: browser capture of the existing Simply Sefer homepage,
   October 7, 2026. Shows public marketplace content; not an invented product interface.
 

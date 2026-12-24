@@ -33,7 +33,7 @@ export const structuredData = [{
   schema: {
     "@context": "https://schema.org", "@type": "Organization",
     name: "Dovindustries", alternateName: "Dov Industries", url: SITE_URL,
-    logo: SITE_URL + "/images/bear-mark.webp", description: SITE_DESCRIPTION,
+    logo: SITE_URL + "/images/logo.png", description: SITE_DESCRIPTION,
     email: "contact@dovindustries.com", sameAs: ["https://github.com/shrmanator"],
   },
 }, {
