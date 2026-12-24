@@ -70,12 +70,12 @@
   .wide-scene .feature-copy > p { margin-bottom: 0; }
   .abc-feature .feature-copy { margin-left: 64vw; }
   .abc-feature h2 { font-size: clamp(30px, 3.7vw, 76px); } /* two lines, below the counter */
-  .mindlab-feature { --aside: max(var(--gutter), (100vw - var(--content)) / 2); --film: min(100vw - var(--aside) * 1.6 - 17vw, (var(--room) - 32px) * 16 / 9); }
+  .mindlab-feature { --aside: max(var(--gutter), (100vw - var(--content)) / 2); --film: min(100vw - var(--aside) - var(--gutter) * .6 - 17vw, (var(--room) - 32px) * 16 / 9); }
   .scene.mindlab-feature .scene-stage { grid-template-columns: minmax(0, 1fr) var(--film); }
-  .mindlab-feature .scene-picture { order: 1; margin-left: calc(var(--aside) * -.6); }
+  .mindlab-feature .scene-picture { order: 1; margin-left: calc(var(--gutter) * -.6); }
   .mindlab-feature .feature-copy { padding: 48px 0 48px var(--aside); }
   .mindlab-feature h2 { font-size: clamp(38px, 4.4vw, 76px); }
-  .mindlab-feature .feature-copy > p { max-width: 12ch; }
+  .mindlab-feature .feature-copy > p { max-width: 15ch; }
   .sefer-feature { --inner: linear-gradient(to right, transparent, #000 16%); }
   .sefer-feature .feature-copy > p { max-width: 20ch; }
   .scene.sefer-feature .scene-stage { grid-template-columns: minmax(max-content, 1fr) var(--side); }
