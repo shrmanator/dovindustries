@@ -4,8 +4,8 @@ import { STRIDE } from "./bear-walk.ts";
 // has a fastest walk, and slows down before it stops. Distances are in letters.
 export type Gait = { walked: number; goal: number; speed: number; pace: number }; // pace goes from 0 standing to 1 walking
 
-export const FASTEST = STRIDE * 2.1; // letters a second
-const BEHIND = STRIDE; // how far it may fall behind a quick scroll before it gives up on catching up
+export const FASTEST = STRIDE * 2.8; // letters a second
+const BEHIND = STRIDE * 1.5; // how far it may fall behind a quick scroll before it gives up on catching up
 const EAGER = 3; // letters a second for every letter it is behind
 const HEAVY = EAGER * 4; // the quickest it can change speed without walking past its goal
 

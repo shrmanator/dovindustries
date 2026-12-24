@@ -16,7 +16,7 @@ const drawn = spell("dovindustries");
 const finished = drawn.join("\n");
 // In stage heights. It is walking before the page has finished pulling back from its eye, so the two are one move.
 const [SETS_OFF, ENDS] = [.15, 2.4]; // the end matches scenes.css
-const DISTANCE = STRIDE * 6; // letters it walks before the page ends
+const DISTANCE = STRIDE * 10; // letters it walks before the page ends. One click of a wheel is about one step
 const SNOWFALL = 5; // how much snow comes down in a second, whatever the bear does
 const ALREADY = .5; // the part of its back that is snowed on when we meet it
 const TICK = 80; // its letters change this often as they fall into place, in milliseconds of their own time
