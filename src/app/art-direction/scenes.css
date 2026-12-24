@@ -72,7 +72,8 @@
   .scene-stage[data-snow] .footer-brand { color: #133fba; }
   .scene-last pre { cursor: pointer; touch-action: pan-y; }
   .bear-whole, .bear-whole > span { display: block; }
-  [data-walking] :is(.bear-whole, .bear-whole > span) { will-change: transform; } /* not while it is huge, or its letters blur */
+  /* Its letters are moved as pictures, which blur if it stops while it is huge. */
+  [data-zooming] .bear-whole > span, [data-walking]:not([data-zooming]) :is(.bear-whole, .bear-whole > span) { will-change: transform; }
   .bear-whole { transform-origin: 45% 100%; } /* its feet */
   .bear-whole > :not(:last-child), .bear-whole:not(:nth-last-child(1 of .bear-whole)) { position: absolute; inset: 0; }
   .bear-whole > :nth-child(-n + 4) { transform-origin: 50% 77.6%; } /* its hips */
