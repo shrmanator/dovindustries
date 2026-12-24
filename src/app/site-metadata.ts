@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 const SITE_URL = "https://www.dovindustries.com";
 const SITE_TITLE = "Dovindustries | Software & research";
-const SITE_DESCRIPTION = "Coding rules for AI agents, a drawing engine for AI, a marketplace for seforim, government benefits without the paperwork, and unscripted game characters.";
+const SITE_DESCRIPTION = "Coding rules for AI agents, a drawing engine for AI, a marketplace for seforim, disability tax credits without the paperwork, and unscripted game characters.";
 export const clarityScript = `
 (function(c,l,a,r,i,t,y){
   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -33,7 +33,7 @@ export const structuredData = [{
   schema: {
     "@context": "https://schema.org", "@type": "Organization",
     name: "Dovindustries", alternateName: "Dov Industries", url: SITE_URL,
-    logo: SITE_URL + "/images/bear-mark.webp", description: SITE_DESCRIPTION,
+    logo: SITE_URL + "/images/logo.png", description: SITE_DESCRIPTION,
     email: "contact@dovindustries.com", sameAs: ["https://github.com/shrmanator"],
   },
 }, {

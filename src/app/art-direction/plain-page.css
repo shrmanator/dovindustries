@@ -1,5 +1,7 @@
 /* A page of its own that fills the window: header, one thing to look at, and the closing line. */
 .plain-page { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); min-height: 100svh; }
+/* What scrolls under the header fades out just below it. */
+.plain-page .site-header::after { content: ""; position: absolute; inset: 100% 0 auto; height: 20px; background: linear-gradient(var(--paper), transparent); pointer-events: none; }
 .studio-site.plain-page .site-footer { padding-block: 0 8px; }
 .plain-page .footer-bottom { border: 0; padding-top: 8px; row-gap: 0; }
 

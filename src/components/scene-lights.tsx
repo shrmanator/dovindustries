@@ -72,6 +72,7 @@ export function SceneLights() {
       header?.style.setProperty("--closing", `radial-gradient(circle ${r}px at ${(eye.x + box.left).toFixed(1)}px ${(eye.y + box.top).toFixed(1)}px, #171614 100%, #133fba 0)`);
       stage.style.setProperty("--pull", ((radius / eye.size) ** .35).toFixed(3));
       stage.style.setProperty("--signed", portion(progress, .8, 1).toFixed(3));
+      stage.style.setProperty("--clear", portion(progress, .72, .95).toFixed(3));
     };
 
     scenes.forEach((scene, index) => {

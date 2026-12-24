@@ -21,7 +21,7 @@
 }
 .studio-intro span { color: #204cca; font-style: italic; }
 @media (max-width: 820px) { .studio-intro { display: none; } }
-.studio-site .header-inner { height: 84px; border-bottom: 1px solid var(--line); }
+.studio-site .header-inner { height: 84px; }
 .studio-site .brand { font-size: 26px; letter-spacing: -.07em; font-weight: 700; }
 .studio-site .brand img { width: 40px; height: 40px; }
 .studio-site .site-nav a { font-size: 16px; font-weight: 500; }
