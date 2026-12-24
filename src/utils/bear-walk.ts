@@ -16,11 +16,20 @@ const piece = rows.map((line, row) => {
   });
 });
 
+/** Where each piece lies in each row, as whole stretches: cutting those out is much quicker than letter by letter. */
+const stretches = Array.from({ length: 6 }, (_, wanted) => piece.map((row) => {
+  const starts = row.flatMap((one, column) => one === wanted && row[column - 1] !== wanted ? column : []);
+  return starts.map((from) => {
+    const end = row.findIndex((one, column) => column > from && one !== wanted);
+    return { from, to: end < 0 ? row.length : end };
+  });
+}));
+
 /** The six pieces of the drawing. Blank letters keep each one in its place. */
 export function pieces(text: string) {
   const lines = text.split("\n");
-  return Array.from({ length: 6 }, (_, wanted) => lines.map((line, row) =>
-    Array.from(line, (letter, column) => piece[row][column] === wanted ? letter : " ").join("")).join("\n"));
+  return stretches.map((places) => lines.map((line, row) => places[row]
+    .reduce((cut, { from, to }) => cut.padEnd(from) + line.slice(from, to), "").padEnd(line.length).slice(0, line.length)).join("\n"));
 }
 
 export const STRIDE = 12; // letters covered by one round of all four legs
