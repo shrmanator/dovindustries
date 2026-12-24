@@ -6,7 +6,7 @@ export function AbcFeature() {
       <AbcFilm />
       <div className="feature-copy">
         <h2 id="abc-title">Access Benefits Canada</h2>
-        <p>Government benefits, without the paperwork.</p>
+        <p>Disability tax credits, without the paperwork.</p>
       </div>
     </div>
   </section>;

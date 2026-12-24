@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 const SITE_URL = "https://www.dovindustries.com";
 const SITE_TITLE = "Dovindustries | Software & research";
-const SITE_DESCRIPTION = "Coding rules for AI agents, a drawing engine for AI, a marketplace for seforim, government benefits without the paperwork, and unscripted game characters.";
+const SITE_DESCRIPTION = "Coding rules for AI agents, a drawing engine for AI, a marketplace for seforim, disability tax credits without the paperwork, and unscripted game characters.";
 export const clarityScript = `
 (function(c,l,a,r,i,t,y){
   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
