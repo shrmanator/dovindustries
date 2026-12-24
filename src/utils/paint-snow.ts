@@ -1,4 +1,5 @@
 import { back, DEEPEST, drift, path, PER } from "./bear-snow.ts";
+import { NECK } from "./bear-walk.ts";
 
 /** Where the bear is on its stage, in pixels, and how much larger than itself it is drawn around its eye. */
 export type Place = { left: number; top: number; letter: number; row: number; eyeX: number; eyeY: number; pull: number; width: number; height: number };
@@ -41,15 +42,16 @@ export function paintFar(context: CanvasRenderingContext2D, place: Place, walked
   ground(context, place, (column) => drift(column + walked) + .6, "#5179e2");
 }
 
-type Near = { walked: number; left: Float32Array; cover: number; body: number; head: number; sway: number; falling: number; flakes: Flake[] };
+type Near = { walked: number; left: Float32Array; cover: number; body: number; turned: number; sway: number; falling: number; flakes: Flake[] };
 
 /** Snow on the bear's back, the path it makes, and everything in the air. */
-export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, left, cover, body, head, sway, falling, flakes }: Near) {
+export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, left, cover, body, turned, sway, falling, flakes }: Near) {
   begin(context, place);
   const { top, letter, row, width, height } = place;
   const at = (i: number, lift: number): [number, number] => {
     const column = i / PER;
-    const y = back[i].y - lift + body + (head - body) * Math.min(1, Math.max(0, (column - 30) / 8));
+    const onHead = Math.min(1, Math.max(0, (column - 26) / 3));
+    const y = back[i].y - lift + body + onHead * Math.tan(turned * Math.PI / 180) * (column - NECK.column) * letter / row;
     return [place.left + column * letter + sway * (FEET - y) * row, top + y * row];
   };
   for (const [color, under, over] of [[SHADE, .5, .9], [WHITE, .2, 1]] as const) {

@@ -2,7 +2,9 @@ import { rows } from "./bear-art.ts";
 
 // The closing bear in pieces, so that it can walk. Distances are in letters across and rows down.
 export const KNEES = 23; // the first row where the legs are apart
-const neck = (row: number) => row > 13 ? Infinity : 31 + row * 1.25;
+// Everything above the shoulders is head, so the only seam is across the neck, where it turns.
+const neck = (row: number) => row < 7 ? -1 : row > 13 ? Infinity : 35 + (row - 7) * 1.8;
+export const NECK = { column: 40, row: 11.5 };
 
 /** Which piece each letter of the bear belongs to: 0 to 3 for the legs from back to front, 4 the head, 5 the body. */
 const piece = rows.map((line, row) => {
@@ -35,8 +37,8 @@ export function foot(leg: number, walked: number, pace: number) {
   return { forward: (eased * 2 - 1) * reach * pace, lift: Math.sin(through * Math.PI) * pace };
 }
 
-/** The body dips each time weight lands on a front foot. The head follows a little later. */
+/** The body dips each time weight lands on a front foot, in rows. The head rides on it and nods a little later, in degrees. */
 export function bob(walked: number, pace: number) {
   const at = walked / STRIDE * Math.PI * 4;
-  return { body: Math.sin(at) * .22 * pace, head: Math.sin(at - .9) * .42 * pace };
+  return { body: Math.sin(at) * .24 * pace, nod: Math.sin(at - .9) * 1.1 * pace };
 }

@@ -61,7 +61,8 @@ export function ClosingBear() {
       }
       const walked = progress * DISTANCE;
       const pace = Math.min(1, progress / .04, (1 - progress) / .05);
-      const { body, head } = bob(walked, pace);
+      const { body, nod } = bob(walked, pace);
+      const turned = nod + swing(elapsed) * 4;
       if (bear) {
         const [legs, face, trunk] = [Array.from(bear.children).slice(0, 4), bear.children[4], bear.children[5]] as [HTMLElement[], HTMLElement, HTMLElement];
         legs.forEach((leg, i) => {
@@ -73,14 +74,14 @@ export function ClosingBear() {
         [bear, ...ghosts].forEach((one, behind) => {
           const time = elapsed - behind * 20;
           one.style.transform = `skewX(${(swing(time - 14) * -5).toFixed(3)}deg)`;
-          const nod = one === bear ? face : one.children[4] as HTMLElement;
-          nod.style.transform = `translate(${(swing(time) * 1.4).toFixed(3)}ch, ${(head * here.row).toFixed(2)}px) rotate(${(swing(time) * 5).toFixed(3)}deg)`;
+          const head = one === bear ? face : one.children[4] as HTMLElement;
+          head.style.transform = `translate(${(swing(time) * .7).toFixed(3)}ch, ${(body * here.row).toFixed(2)}px) rotate(${(nod + swing(time) * 4).toFixed(3)}deg)`;
           if (behind) one.style.opacity = (strength(elapsed) * (behind === 1 ? .4 : .2)).toFixed(3);
         });
       }
       const falling = portion(progress, 0, .08) * (1 - portion(progress, .86, 1));
       paintFar(farther, here, walked);
-      paintNear(nearer, here, { walked, left, cover: portion(progress, .02, .92), body, head, falling, flakes,
+      paintNear(nearer, here, { walked, left, cover: portion(progress, .02, .92), body, turned, falling, flakes,
         sway: Math.tan(swing(elapsed - 14) * 5 * Math.PI / 180) });
       return here;
     };

@@ -75,7 +75,7 @@
   .bear-whole { transform-origin: 45% 100%; } /* its feet */
   .bear-whole > :not(:last-child), .bear-whole:not(:nth-last-child(1 of .bear-whole)) { position: absolute; inset: 0; }
   .bear-whole > :nth-child(-n + 4) { transform-origin: 50% 77.6%; } /* its hips */
-  .bear-whole > :nth-child(5) { transform-origin: 63% 38%; } /* its neck */
+  .bear-whole > :nth-child(5) { transform-origin: 62.5% 40%; } /* its neck */
   .bear-eye { position: absolute; left: 81.25%; top: 24.1%; width: 2.5%; aspect-ratio: 1; margin: -1.25% 0 0 -1.25%; border-radius: 50%; background: #171614; }
   [data-shaking] .bear-eye { opacity: 0; } /* it shuts its eyes to shake, as they do */
   .thrown-letter { position: absolute; opacity: 0; line-height: 1; text-shadow: none; pointer-events: none; }

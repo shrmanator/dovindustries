@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { rows } from "../src/utils/bear-art.ts";
 import { back, brush, drift, fresh, path, remaining } from "../src/utils/bear-snow.ts";
-import { bob, foot, pieces, STRIDE } from "../src/utils/bear-walk.ts";
+import { bob, foot, NECK, pieces, STRIDE } from "../src/utils/bear-walk.ts";
 
 test("the six pieces put together are the whole bear", () => {
   const whole = rows.map((line) => line.trimEnd()).join("\n");
@@ -38,4 +38,19 @@ test("the snow is flat on its back, thin on its steep side, and dug out behind i
   assert.ok(back[22 * 4].deep > back[5 * 4].deep);
   assert.ok(path(80, 40) > path(20, 40) + 1);
   assert.ok(Math.abs(path(80, 40) - drift(120)) < 1e-9);
+});
+
+test("nothing opens between the head and the body while the bear walks", () => {
+  const [head, body] = pieces(rows.map((line) => line.trimEnd()).join("\n")).slice(4).map((part) => part.split("\n"));
+  let widest = 0;
+  for (let walked = 0; walked < STRIDE; walked += .25) {
+    const turned = bob(walked, 1).nod * Math.PI / 180;
+    head.forEach((line, row) => Array.from(line, (letter, column) => {
+      const touches = [body[row]?.[column - 1], body[row + 1]?.[column]].some((next) => next && next !== " ");
+      if (letter === " " || !touches) return;
+      // A row is 1.76 letters high.
+      widest = Math.max(widest, Math.abs(turned) * Math.hypot(column - NECK.column, (row - NECK.row) * 1.76));
+    }));
+  }
+  assert.ok(widest > 0 && widest < .4, `${widest} letters`);
 });
