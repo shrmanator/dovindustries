@@ -71,7 +71,9 @@ export function ClosingBear() {
       legs.forEach((leg, i) => {
         const { forward, lift } = foot(i, walked, pace);
         const lean = Math.atan(forward * here.letter / ((drawn.length - KNEES) * here.row));
-        leg.style.transform = `translateY(${(body * here.row).toFixed(2)}px) skewX(${lean.toFixed(4)}rad) scaleY(${(1 - lift * .16).toFixed(3)})`;
+        const moved = `translateY(${(body * here.row).toFixed(2)}px) skewX(${lean.toFixed(4)}rad) scaleY(${(1 - lift * .16).toFixed(3)})`;
+        leg.style.transform = moved;
+        for (const ghost of ghosts) (ghost.children[i] as HTMLElement).style.transform = moved;
       });
       trunk.style.transform = `translateY(${(body * here.row).toFixed(2)}px)`;
       [bear, ...ghosts].forEach((one, behind) => {
@@ -153,26 +155,35 @@ export function ClosingBear() {
       const column = (clientX - on.left - here.left) / here.letter;
       return { column, below: (clientY - on.top - here.top) / here.row - (back[Math.round(column * PER)]?.y ?? Infinity) };
     };
-    // A finger that lands on the snow brushes it until it lifts. Anywhere else it scrolls the page.
+    // A finger that lands on the snow of the resting page only brushes. Any other finger scrolls, and brushes what it crosses.
     let holding = false;
     const land = ({ touches }: TouchEvent) => {
+      brushed = null;
       const { below } = under(place(), touches[0].clientX, touches[0].clientY);
       holding = whole && progress === 1 && touches.length === 1 && Math.abs(below) < 3.5 && remaining(left) > .1;
     };
-    const sweep = ({ clientX, clientY, timeStamp, pointerType, buttons }: PointerEvent) => {
+    const sweep = ({ clientX, clientY }: Touch | PointerEvent, timeStamp: number) => {
       const before = brushed;
       brushed = { x: clientX, y: clientY, at: timeStamp };
-      if (!whole || shaking || !before || timeStamp - before.at > 120 || (pointerType !== "mouse" && !buttons)) return;
+      if (!whole || shaking || !before || timeStamp - before.at > 300) return;
       const here = place();
-      const { column, below } = under(here, clientX, clientY);
-      if (!(below > -5 && below < 4)) return;
       const [dx, dy] = [clientX - before.x, clientY - before.y];
-      const off = brush(left, column, 3.4, Math.min(1, Math.hypot(dx, dy) / here.letter / 3));
-      if (off < .02) return;
       const time = Math.max(8, timeStamp - before.at) / 1000;
       const [vx, vy] = [dx, dy].map((moved) => Math.max(-700, Math.min(700, moved / time * .4)));
-      throwSnow(here, Math.min(40, Math.ceil(off * 9)), () => column + (Math.random() - .5) * 5,
-        () => [vx * (.4 + Math.random()) + (Math.random() - .5) * 160, vy * .5 - 60 - Math.random() * 260]);
+      // A finger that scrolls is only reported a few times a second, so everything on the way there is brushed too.
+      const far = Math.hypot(dx, dy) / here.letter;
+      const steps = Math.min(40, Math.ceil(far / 2));
+      let came = 0;
+      for (let n = 1; n <= steps; n++) {
+        const { column, below } = under(here, before.x + dx * n / steps, before.y + dy * n / steps);
+        if (!(below > -5 && below < 4)) continue;
+        const off = brush(left, column, 3.4, Math.min(1, far / steps / 3));
+        if (off < .02) continue;
+        came += off;
+        throwSnow(here, Math.min(40, Math.ceil(off * 9)), () => column + (Math.random() - .5) * 5,
+          () => [vx * (.4 + Math.random()) + (Math.random() - .5) * 160, vy * .5 - 60 - Math.random() * 260]);
+      }
+      if (!came) return;
       if (remaining(left) < .22) shake(); // it takes care of the rest itself
       else wake();
     };
@@ -198,7 +209,6 @@ export function ClosingBear() {
     } });
     /** Walks on, or back when the page is scrolled back. */
     const walkOn = (letters: number) => {
-      if (shaking) endShake();
       ask(gait, letters);
       wake();
     };
@@ -212,7 +222,9 @@ export function ClosingBear() {
     // The page has ended, but the bear has not: scrolling on keeps it walking.
     followPageEnd({ stage, signal, busy: () => holding, beyond: (pixels) => walkOn(pixels / stage.offsetHeight / (ENDS - SETS_OFF) * DISTANCE) });
     stage.dataset.snow = "";
-    stage.addEventListener("pointermove", sweep, { signal });
+    // Once a finger scrolls the page, the browser only reports it as a touch.
+    stage.addEventListener("pointermove", (event) => { if (event.pointerType !== "touch") sweep(event, event.timeStamp); }, { signal });
+    stage.addEventListener("touchmove", ({ touches, timeStamp }) => { if (touches.length === 1) sweep(touches[0], timeStamp); }, { signal, passive: true });
     stage.addEventListener("touchstart", land, { signal, passive: true });
     node.addEventListener("click", shake, { signal });
     return () => {
