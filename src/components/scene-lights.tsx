@@ -33,6 +33,11 @@ export function SceneLights() {
     const header = site.querySelector<HTMLElement>(".site-header");
     const [first, ...scenes] = Array.from(site.querySelectorAll<HTMLElement>(".scene"));
 
+    // Phones color their own top bar to match. It changes once the new color fills the header.
+    const bar = document.querySelector("meta[name=theme-color]");
+    const paper = bar?.getAttribute("content") ?? "";
+    const tint = (color: string) => { if (bar?.getAttribute("content") !== color) bar?.setAttribute("content", color); };
+
     let night = false;
     // The header sits above the stage, so it draws the same circles as the stage under it.
     const open = (stage: HTMLElement, progress: number) => {
@@ -52,6 +57,7 @@ export function SceneLights() {
     const close = (stage: HTMLElement, progress: number) => {
       const box = stage.getBoundingClientRect();
       const eye = eyeOf(stage.querySelector("pre"), box);
+      if (night) tint(progress > .5 ? "#133fba" : "#171614");
       if (progress === 0 || !eye) {
         stage.style.setProperty("--opening", progress === 0 ? "circle(0)" : "none");
         header?.style.removeProperty("--closing");
@@ -81,7 +87,10 @@ export function SceneLights() {
         }
         if (index === 0) {
           const opened = open(stage, progress);
-          if (opened !== night) site.style.setProperty("--night", opened ? "1" : "0"); // every element inherits it
+          if (opened !== night) {
+            site.style.setProperty("--night", opened ? "1" : "0"); // every element inherits it
+            tint(opened ? "#171614" : paper);
+          }
           night = opened;
           site.toggleAttribute("data-turning", progress > 0 && !opened);
           return;
@@ -102,7 +111,7 @@ export function SceneLights() {
       const next = scenes[scenes.indexOf(scene) + 1];
       if (scene.hasAttribute("data-away") || (next && !next.hasAttribute("data-away"))) scene.scrollIntoView();
     }, { signal: stop.signal });
-    return () => stop.abort();
+    return () => { stop.abort(); tint(paper); };
   }, []);
 
   return <span ref={marker} hidden />;
