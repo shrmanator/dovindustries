@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { rows } from "../src/utils/bear-art.ts";
-import { back, brush, drift, fresh, path, remaining } from "../src/utils/bear-snow.ts";
+import { back, bare, brush, drift, path, pile, remaining } from "../src/utils/bear-snow.ts";
 import { bob, foot, NECK, pieces, STRIDE } from "../src/utils/bear-walk.ts";
 
 test("the six pieces put together are the whole bear", () => {
@@ -25,7 +25,7 @@ test("the bear stands straight when it has stopped", () => {
 });
 
 test("brushing takes snow off one place and it all comes off in the end", () => {
-  const left = fresh();
+  const left = bare().fill(1);
   assert.equal(remaining(left), 1);
   assert.ok(brush(left, 20, 3, 1) > 0);
   assert.equal(left[45 * 4], 1);
@@ -53,4 +53,18 @@ test("nothing opens between the head and the body while the bear walks", () => {
     }));
   }
   assert.ok(widest > 0 && widest < .4, `${widest} letters`);
+});
+
+test("snow piles up as the bear walks, but only so high", () => {
+  const left = bare();
+  pile(left, 20);
+  const early = remaining(left);
+  assert.ok(early > 0 && early < 1);
+  pile(left, 100_000);
+  assert.equal(remaining(left), 1);
+  brush(left, 20, 3, 1);
+  const brushed = remaining(left);
+  pile(left, 20);
+  assert.ok(remaining(left) > brushed);
+  assert.ok(Math.max(...left) <= 1);
 });
