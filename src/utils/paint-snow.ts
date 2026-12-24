@@ -48,6 +48,7 @@ type Near = { walked: number; fallen: number; left: Float32Array; body: number; 
 export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, fallen, left, body, turned, sway, falling, flakes }: Near) {
   begin(context, place);
   const { top, letter, row, eyeX, eyeY, pull, width, height } = place;
+  const eye = letter * 1.5 * pull;
   const at = (i: number, lift: number): [number, number] => {
     const column = i / PER;
     const onHead = Math.min(1, Math.max(0, (column - 26) / 3));
@@ -78,7 +79,9 @@ export function paintNear(context: CanvasRenderingContext2D, place: Place, { wal
       // While the page is close to the bear, the snow is close too.
       const spread = pull ** (.25 + near * .35);
       const [atX, atY] = [eyeX + (x - eyeX) * spread, eyeY + (y - eyeY) * spread];
-      context.globalAlpha = falling * Math.min(1, Math.max(0, atY / 70)); // none comes out from behind the header
+      // None comes out from behind the header, and none crosses its eye.
+      const clear = Math.min(1, Math.max(0, Math.hypot(atX - eyeX, atY - eyeY) / eye - 1));
+      context.globalAlpha = falling * Math.min(1, Math.max(0, atY / 70)) * clear;
       context.beginPath();
       context.arc(atX, atY, (.8 + near * near * 3) * spread, 0, 7);
       context.fill();

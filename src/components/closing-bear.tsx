@@ -5,9 +5,11 @@ import { duration, frame, spell } from "../utils/bear-art";
 import { advance, ask, rests, standing } from "../utils/bear-gait";
 import { SHAKE, strength, SWING, swing } from "../utils/bear-shake";
 import { back, bare, brush, DEEPEST, PER, pile, remaining } from "../utils/bear-snow";
-import { bob, foot, KNEES, pieces, STRIDE } from "../utils/bear-walk";
+import { bob, foot, KNEES, STRIDE } from "../utils/bear-walk";
 import { drop, type Flake, paintFar, paintNear, type Place } from "../utils/paint-snow";
+import { followPageEnd } from "../utils/page-end";
 import { afterScenes, followScene, MOVES } from "../utils/scroll-scene";
+import { buildBear } from "./build-bear";
 import { throwLetters } from "./thrown-letters";
 
 const drawn = spell("dovindustries");
@@ -16,16 +18,6 @@ const finished = drawn.join("\n");
 const [SETS_OFF, ENDS] = [.15, 2.4]; // the end matches scenes.css
 const DISTANCE = STRIDE * 6; // letters it walks before the page ends
 const TICK = 80; // its letters change this often as they fall into place, in milliseconds of their own time
-
-function buildBear() {
-  const bear = document.createElement("span");
-  bear.className = "bear-whole";
-  bear.append(...pieces(finished).map((text) => Object.assign(document.createElement("span"), { textContent: text })));
-  const eye = document.createElement("span");
-  eye.className = "bear-eye";
-  bear.children[4].append(eye);
-  return bear;
-}
 
 // The bear from the top of the page comes back at the end, written in our name, already walking through snow as the page
 // pulls back from its eye. At the end of the page it keeps walking for as long as someone keeps scrolling. The snow can be brushed off
@@ -43,9 +35,8 @@ export function ClosingBear() {
     const stop = new AbortController();
     const { signal } = stop;
     const left = bare(); // how much snow is on each part of its back, from 0 to all it can hold
-    const bear = buildBear();
+    const { bear, parts, write } = buildBear(finished);
     node.replaceChildren(bear);
-    const parts = Array.from(bear.children) as HTMLElement[];
     const [legs, face, trunk] = [parts.slice(0, 4), parts[4], parts[5]];
     let whole = false; // once its letters are in place and the page has pulled all the way back
     let loose = 0; // its body stays still around the hole in the stage until it has an eye of its own
@@ -140,7 +131,7 @@ export function ClosingBear() {
     const shake = () => {
       if (shaking || !whole) return;
       // Two fainter bears just behind it blur the movement.
-      ghosts = [1, 2].map(() => { const ghost = buildBear(); ghost.classList.add("bear-ghost"); return ghost; });
+      ghosts = [1, 2].map(() => { const ghost = buildBear(finished).bear; ghost.classList.add("bear-ghost"); return ghost; });
       node.prepend(...ghosts.toReversed());
       // With no snow on its back, it loses letters instead.
       if (remaining(left) < .1) node.append(...throwLetters(node, drawn));
@@ -160,7 +151,6 @@ export function ClosingBear() {
       const { below } = under(place(), touches[0].clientX, touches[0].clientY);
       holding = whole && progress === 1 && touches.length === 1 && Math.abs(below) < 3.5 && remaining(left) > .1;
     };
-    const hold = (event: TouchEvent) => { if (holding && event.cancelable) event.preventDefault(); };
     const sweep = ({ clientX, clientY, timeStamp, pointerType, buttons }: PointerEvent) => {
       const before = brushed;
       brushed = { x: clientX, y: clientY, at: timeStamp };
@@ -194,10 +184,7 @@ export function ClosingBear() {
       if (!whole) endShake();
       stage.toggleAttribute("data-walking", whole);
       const at = whole ? Infinity : Math.floor(drawing * duration / TICK) * TICK;
-      if (at !== written) pieces(whole ? finished : frame(at, undefined, drawn)).forEach((text, i) => {
-        const letters = parts[i].firstChild as Text;
-        if (letters.data !== text) letters.data = text;
-      });
+      if (at !== written) write(whole ? finished : frame(at, undefined, drawn));
       written = at;
       wake();
     } });
@@ -216,21 +203,10 @@ export function ClosingBear() {
       wake();
     } });
     // The page has ended, but the bear has not: scrolling on keeps it walking.
-    const beyond = (pixels: number) => {
-      if (pixels > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) walkOn(pixels / stage.offsetHeight / (ENDS - SETS_OFF) * DISTANCE);
-    };
-    let finger = 0;
-    addEventListener("wheel", ({ deltaY, deltaMode, ctrlKey }) => { if (!ctrlKey) beyond(deltaY * [1, 18, innerHeight][deltaMode]); }, { signal, passive: true });
-    addEventListener("touchstart", ({ touches }) => { finger = touches[0].clientY; }, { signal, passive: true });
-    addEventListener("touchmove", ({ touches }) => {
-      if (!holding) beyond(finger - touches[0].clientY);
-      finger = touches[0].clientY;
-    }, { signal, passive: true });
-    addEventListener("keydown", ({ key }) => beyond({ ArrowDown: 40, PageDown: innerHeight * .6, " ": innerHeight * .6 }[key] ?? 0), { signal });
+    followPageEnd({ stage, signal, busy: () => holding, beyond: (pixels) => walkOn(pixels / stage.offsetHeight / (ENDS - SETS_OFF) * DISTANCE) });
     stage.dataset.snow = "";
     stage.addEventListener("pointermove", sweep, { signal });
     stage.addEventListener("touchstart", land, { signal, passive: true });
-    stage.addEventListener("touchmove", hold, { signal, passive: false });
     node.addEventListener("click", shake, { signal });
     return () => {
       stop.abort();
