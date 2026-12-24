@@ -3,24 +3,24 @@ import test from "node:test";
 import { advance, ask, FASTEST, rests, standing } from "../src/utils/bear-gait.ts";
 import { foot, STRIDE } from "../src/utils/bear-walk.ts";
 
-// How far someone has scrolled, in letters, after some seconds. A click of a wheel is about 4 letters.
-const click = 3.8;
+// How far someone has scrolled, in letters, after some seconds. A click of a wheel is about 6 letters.
+const click = 6.3;
 const scrolls = {
   "one click": (t) => t > .1 ? click : 0,
   "slow clicks": (t) => Math.floor(t / .5) * click,
   "steady clicks": (t) => Math.floor(t / .14) * click,
   "a spinning wheel": (t) => Math.floor(t / .03) * click,
-  "a slow finger": (t) => t * 4,
-  "a touchpad": (t) => t * 25,
-  "a hard flick": (t) => 90 * (1 - Math.exp(-t * 4)),
-  "page down": (t) => Math.floor(t / .8) * 23,
-  "a jump to the end": () => 72,
-  "stop and go": (t) => (Math.floor(t) + Math.min(.4, t % 1) / .4) * 12,
-  "back up": (t) => t * -25,
+  "a slow finger": (t) => t * 7,
+  "a touchpad": (t) => t * 42,
+  "a hard flick": (t) => 150 * (1 - Math.exp(-t * 4)),
+  "page down": (t) => Math.floor(t / .8) * 38,
+  "a jump to the end": () => 120,
+  "stop and go": (t) => (Math.floor(t) + Math.min(.4, t % 1) / .4) * 20,
+  "back up": (t) => t * -42,
   "a spinning wheel, back up": (t) => Math.floor(t / .03) * -click,
-  "down, then up": (t) => t < 1 ? t * 25 : 50 - t * 25,
-  "back and forth": (t) => Math.sin(t * 5) * 12,
-  "a shaky finger": (t) => t * 14 + Math.sin(t * 60) * .6,
+  "down, then up": (t) => t < 1 ? t * 42 : 84 - t * 42,
+  "back and forth": (t) => Math.sin(t * 5) * 20,
+  "a shaky finger": (t) => t * 23 + Math.sin(t * 60),
 };
 const screens = {
   "30 a second": () => 1 / 30,
