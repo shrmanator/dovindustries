@@ -61,6 +61,10 @@
   }
   .scene-last pre { transform: scale(var(--pull, 1)); transform-origin: 81.25% 24.1%; }
   .scene-last .footer-bottom { opacity: var(--signed, 1); }
+  /* The closing bear shakes itself dry. Its eye is a hole in the stage, so closing the hole shuts the eye. */
+  .scene-last .scene-stage[data-shaking] { clip-path: none; }
+  .bear-row { display: block; transform-origin: 81.25%; will-change: transform; } /* from the eye, so the face stays put */
+  .thrown-letter { position: absolute; opacity: 0; line-height: 1; text-shadow: none; pointer-events: none; }
   .scene[data-away] .scene-stage { pointer-events: none; }
   .scene-stage .scene-picture { opacity: var(--picture-left, 1); }
   .scene-stage .feature-copy { opacity: calc(var(--words, 1) * var(--words-left, 1)); }
