@@ -42,10 +42,10 @@ export function paintFar(context: CanvasRenderingContext2D, place: Place, walked
   ground(context, place, (column) => drift(column + walked) + .6, "#5179e2");
 }
 
-type Near = { walked: number; fallen: number; left: Float32Array; body: number; turned: number; sway: number; snowing: number; pace: number; flakes: Flake[] };
+type Near = { walked: number; fallen: number; left: Float32Array; body: number; turned: number; sway: number; snowing: number; flakes: Flake[] };
 
 /** Snow on the bear's back, the path it makes, and everything in the air. */
-export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, fallen, left, body, turned, sway, snowing, pace, flakes }: Near) {
+export function paintNear(context: CanvasRenderingContext2D, place: Place, { walked, fallen, left, body, turned, sway, snowing, flakes }: Near) {
   begin(context, place);
   const { top, letter, row, eyeX, eyeY, pull, width, height } = place;
   const eye = letter * 1.5 * pull;
@@ -71,11 +71,8 @@ export function paintNear(context: CanvasRenderingContext2D, place: Place, { wal
   context.setTransform(sharp, 0, 0, sharp, 0, 0);
   context.fillStyle = "#fff";
   if (snowing > 0) {
-    const count = Math.min(170, width / 7);
-    const light = count * .6; // the rest only falls while the bear walks
+    const count = Math.min(140, width / 8);
     for (let n = 0; n < count; n++) {
-      const falling = n < light ? snowing : snowing * pace;
-      if (falling < .01) continue;
       const near = .35 + seed(n) * .65;
       const y = wrap(seed(n + 300) + fallen * .02 * (.6 + near)) * height;
       const x = wrap(seed(n + 600) - walked * letter * near / width * 1.1 + Math.sin(y / 70 + n) * .006) * width;
@@ -84,7 +81,7 @@ export function paintNear(context: CanvasRenderingContext2D, place: Place, { wal
       const [atX, atY] = [eyeX + (x - eyeX) * spread, eyeY + (y - eyeY) * spread];
       // None comes out from behind the header, and none crosses its eye.
       const clear = Math.min(1, Math.max(0, Math.hypot(atX - eyeX, atY - eyeY) / eye - 1));
-      context.globalAlpha = falling * Math.min(1, Math.max(0, atY / 70)) * clear;
+      context.globalAlpha = snowing * Math.min(1, Math.max(0, atY / 70)) * clear;
       context.beginPath();
       context.arc(atX, atY, (.8 + near * near * 3) * spread, 0, 7);
       context.fill();
