@@ -75,3 +75,9 @@ test("walking back is the same walk the other way", () => {
     assert.ok(Math.abs(there.forward - back.forward) < 1e-9 && Math.abs(there.lift - back.lift) < 1e-9);
   }
 });
+
+test("the snow it pushes is as high when it sets off as later on", () => {
+  const pushed = (walked) => path(56, walked) - drift(56 + walked);
+  assert.ok(pushed(0) > .5);
+  for (const walked of [1, 4, 8, 200]) assert.ok(Math.abs(pushed(walked) - pushed(0)) < 1e-9);
+});

@@ -72,6 +72,6 @@ export function path(column: number, walked: number) {
   const low = 1.3 + Math.sin(x * .31) * .14 - steps;
   if (column < CHEST) return low;
   const through = Math.min(1, (column - CHEST) / 5);
-  const pushed = Math.exp(-(((column - CHEST - 4.5) / 2.6) ** 2)) * .75 * Math.min(1, walked / 8);
+  const pushed = Math.exp(-(((column - CHEST - 4.5) / 2.6) ** 2)) * .75; // always there, so it does not grow as the bear sets off
   return low + (drift(x) - low) * through * through * (3 - 2 * through) + pushed;
 }
