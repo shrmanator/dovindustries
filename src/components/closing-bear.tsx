@@ -47,7 +47,7 @@ export function ClosingBear() {
     let gait = standing();
     let fallen = 0; // how much snow has come down
     let snowing = 0; // from 0 to 1 as the scene opens. It keeps snowing while the bear is on screen, walking or not
-    let waited = 0; // seconds since the last frame, while nothing moves but the snow
+    let snowed = 0; // when snow last came down. It goes by the clock, so slow frames while scrolling do not hold it up
     let [progress, shaking, turn] = [0, 0, 0];
     let brushed: { x: number; y: number; at: number } | null = null;
 
@@ -103,13 +103,13 @@ export function ClosingBear() {
     const step = (now: number, seconds: number) => {
       if (signal.aborted) return;
       // Snow alone does not need more than about 60 frames a second, whatever the screen can do.
-      waited += seconds;
+      const waited = Math.min(1, (now - snowed) / 1000);
       const still = !shaking && !flakes.length && rests(gait) && (loose > .99 || !whole) && snowing > .99;
       if (still && progress && waited < .012) return wake();
       const elapsed = shaking ? now - shaking : -1;
       if (!rests(gait)) advance(gait, seconds);
       const down = SNOWFALL * waited;
-      waited = 0;
+      snowed = now;
       fallen += down;
       if (!shaking) pile(left, down);
       snowing += ((progress ? 1 : 0) - snowing) * (1 - Math.exp(-4 * seconds));

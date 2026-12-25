@@ -75,7 +75,8 @@ export function paintNear(context: CanvasRenderingContext2D, place: Place, { wal
     for (let n = 0; n < count; n++) {
       const near = .35 + seed(n) * .65;
       const y = wrap(seed(n + 300) + fallen * .02 * (.6 + near)) * height;
-      const x = wrap(seed(n + 600) - walked * letter * near / width * 1.1 + Math.sin(y / 70 + n) * .006) * width;
+      // A light wind carries it. Moving it with the bear's walk would make it rush by whenever the bear speeds up.
+      const x = wrap(seed(n + 600) - fallen * .005 * near + Math.sin(y / 70 + n) * .006) * width;
       // While the page is close to the bear, the snow is close too.
       const spread = pull ** (.25 + near * .35);
       const [atX, atY] = [eyeX + (x - eyeX) * spread, eyeY + (y - eyeY) * spread];
